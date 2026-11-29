@@ -9,6 +9,7 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.9' }
+      - run: node --input-type=module --check < app/src/main/assets/web/main.js
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: Poseme3D-debug-apk, path: app/build/outputs/apk/debug/*.apk }

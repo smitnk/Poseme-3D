@@ -6,6 +6,7 @@ import { FBXLoader } from 'three/addons/loaders/FBXLoader.js';
 import { OBJLoader } from 'three/addons/loaders/OBJLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { OutlineEffect } from 'three/addons/effects/OutlineEffect.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { polygonizeSdf } from './lib/sdf.js';
 import { SDF } from './characters.js';
 
@@ -13,7 +14,8 @@ const $ = (s) => document.querySelector(s);
 const D2R = Math.PI / 180;
 
 // ---------- scene ----------
-const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+const ENV_I = 0.3, HEMI_I = 0.4, SUN_I = 2.1; // environment light was added, so hemisphere / sun are a bit lower than before
+const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
@@ -26,17 +28,21 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x8a8a8a);
 const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.05, 200);
 const orbit = new OrbitControls(camera, renderer.domElement);
-function resetView() { camera.position.set(0, 1.3, 4.8); orbit.target.set(0, 1, 0); orbit.update(); }
+orbit.minDistance = 0.05; // zoom right into a room / prop
+function resetView() { camera.near = 0.05; camera.updateProjectionMatrix(); camera.position.set(0, 1.3, 4.8); orbit.target.set(0, 1, 0); orbit.update(); }
 resetView();
 
-scene.add(new THREE.HemisphereLight(0xffffff, 0x666666, 1.1));
-const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+// image-based light so metallic / rough imported materials are not dark (toon materials ignore it)
+{ const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; pm.dispose(); }
+scene.environmentIntensity = ENV_I;
+scene.add(new THREE.HemisphereLight(0xffffff, 0x666666, HEMI_I));
+const sun = new THREE.DirectionalLight(0xffffff, SUN_I);
 sun.castShadow = true;
 sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 0.5, far: 40 });
 sun.shadow.bias = -0.0005;
 scene.add(sun, sun.target);
-const light = { az: 30, el: 55, power: 2.2 };
+const light = { az: 30, el: 55, power: SUN_I };
 const arrows = new THREE.Group();
 for (let i = -1; i <= 1; i++) {
   const a = new THREE.ArrowHelper(new THREE.Vector3(0, -1, 0), new THREE.Vector3(i * 0.25, 0, 0), 0.8, 0xffee00, 0.15, 0.08);
@@ -54,6 +60,7 @@ updateLight();
 
 const floor = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0x9a9a9a, roughness: 1 }));
 floor.rotation.x = -Math.PI / 2;
+floor.position.y = -0.002; // below a prop room's own floor (y = 0) so they do not z-fight
 floor.receiveShadow = true;
 floor.material.userData.outlineParameters = { visible: false };
 arrows.traverse((o) => o.material && (o.material.userData.outlineParameters = { visible: false }));
@@ -152,12 +159,29 @@ function drawFace(c) {
 const sdfCache = {};
 const sdfGeo = (key, desc) => (sdfCache[key] ??= polygonizeSdf(desc));
 
+// Free GPU resources of a removed object, skipping shared ones (dot sphere, cached SDF meshes, toon ramp).
+// shortcut: glTF clones share geometry/textures with the cached source; disposing them just re-uploads on next use.
+function disposeObject(obj) {
+  const shared = new Set([dotGeo, ...Object.values(sdfCache)]);
+  const mats = new Set();
+  obj.traverse((o) => {
+    if (o.geometry && !shared.has(o.geometry)) o.geometry.dispose();
+    if (o.skeleton) o.skeleton.dispose();
+    for (const m of [].concat(o.material || [], o.userData?.pbrMat || [])) mats.add(m);
+  });
+  for (const m of mats) {
+    for (const v of Object.values(m)) if (v?.isTexture && v !== toonRamp) v.dispose();
+    m.dispose();
+  }
+}
+const parseJSON = (text, fallback) => { try { return JSON.parse(text) ?? fallback; } catch { return fallback; } };
+
 const lathe = (pts, sx = 1, sy = 1) => new THREE.LatheGeometry(pts.map(([r, y]) => new THREE.Vector2(r * sx, y * sy)), 28);
 
 function buildRig(type) {
   const st = STYLES[type];
   const c = { type, rig: true, style: st, group: new THREE.Group(), joints: {}, dots: [], color: st.color, expr: 'smile', hand: 'relaxed',
-    squash: 1, hose: false, bend: 1, tubes: [], balls: [], fingers: { 1: [], '-1': [] } };
+    squash: 1, size: 1, hose: false, bend: 1, tubes: [], balls: [], fingers: { 1: [], '-1': [] } };
   c.mat = new THREE.MeshStandardMaterial({ color: c.color, roughness: 0.55 });
   c.jointMat = st.joint ? new THREE.MeshStandardMaterial({ color: st.joint, roughness: 0.5 }) : c.mat;
   if (st.face) {
@@ -303,6 +327,7 @@ function updateTubes(c) {
   for (const b of c.elbowBalls) b.visible = !c.hose;
 }
 
+const _one = new THREE.Vector3(1, 1, 1), _s = new THREE.Vector3();
 function applyStretch(c) {
   if (c.rig) {
     for (const j of Object.values(c.joints)) {
@@ -315,10 +340,10 @@ function applyStretch(c) {
       }
     }
   } else {
-    for (const j of Object.values(c.joints)) { const k = j.userData.stretch, w = 1 / Math.sqrt(k); j.scale.set(w, k, w); }
+    for (const j of Object.values(c.joints)) { const k = j.userData.stretch, w = 1 / Math.sqrt(k); j.scale.copy(j.userData.restScale ?? _one).multiply(_s.set(w, k, w)); }
   }
   const q = c.squash, w = 1 / Math.sqrt(q);
-  c.group.scale.set(w, q, w);
+  c.group.scale.set(w, q, w).multiplyScalar(c.size ?? 1);
 }
 
 function setHand(c, pose) {
@@ -346,22 +371,25 @@ const loader = new GLTFLoader();
 const MAJOR_BONE = /(Hips|Spine\d?|Neck|Head|Shoulder|Arm|ForeArm|Hand|UpLeg|Leg|Foot)$/;
 
 async function buildGltf(type) {
-  const src = IMPORTS[type]?.root ?? (await (gltfCache[type] ??= loader.loadAsync(MODELS[type][1]).then((g) => (MODELS[type][2] ? { scene: autoRig(g.scene) } : g)))).scene;
+  const src = IMPORTS[type]?.root ?? (await (gltfCache[type] ??= loader.loadAsync(MODELS[type][1]).then((g) => (MODELS[type][2] ? { scene: autoRig(g.scene) } : g)).catch((e) => { delete gltfCache[type]; throw e; }))).scene;
   const root = SkeletonUtils.clone(src);
-  const c = { type, group: new THREE.Group(), joints: {}, dots: [], color: '#ffffff', squash: 1, hose: false, bend: 1, tubes: [], hand: 'relaxed', expr: 'smile' };
+  const c = { type, group: new THREE.Group(), joints: {}, dots: [], color: '#ffffff', squash: 1, size: 1, hose: false, bend: 1, tubes: [], hand: 'relaxed', expr: 'smile' };
   c.group.add(root);
   root.traverse((o) => {
     if (o.isMesh) {
       o.castShadow = o.receiveShadow = true; o.userData.char = c; o.frustumCulled = false;
-      if (Array.isArray(o.material)) o.material = o.material[0];
-      o.material = o.material.clone(); o.userData.baseColor = (o.material.color ?? new THREE.Color(1, 1, 1)).clone();
+      // keep multi-material meshes (clothes, eyes, hair...): clone every slot and remember each one's own base colour
+      o.material = Array.isArray(o.material) ? o.material.map((m) => m.clone()) : o.material.clone();
+      o.userData.baseColors = [].concat(o.material).map((m) => (m.color ?? new THREE.Color(1, 1, 1)).clone());
     }
   });
   // skinned bounds are only right once bone matrices are current; without this some models load huge
   root.updateMatrixWorld(true);
   root.traverse((o) => o.isSkinnedMesh && o.skeleton.update());
   const box = new THREE.Box3().setFromObject(root, true);
-  const k = 1.75 / (box.max.y - box.min.y);
+  let height = box.max.y - box.min.y;
+  if (!Number.isFinite(height) || height < 1e-5) height = 1;
+  const k = 1.75 / height;
   root.scale.multiplyScalar(k);
   root.position.set(-(box.min.x + box.max.x) / 2 * k, -box.min.y * k, -(box.min.z + box.max.z) / 2 * k);
   root.updateMatrixWorld(true);
@@ -371,8 +399,8 @@ async function buildGltf(type) {
   c.autoRig = !!src.userData.autoRig;
   const pick = c.autoRig ? bones : major.length >= 8 ? major : bones.filter((o) => !SKIP_BONE.test(o.name) && o.children.some((ch) => ch.isBone));
   for (const o of pick) {
-    o.userData = { stretch: 1, base: c.autoRig && o.name === 'hips' ? o.position.clone() : null, rest: o.quaternion.clone() };
-    if (c.autoRig && o.name === 'hips') { c.hipsY = o.position.y; c.style = { legK: o.position.y / 0.95 }; }
+    o.userData = { stretch: 1, base: c.autoRig && o.name === 'hips' ? o.position.clone() : null, rest: o.quaternion.clone(), restScale: o.scale.clone() };
+    if (c.autoRig && o.name === 'hips') { c.hipsY = o.position.y; c.hipsRest = o.position.clone(); c.style = { legK: o.position.y / 0.95 }; }
     c.joints[o.name] = o;
     const dot = makeDot(boneSide(o.name), 0.03);
     o.getWorldScale(ws); dot.scale.divide(ws);
@@ -384,10 +412,12 @@ async function buildGltf(type) {
 
 function tint(c) {
   if (cel) setCel(c, false);
-  if (c.rig) { c.mat.color.set(c.color); drawFace(c); }
-  else {
+  if (c.rig) {
+    c.mat.color.set(c.color); drawFace(c);
+    c.group.traverse((o) => o.isMesh && o.material.userData.body && o.material.color.set(c.color)); // tiny parts got their own copy in tuneOutline
+  } else {
     const col = new THREE.Color(c.color);
-    c.group.traverse((o) => { if (o.isMesh && o.userData.baseColor) o.material.color.copy(o.userData.baseColor).multiply(col); });
+    c.group.traverse((o) => { if (o.isMesh && o.userData.baseColors) [].concat(o.material).forEach((m, i) => m.color?.copy(o.userData.baseColors[i]).multiply(col)); });
   }
   if (cel) setCel(c, true);
 }
@@ -396,20 +426,37 @@ function tint(c) {
 const IMPORTS = {};
 let importN = 0;
 // saved imports live in IndexedDB so they survive app restarts
-const idb = new Promise((res, rej) => { try { const r = indexedDB.open('poseme', 1); r.onupgradeneeded = () => r.result.createObjectStore('imports'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } });
-const idbDo = (mode, fn) => idb.then((db) => new Promise((res, rej) => { const tx = db.transaction('imports', mode); const out = fn(tx.objectStore('imports')); tx.oncomplete = () => res(out.result); tx.onerror = () => rej(tx.error); }));
+let idbP = null; // opened lazily so a restricted WebView never leaves a rejected promise at module load
+const idbOpen = () => (idbP ??= new Promise((res, rej) => { try { const r = indexedDB.open('poseme', 1); r.onupgradeneeded = () => r.result.createObjectStore('imports'); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); } catch (e) { rej(e); } }).catch((e) => { idbP = null; throw e; }));
+const idbDo = (mode, fn) => idbOpen().then((db) => new Promise((res, rej) => { const tx = db.transaction('imports', mode); const out = fn(tx.objectStore('imports')); tx.oncomplete = () => res(out.result); tx.onerror = () => rej(tx.error); }));
 async function restoreImports() {
   try {
     const keys = await idbDo('readonly', (st) => st.getAllKeys());
     for (const k of keys) {
       const rec = await idbDo('readonly', (st) => st.get(k));
-      try { await importModel(new File([rec.data], rec.name), k, rec.thumb, rec.rig); } catch { /* skip a file that no longer parses */ }
+      try { await importModel(new File([rec.data], rec.name), k, rec.thumb, rec.rig, rec.prop); } catch { /* skip a file that no longer parses */ }
     }
   } catch { /* no IndexedDB (private mode): imports stay session-only */ }
 }
 async function removeImport(t) { delete IMPORTS[t]; try { await idbDo('readwrite', (st) => st.delete(t)); } catch {} }
 
-async function importModel(file, id, thumb, rig) {
+// three.js outline shells (inverted hulls, material.side = BackSide) lose their side flag when exported to glTF, so they
+// load as black unlit solids that swallow the real objects. A near-black, opaque unlit solid is treated as such a shell.
+// Flat strips (no thickness) are real black lines, not hulls, so they are left alone.
+function fixImportedMaterials(root) {
+  const box = new THREE.Box3();
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    const mats = [].concat(o.material), g = o.geometry;
+    if (!mats.every((m) => m.isMeshBasicMaterial && !m.transparent && m.color && m.color.r * 0.2126 + m.color.g * 0.7152 + m.color.b * 0.0722 < 0.05)) return;
+    box.setFromBufferAttribute(g.attributes.position);
+    if (Math.min(box.max.x - box.min.x, box.max.y - box.min.y, box.max.z - box.min.z) < 1e-3 * (box.max.distanceTo(box.min) || 1)) return;
+    mats.forEach((m) => { m.side = THREE.BackSide; m.needsUpdate = true; });
+  });
+}
+const isImportProp = (p) => typeof p.userData.kind === 'string' && p.userData.kind.startsWith('import:');
+
+async function importModel(file, id, thumb, rig, prop) {
   const name = file.name.toLowerCase(), buf = await file.arrayBuffer();
   let root;
   if (name.endsWith('.fbx')) root = new FBXLoader().parse(buf, '');
@@ -417,13 +464,15 @@ async function importModel(file, id, thumb, rig) {
   else root = (await loader.parseAsync(buf, '')).scene;
   let skinned = false;
   root.traverse((o) => { if (o.isSkinnedMesh) skinned = true; });
-  if (rig) root = autoRig(root, rig);
+  fixImportedMaterials(root);
+  const rawRoot = root; // untouched original, so re-rigging never skins an already-skinned copy
+  if (prop) { /* props keep their real size and every material; no skeleton */ } else if (rig) root = autoRig(root, rig);
   else if (!skinned) root = autoRig(root);
   const t = id ?? 'import:' + Date.now().toString(36) + ++importN;
-  IMPORTS[t] = { root, label: file.name.replace(/\.[^.]+$/, ''), thumb, rig };
+  IMPORTS[t] = { root, rawRoot, label: file.name.replace(/\.[^.]+$/, ''), thumb, rig, prop: !!prop };
   if (!id) {
     IMPORTS[t].thumb = await makeThumb(t);
-    try { await idbDo('readwrite', (st) => st.put({ name: file.name, data: buf, thumb: IMPORTS[t].thumb }, t)); } catch { toast('Could not save to your library; it stays until you close the app'); }
+    try { await idbDo('readwrite', (st) => st.put({ name: file.name, data: buf, thumb: IMPORTS[t].thumb, prop: !!prop }, t)); } catch { toast('Could not save to your library; it stays until you close the app'); }
   }
   return t;
 }
@@ -438,6 +487,7 @@ const BLENDER_BONES = { hips: 'pelvis', spine: 'spine', neck: 'neck', head: 'hea
 // shortcut: a limb pressed against the torso/other limb in `pts` inflates the radius; callers pre-filter by side.
 function thinnestSlice(pts, a, b, fallback) {
   const N = 24, ax = b.clone().sub(a), L = ax.length(), u = ax.divideScalar(L || 1), sum = new Float64Array(N), cnt = new Uint32Array(N), r = new THREE.Vector3();
+  if (L < 1e-6) return fallback;
   for (const p of pts) {
     r.copy(p).sub(a); const t = r.dot(u) / L;
     if (t < 0 || t >= 1) continue;
@@ -507,7 +557,7 @@ function smoothSkinWeights(w, pos, index, NB, D, iters) {
   for (let i = 0; i < n; i++) { const c = [pos.getX(i), pos.getY(i), pos.getZ(i)]; for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], c[k]); hi[k] = Math.max(hi[k], c[k]); } }
   const cell = Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) * 1e-5 || 1; // weld tolerance 1e-5 of the bbox size
   for (let i = 0; i < n; i++) {
-    const key = (Math.round((pos.getX(i) - lo[0]) / cell) * 100003 + Math.round((pos.getY(i) - lo[1]) / cell)) * 100003 + Math.round((pos.getZ(i) - lo[2]) / cell);
+    const key = `${Math.round((pos.getX(i) - lo[0]) / cell)},${Math.round((pos.getY(i) - lo[1]) / cell)},${Math.round((pos.getZ(i) - lo[2]) / cell)}`;
     let c = seen.get(key); if (c === undefined) seen.set(key, (c = i)); canon[i] = c;
   }
   const nt = index ? index.length : n, ix = (j) => (index ? index[j] : j), off = new Uint32Array(n + 1);
@@ -548,7 +598,7 @@ function autoRig(src, override, onlyJoints, mode) {
   src.traverse((o) => {
     if (!o.isMesh) return;
     const g = o.geometry.clone(); g.deleteAttribute('skinIndex'); g.deleteAttribute('skinWeight');
-    parts.push([g.applyMatrix4(o.matrixWorld), Array.isArray(o.material) ? o.material[0] : o.material]);
+    parts.push([g.applyMatrix4(o.matrixWorld), o.material]); // material arrays stay: the cloned geometry keeps its groups
   });
   if (!parts.length) throw new Error('no meshes in the file');
   const box = new THREE.Box3();
@@ -573,8 +623,11 @@ function autoRig(src, override, onlyJoints, mode) {
   const Qw = {};
   for (const [n, par] of skel) {
     const ax = axis(n);
-    Qw[n] = ax && W[child[n]] ? new THREE.Quaternion().setFromUnitVectors(ax, W[child[n]].clone().sub(W[n]).normalize())
-      : /^(wrist|ankle)[LR]$/.test(n) && par ? Qw[par].clone() : new THREE.Quaternion();
+    const dv = ax && W[child[n]] ? W[child[n]].clone().sub(W[n]) : null;
+    if (dv && dv.lengthSq() > 1e-8) { // coincident joints (zero vector) keep the canonical axis
+      dv.normalize();
+      Qw[n] = dv.dot(ax) < -0.9999 ? new THREE.Quaternion().setFromAxisAngle(new V(0, 0, 1), Math.PI) : new THREE.Quaternion().setFromUnitVectors(ax, dv); // antiparallel: explicit 180° about Z (perpendicular to every canonical axis)
+    } else Qw[n] = /^(wrist|ankle)[LR]$/.test(n) && par ? Qw[par].clone() : new THREE.Quaternion();
   }
   const bones = {}, list = [];
   for (const [n, par] of skel) {
@@ -594,7 +647,7 @@ function autoRig(src, override, onlyJoints, mode) {
     if (hasKids.has(n) || !par) continue;
     const tip = n === 'head' ? new V(W.head.x, box.max.y, W.head.z)
       : /^ankle[LR]$/.test(n) ? W[n].clone().add(new V(0, -0.04 * h, 0.08 * h))
-      : W[n].clone().add(W[n].clone().sub(W[par]).normalize().multiplyScalar((/^wrist[LR]$/.test(n) ? 0.08 : 0.05) * h));
+      : W[n].clone().add((W[n].distanceToSquared(W[par]) > 1e-12 ? W[n].clone().sub(W[par]).normalize() : new V(0, -1, 0)).multiplyScalar((/^wrist[LR]$/.test(n) ? 0.08 : 0.05) * h));
     segs.push([bi(n), W[n], tip]);
   }
   // a vertex may only use limbs on its own side, and arms only away from the centre line
@@ -612,7 +665,8 @@ function autoRig(src, override, onlyJoints, mode) {
       v.fromBufferAttribute(pos, i); let bk = -1, bd = Infinity;
       for (const [k, a, b] of segs) {
         if (!allowed(k, v.x)) continue;
-        seg.set(a, b); seg.closestPointToPoint(v, true, q); const d = q.distanceTo(v);
+        if (a.distanceToSquared(b) < 1e-12) q.copy(a); else { seg.set(a, b); seg.closestPointToPoint(v, true, q); } // zero-length segment would divide 0/0
+        const d = q.distanceTo(v);
         if (d < D[pi][i * NB + k]) D[pi][i * NB + k] = d;
         if (d < bd) { bd = d; bk = k; }
       }
@@ -638,7 +692,8 @@ function autoRig(src, override, onlyJoints, mode) {
         let bk = 0; for (let k = 1; k < NB; k++) if (ws[i * NB + k] > ws[i * NB + bk]) bk = k;
         si[i * 4 + j] = bk; sw[i * 4 + j] = ws[i * NB + bk]; sum += ws[i * NB + bk]; ws[i * NB + bk] = 0;
       }
-      for (let j = 0; j < 4; j++) sw[i * 4 + j] /= sum;
+      if (sum > 0) for (let j = 0; j < 4; j++) sw[i * 4 + j] /= sum;
+      else { si.fill(0, i * 4, i * 4 + 4); sw.fill(0, i * 4, i * 4 + 4); sw[i * 4] = 1; } // no usable weights: bind to bone 0
     }
     g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(si, 4));
     g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(sw, 4));
@@ -679,10 +734,11 @@ function metarig(kind, W, h) {
 function rigLines() { // bone sticks between joints, like Blender's edit-mode skeleton
   const pos = [];
   for (const [n, par] of rigEdit.skel) if (par) pos.push(...rigEdit.handles[par].position.toArray(), ...rigEdit.handles[n].position.toArray());
+  rigEdit.lines.geometry.dispose();
   rigEdit.lines.geometry.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
 }
 function setSkeleton(bones) {
-  for (const h of Object.values(rigEdit.handles)) scene.remove(h);
+  for (const h of Object.values(rigEdit.handles)) { scene.remove(h); h.material.dispose(); }
   rigEdit.handles = {}; rigEdit.skel = bones.map(([n, par]) => [n, par]); rigEdit.selected = null;
   for (const [n, , pos] of bones) {
     const side = sideOfName(n), small = /^(index|middle|ring|pinky|thumb|toe)/.test(n);
@@ -704,7 +760,7 @@ async function startRigEdit(c) {
   resetPose(c); applyStretch(c);
   select(null);
   c.group.updateMatrixWorld(true);
-  const root = c.group.children[0], src = IMPORTS[c.type].root;
+  const root = c.group.children[0], src = IMPORTS[c.type].rawRoot ?? IMPORTS[c.type].root;
   const box = new THREE.Box3().setFromObject(root, true), h = box.max.y - box.min.y;
   const toWorld = (W) => Object.fromEntries(Object.entries(W).map(([n, v]) => [n, root.localToWorld(v.clone())]));
   const fit = (mode) => toWorld(autoRig(src, null, true, mode));
@@ -748,7 +804,8 @@ function deleteBone() {
 // Drag joints straight with a finger on a plane facing the camera (no gizmo: the move gizmo jumped on touch).
 // Capture phase on the document runs before the camera controls, so a joint drag never also turns the camera.
 const dragPlane = new THREE.Plane(), dragHit = new THREE.Vector3();
-const rayAt = (e) => { ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); raycaster.setFromCamera(ndc, camera); };
+const setNdc = (e) => { const r = renderer.domElement.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1); };
+const rayAt = (e) => { setNdc(e); raycaster.setFromCamera(ndc, camera); };
 document.addEventListener('pointerdown', (e) => {
   if (!rigEdit || e.target !== renderer.domElement) return;
   rayAt(e);
@@ -764,44 +821,50 @@ document.addEventListener('pointermove', (e) => {
   const d = rigEdit?.drag; if (!d || e.pointerId !== d.id) return;
   e.stopPropagation(); rayAt(e);
   if (!raycaster.ray.intersectPlane(dragPlane, dragHit)) return;
-  const n = d.h.userData.rigJoint, cx = (rigEdit.handles.hips ?? d.h).position.x;
+  // mirror in the model's own space (not world X): the character may be turned
+  const n = d.h.userData.rigJoint, root = rigEdit.root, cx = root.worldToLocal((rigEdit.handles.hips ?? d.h).position.clone()).x;
   d.h.position.copy(dragHit);
   if (rigEdit.mirror) {
-    const twin = rigEdit.handles[swapSide(n)];
-    if (twin && twin !== d.h) twin.position.set(2 * cx - dragHit.x, dragHit.y, dragHit.z);
-    else if (!sideOfName(n) && n !== 'hips') d.h.position.x = cx; // centre joints stay on the centre line
+    const twin = rigEdit.handles[swapSide(n)], l = root.worldToLocal(dragHit.clone());
+    if (twin && twin !== d.h) twin.position.copy(root.localToWorld(l.set(2 * cx - l.x, l.y, l.z)));
+    else if (!sideOfName(n) && n !== 'hips') d.h.position.copy(root.localToWorld(l.set(cx, l.y, l.z))); // centre joints stay on the centre line
   }
   rigLines();
 }, true);
 document.addEventListener('pointerup', (e) => { if (rigEdit?.drag && e.pointerId === rigEdit.drag.id) { e.stopPropagation(); rigEdit.drag = null; } }, true);
+document.addEventListener('pointercancel', () => { if (rigEdit) rigEdit.drag = null; }, true);
 function endRigEdit(cancel) {
   if (!rigEdit) return;
   tc.detach(); tc.setSpace('local');
-  Object.values(rigEdit.handles).forEach((h) => scene.remove(h));
-  scene.remove(rigEdit.lines);
+  Object.values(rigEdit.handles).forEach((h) => { scene.remove(h); h.material.dispose(); });
+  scene.remove(rigEdit.lines); rigEdit.lines.geometry.dispose(); rigEdit.lines.material.dispose();
   rigEdit.c.dots.forEach((d) => (d.visible = showDots && !rigEdit.c.locked));
   rigEdit = null;
   P.style.display = 'none'; openPanel = null;
   if (cancel) toast('Rig unchanged');
 }
 async function applyRigEdit() {
+  if (!rigEdit) return;
   const { c, root } = rigEdit, t = c.type;
-  const ov = { bones: currentBones().map(([n, par, v]) => [n, par, root.worldToLocal(v).toArray()]) };
-  toast('Generating rig…');
-  IMPORTS[t].root = autoRig(IMPORTS[t].root, ov);
-  IMPORTS[t].rig = ov;
   try {
-    const rec = await idbDo('readonly', (st) => st.get(t));
-    if (rec) await idbDo('readwrite', (st) => st.put({ ...rec, rig: ov }, t));
-  } catch { /* not saved: the rig lasts this session */ }
-  endRigEdit();
-  pushUndo();
-  const pos = c.group.position.clone(), rot = c.group.quaternion.clone();
-  scene.remove(c.group); chars.splice(chars.indexOf(c), 1);
-  const n = await addCharacter(t);
-  n.group.position.copy(pos); n.group.quaternion.copy(rot);
-  select({ char: n });
-  toast('Rig generated and saved (' + ov.bones.length + ' bones)');
+    const ov = { bones: currentBones().map(([n, par, v]) => [n, par, root.worldToLocal(v).toArray()]) };
+    toast('Generating rig…');
+    IMPORTS[t].root = autoRig(IMPORTS[t].rawRoot ?? IMPORTS[t].root, ov);
+    IMPORTS[t].rig = ov;
+    try {
+      const rec = await idbDo('readonly', (st) => st.get(t));
+      if (rec) await idbDo('readwrite', (st) => st.put({ ...rec, rig: ov }, t));
+    } catch { /* not saved: the rig lasts this session */ }
+    endRigEdit();
+    pushUndo();
+    const pos = c.group.position.clone(), rot = c.group.quaternion.clone();
+    scene.remove(c.group); chars.splice(chars.indexOf(c), 1); disposeObject(c.group);
+    const n = await addCharacter(t);
+    n.group.position.copy(pos); n.group.quaternion.copy(rot);
+    select({ char: n });
+    toast('Rig generated and saved (' + ov.bones.length + ' bones)');
+  } catch (err) { toast('Rig failed: ' + (err?.message || err)); }
+  finally { endRigEdit(); }
 }
 
 // ---------- IK limbs (Rigify-style): drag a hand or foot and the arm or leg follows ----------
@@ -822,38 +885,61 @@ function aimBone(bone, cur, want) { // rotate bone so a point that is at `cur` m
 }
 function solveIK({ js: [a, b, e], leg }, target) {
   const pa = wpos(a), pb = wpos(b), pe = wpos(e), l1 = pa.distanceTo(pb), l2 = pb.distanceTo(pe);
+  if (l1 < 1e-5 || l2 < 1e-5) return;
   const dir = target.clone().sub(pa); const d = THREE.MathUtils.clamp(dir.length(), Math.abs(l1 - l2) + 1e-4, l1 + l2 - 1e-4); dir.normalize();
   const goal = pa.clone().addScaledVector(dir, d);
   // keep the current bend direction (elbows back, knees forward when the limb is straight)
   const pole = pb.clone().sub(pa); pole.addScaledVector(dir, -pole.dot(dir));
-  if (pole.lengthSq() < 1e-8) pole.set(0, 0, leg ? 1 : -1).addScaledVector(dir, -dir.z * (leg ? 1 : -1));
+  // straight limb: bend toward front/back, or toward +Y when the limb itself runs along Z
+  for (const f of [new THREE.Vector3(0, 0, leg ? 1 : -1), new THREE.Vector3(0, 1, 0)]) { if (pole.lengthSq() >= 1e-8) break; pole.copy(f).addScaledVector(dir, -f.dot(dir)); }
   pole.normalize();
   const x = (l1 * l1 - l2 * l2 + d * d) / (2 * d), y = Math.sqrt(Math.max(0, l1 * l1 - x * x));
   aimBone(a, pb, pa.clone().addScaledVector(dir, x).addScaledVector(pole, y));
   aimBone(b, wpos(e), goal);
 }
 function dropIkTarget() { if (ikTarget) { scene.remove(ikTarget.obj); ikTarget = null; } }
-tc.addEventListener('objectChange', () => { if (ikTarget && tc.object === ikTarget.obj) solveIK(ikTarget.chain, ikTarget.obj.position); });
+tc.addEventListener('objectChange', () => {
+  if (ikTarget && tc.object === ikTarget.obj) solveIK(ikTarget.chain, ikTarget.obj.position);
+  const c = sel?.char;
+  if (c && !sel.joint && tc.mode === 'scale' && tc.object === c.group) { // scale gizmo on a character sets its uniform size
+    const q = c.squash, w = 1 / Math.sqrt(q), g = c.group.scale;
+    c.size = THREE.MathUtils.clamp((g.x / w + g.y / q + g.z / w) / 3, 0.05, 20);
+    applyStretch(c); // writes the uniform scale back
+  }
+});
 
 // ---------- thumbnails (cards in the Add panel) ----------
-let thumbR, thumbFx;
+// Rendered with the main renderer into a render target (a second WebGL context risks losing the main one on Android).
 async function makeThumb(type) {
-  thumbR ??= new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
-  thumbR.setSize(160, 200, false);
-  thumbFx ??= new OutlineEffect(thumbR, { defaultThickness: 0.012, defaultColor: [0, 0, 0] });
+  const W = 160, H = 200, THUMB_HEMI = 1.0;
   const sc = new THREE.Scene();
-  sc.add(new THREE.HemisphereLight(0xffffff, 0x777777, 1.6));
+  sc.environment = scene.environment; sc.environmentIntensity = scene.environmentIntensity;
+  sc.add(new THREE.HemisphereLight(0xffffff, 0x777777, THUMB_HEMI));
   const dl = new THREE.DirectionalLight(0xffffff, 1.6); dl.position.set(1, 2, 3); sc.add(dl);
-  const c = STYLES[type] ? buildRig(type) : await buildGltf(type);
-  sc.add(c.group); c.group.updateMatrixWorld(true);
-  if (c.rig) updateTubes(c);
-  c.dots.forEach((d) => (d.visible = false));
-  const box = new THREE.Box3().setFromObject(c.group, true), size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
-  const half = Math.max(size.y / 2, size.x / 2 / 0.8) * 1.06;
-  const cam = new THREE.OrthographicCamera(-half * 0.8, half * 0.8, half, -half, 0.1, 50);
-  cam.position.set(ctr.x + half * 0.35, ctr.y + half * 0.1, ctr.z + 10); cam.lookAt(ctr);
-  thumbFx.render(sc, cam);
-  return thumbR.domElement.toDataURL('image/png');
+  const c = STYLES[type] ? buildRig(type) : IMPORTS[type]?.prop ? { group: buildPropGroup(type), dots: [] } : await buildGltf(type);
+  const rt = new THREE.WebGLRenderTarget(W, H, { samples: 4 });
+  rt.texture.colorSpace = THREE.SRGBColorSpace;
+  const prevRT = renderer.getRenderTarget(), prevCol = renderer.getClearColor(new THREE.Color()), prevA = renderer.getClearAlpha();
+  try {
+    sc.add(c.group); c.group.updateMatrixWorld(true);
+    if (c.rig) updateTubes(c);
+    c.dots.forEach((d) => (d.visible = false));
+    const box = new THREE.Box3().setFromObject(c.group, true), size = box.getSize(new THREE.Vector3()), ctr = box.getCenter(new THREE.Vector3());
+    const half = Math.max(size.y / 2, size.x / 2 / 0.8) * 1.06;
+    const cam = new THREE.OrthographicCamera(-half * 0.8, half * 0.8, half, -half, 0.1, size.z + 40);
+    cam.position.set(ctr.x + half * 0.35, ctr.y + half * 0.1, ctr.z + size.z / 2 + 10); cam.lookAt(ctr);
+    renderer.setRenderTarget(rt); renderer.setClearColor(0x000000, 0); renderer.clear();
+    renderer.render(sc, cam);
+    const px = new Uint8Array(W * H * 4);
+    renderer.readRenderTargetPixels(rt, 0, 0, W, H, px);
+    const cv = Object.assign(document.createElement('canvas'), { width: W, height: H }), img = new ImageData(W, H);
+    for (let y = 0; y < H; y++) img.data.set(px.subarray((H - 1 - y) * W * 4, (H - y) * W * 4), y * W * 4); // GL rows are bottom-up
+    cv.getContext('2d').putImageData(img, 0, 0);
+    return cv.toDataURL('image/png');
+  } finally {
+    renderer.setRenderTarget(prevRT); renderer.setClearColor(prevCol, prevA);
+    rt.dispose(); disposeObject(c.group);
+  }
 }
 
 // Outline only the big shapes. The inverted-hull outline draws a black ring around every mesh, so tiny inner
@@ -869,7 +955,11 @@ function tuneOutline(c) {
     const r = sphere.radius * Math.max(ws.x, ws.y, ws.z);
     const tiny = !o.userData.limb && r < 0.04 * H; // limb tubes rebuild every frame, keep them outlined
     // rig characters share one material across parts, so a tiny part gets its own copy before switching off
-    if (tiny || o.material.transparent) { o.material = o.material.clone(); o.material.userData.outlineParameters = { visible: false }; }
+    if (tiny || [].concat(o.material).some((m) => m.transparent)) {
+      const body = o.material === c.mat;
+      o.material = Array.isArray(o.material) ? o.material.map((m) => m.clone()) : o.material.clone();
+      for (const m of [].concat(o.material)) { m.userData.outlineParameters = { visible: false }; if (body) m.userData.body = true; }
+    }
   });
 }
 
@@ -878,17 +968,21 @@ let cel = false;
 const toonRamp = new THREE.DataTexture(new Uint8Array([140, 140, 140, 255, 255, 255, 255, 255]), 2, 1);
 toonRamp.minFilter = toonRamp.magFilter = THREE.NearestFilter; toonRamp.needsUpdate = true;
 function setCel(c, on) {
-  c.group.traverse((o) => {
+  (c.group ?? c).traverse((o) => {
     if (!o.isMesh || o.userData.isDot) return;
     if (on) {
       const pbr = (o.userData.pbrMat ??= o.material);
-      o.material = new THREE.MeshToonMaterial({ color: pbr.color, map: pbr.map ?? null, gradientMap: toonRamp });
-      o.material.userData.outlineParameters = pbr.userData.outlineParameters;
+      if (o.material !== pbr) [].concat(o.material).forEach((m) => m.dispose()); // already toon: drop the old one
+      const toon = (m) => {
+        const t = new THREE.MeshToonMaterial({ color: m.color, map: m.map ?? null, gradientMap: toonRamp, transparent: m.transparent, opacity: m.opacity, alphaTest: m.alphaTest, side: m.side });
+        t.userData.outlineParameters = m.userData.outlineParameters; return t;
+      };
+      o.material = Array.isArray(pbr) ? pbr.map(toon) : toon(pbr);
       o.receiveShadow = false; // self-shadowing speckles the flat bands; keep the cast shadow on the floor
-    } else if (o.userData.pbrMat) { o.material = o.userData.pbrMat; delete o.userData.pbrMat; o.receiveShadow = true; }
+    } else if (o.userData.pbrMat) { [].concat(o.material).forEach((m) => m.dispose()); o.material = o.userData.pbrMat; delete o.userData.pbrMat; o.receiveShadow = true; }
   });
 }
-function toggleCel() { cel = !cel; chars.forEach((c) => setCel(c, cel)); toast(cel ? '2D cel shading on' : '2D cel shading off'); }
+function toggleCel() { cel = !cel; [...chars, ...props.filter(isImportProp)].forEach((c) => setCel(c, cel)); toast(cel ? '2D cel shading on' : '2D cel shading off'); }
 
 // ---------- world state ----------
 const chars = [], props = [];
@@ -912,50 +1006,75 @@ const PROP_GEOS = {
   cylinder: () => new THREE.CylinderGeometry(0.25, 0.25, 0.6, 32), cone: () => new THREE.ConeGeometry(0.3, 0.6, 32),
   torus: () => new THREE.TorusGeometry(0.25, 0.08, 16, 48), stair: () => new THREE.BoxGeometry(1, 0.2, 0.4),
 };
+// An imported prop: a copy of the model at its real size, standing on the floor (min y = 0) and centred on x/z, no skeleton.
+// The copy shares geometry and materials with the stored import.
+function buildPropGroup(kind) {
+  const inner = SkeletonUtils.clone(IMPORTS[kind].root), g = new THREE.Group();
+  inner.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; });
+  g.add(inner); g.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(g);
+  if (box.isEmpty()) return g;
+  inner.position.set(-(box.min.x + box.max.x) / 2, -box.min.y, -(box.min.z + box.max.z) / 2);
+  // a scene-sized model already has its own outlines (and hundreds of meshes): skip the outline effect for it
+  if (Math.max(...box.getSize(new THREE.Vector3()).toArray()) > 3) inner.traverse((o) => o.isMesh && [].concat(o.material).forEach((m) => (m.userData.outlineParameters = { visible: false })));
+  return g;
+}
 function addProp(kind, state) {
-  const m = new THREE.Mesh(PROP_GEOS[kind](), new THREE.MeshStandardMaterial({ color: 0xc8c8c8, roughness: 0.6 }));
-  m.castShadow = m.receiveShadow = true;
+  const imp = kind.startsWith('import:');
+  const m = imp ? buildPropGroup(kind) : new THREE.Mesh(PROP_GEOS[kind](), new THREE.MeshStandardMaterial({ color: 0xc8c8c8, roughness: 0.6 }));
+  if (!imp) m.castShadow = m.receiveShadow = true;
   m.userData = { prop: true, kind };
-  if (state) { m.position.fromArray(state.pos); m.quaternion.fromArray(state.rot); m.scale.fromArray(state.scale); m.material.color.set(state.color); }
-  else m.position.set(1, 0.3, 0.5);
+  if (state) { m.position.fromArray(state.pos); m.quaternion.fromArray(state.rot); m.scale.fromArray(state.scale); if (!imp) m.material.color.set(state.color); }
+  else m.position.set(...(imp ? [0, 0, 0] : [1, 0.3, 0.5]));
   scene.add(m); props.push(m);
+  if (imp && cel) setCel(m, true);
   return m;
 }
 
 function charState(c) {
   const joints = {};
   for (const [k, j] of Object.entries(c.joints)) joints[k] = [...j.quaternion.toArray(), j.userData.stretch];
-  return { type: c.type, pos: c.group.position.toArray(), rot: c.group.quaternion.toArray(), squash: c.squash,
+  return { type: c.type, pos: c.group.position.toArray(), rot: c.group.quaternion.toArray(), squash: c.squash, size: c.size,
     hose: c.hose, bend: c.bend, color: c.color, expr: c.expr, hand: c.hand, locked: !!c.locked,
-    hipsPos: c.rig ? c.joints.hips.position.toArray() : null, joints };
+    hipsPos: (c.rig || c.autoRig) && c.joints.hips ? c.joints.hips.position.toArray() : null, joints };
 }
 function applyCharState(c, s) {
   c.group.position.fromArray(s.pos); c.group.quaternion.fromArray(s.rot);
-  Object.assign(c, { squash: s.squash, hose: s.hose, bend: s.bend ?? 1, color: s.color, expr: s.expr, locked: s.locked });
+  Object.assign(c, { squash: s.squash, size: s.size ?? 1, hose: s.hose, bend: s.bend ?? 1, color: s.color, expr: s.expr, locked: s.locked });
   for (const [k, v] of Object.entries(s.joints)) { const j = c.joints[k]; if (j) { j.quaternion.fromArray(v); j.userData.stretch = v[4] ?? 1; } }
-  if (s.hipsPos && c.rig) c.joints.hips.userData.base.fromArray(s.hipsPos);
+  if (s.hipsPos && c.joints.hips && (c.rig || c.autoRig)) { c.joints.hips.userData.base?.fromArray(s.hipsPos); c.joints.hips.position.fromArray(s.hipsPos); }
   if (c.rig) setHand(c, s.hand || 'relaxed');
   applyStretch(c); tint(c);
 }
-const sceneState = () => ({ chars: chars.map(charState), props: props.map((p) => ({ kind: p.userData.kind, pos: p.position.toArray(), rot: p.quaternion.toArray(), scale: p.scale.toArray(), color: '#' + p.material.color.getHexString() })) });
+const sceneState = () => ({ chars: chars.map(charState), props: props.map((p) => ({ kind: p.userData.kind, pos: p.position.toArray(), rot: p.quaternion.toArray(), scale: p.scale.toArray(), color: p.material ? '#' + p.material.color.getHexString() : null })) });
 
+const validScene = (st) => Array.isArray(st?.chars) && st.chars.every((s) => typeof s?.type === 'string' && Array.isArray(s.pos) && Array.isArray(s.rot) && s.joints && typeof s.joints === 'object')
+  && (st.props == null || (Array.isArray(st.props) && st.props.every((p) => p && (Object.prototype.hasOwnProperty.call(PROP_GEOS, p.kind) || (typeof p.kind === 'string' && p.kind.startsWith('import:'))) && Array.isArray(p.pos) && Array.isArray(p.rot) && Array.isArray(p.scale))));
+let loadGen = 0, busy = false;
+// scene loads / undo / redo run one at a time: a tap while one is running is ignored
+async function exclusive(fn) { if (busy) return; busy = true; try { return await fn(); } finally { busy = false; } }
 async function loadScene(st) {
+  const gen = ++loadGen;
   select(null);
-  for (const c of chars) scene.remove(c.group);
-  for (const p of props) scene.remove(p);
+  for (const c of chars) { scene.remove(c.group); disposeObject(c.group); }
+  for (const p of props) { scene.remove(p); disposeObject(p); }
   chars.length = props.length = 0;
   for (const s of st.chars) {
     if (!STYLES[s.type] && !MODELS[s.type] && !IMPORTS[s.type]) { toast('Imported model not loaded; import it again'); continue; }
-    await addCharacter(s.type, s);
+    const c = await addCharacter(s.type, s);
+    if (gen !== loadGen) { scene.remove(c.group); chars.splice(chars.indexOf(c), 1); disposeObject(c.group); return; } // a newer load took over
   }
-  for (const p of st.props || []) addProp(p.kind, p);
+  for (const p of st.props || []) {
+    if (p.kind.startsWith('import:') && !IMPORTS[p.kind]?.prop) { toast('Imported prop not loaded; import it again'); continue; }
+    addProp(p.kind, p);
+  }
 }
 
 // ---------- undo / redo ----------
 const undoStack = [], redoStack = [];
 function pushUndo() { undoStack.push(JSON.stringify(sceneState())); if (undoStack.length > 60) undoStack.shift(); redoStack.length = 0; }
-async function undo() { if (!undoStack.length) return toast('Nothing to undo'); redoStack.push(JSON.stringify(sceneState())); await loadScene(JSON.parse(undoStack.pop())); }
-async function redo() { if (!redoStack.length) return toast('Nothing to redo'); undoStack.push(JSON.stringify(sceneState())); await loadScene(JSON.parse(redoStack.pop())); }
+async function undo() { if (!undoStack.length) return toast('Nothing to undo'); await exclusive(async () => { redoStack.push(JSON.stringify(sceneState())); await loadScene(JSON.parse(undoStack.pop())); }); }
+async function redo() { if (!redoStack.length) return toast('Nothing to redo'); await exclusive(async () => { undoStack.push(JSON.stringify(sceneState())); await loadScene(JSON.parse(redoStack.pop())); }); }
 
 // ---------- poses ----------
 const PRESETS = {
@@ -980,15 +1099,17 @@ function applyPreset(c, name) {
     const e = p[k] || [0, 0, 0];
     j.quaternion.setFromEuler(new THREE.Euler(e[0] * D2R, e[1] * D2R, e[2] * D2R));
   }
-  c.joints.hips.userData.base.set(0, c.hipsY + (p._y || 0) * c.style.legK, 0);
-  if (c.autoRig) c.joints.hips.position.copy(c.joints.hips.userData.base);
+  const hips = c.joints.hips, hb = hips?.userData?.base;
+  if (hb) { hb.set(c.hipsRest?.x ?? 0, c.hipsY + (p._y || 0) * (c.style?.legK ?? 1), c.hipsRest?.z ?? 0); if (c.autoRig) hips.position.copy(hb); }
   applyStretch(c);
   if (name === 'Sad') { c.expr = 'sad'; drawFace(c); }
 }
 function resetPose(c) {
   pushUndo();
   for (const j of Object.values(c.joints)) { j.quaternion.copy(j.userData.rest || new THREE.Quaternion()); j.userData.stretch = 1; }
-  if (c.rig) c.joints.hips.userData.base.set(0, c.hipsY, 0);
+  const hips = c.joints.hips;
+  if (c.rig) hips.userData.base.set(0, c.hipsY, 0);
+  else if (c.autoRig && hips) { hips.userData.base.copy(c.hipsRest); hips.position.copy(c.hipsRest); } // presets (Sit, Jump) move the hips
   c.squash = 1; applyStretch(c);
 }
 const swapSide = (n) => n.replace(/L$|R$|Left|Right/, (m) => ({ L: 'R', R: 'L', Left: 'Right', Right: 'Left' }[m]));
@@ -998,10 +1119,11 @@ function mirror(c) {
   const snap = Object.fromEntries(Object.entries(c.joints).map(([k, j]) => [k, [j.quaternion.clone(), j.userData.stretch]]));
   for (const [k, [q, s]] of Object.entries(snap)) {
     const t = c.joints[swapSide(k)];
+    if (!t) continue; // asymmetric rig: no twin to mirror onto
     t.quaternion.set(q.x, -q.y, -q.z, q.w); // reflect across the body's YZ plane
     t.userData.stretch = s;
   }
-  const b = c.joints.hips.userData.base; b.x = -b.x;
+  const b = c.joints.hips?.userData?.base; if (b) b.x = -b.x;
   applyStretch(c);
 }
 
@@ -1013,19 +1135,20 @@ renderer.domElement.addEventListener('pointerdown', (e) => { down = { x: e.clien
 renderer.domElement.addEventListener('pointerup', (e) => {
   if (!down || down.axis || Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8) return (down = null);
   down = null;
-  ndc.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  setNdc(e);
   raycaster.setFromCamera(ndc, camera);
   if (rigEdit) return; // joints are dragged directly while editing a rig
   const live = chars.filter((c) => !c.locked);
   const dots = live.flatMap((c) => c.dots.filter((d) => d.visible));
   let hit = raycaster.intersectObjects(dots, false)[0];
   if (hit) return select({ char: hit.object.userData.char, joint: hit.object.userData.joint });
-  const bodies = [];
-  live.forEach((c) => c.group.traverse((o) => o.isMesh && !o.userData.isDot && bodies.push(o)));
-  hit = raycaster.intersectObjects([...bodies, ...props], false)[0];
+  const bodies = []; // locked characters stay pickable (body only) so they can be unlocked or deleted
+  chars.forEach((c) => c.group.traverse((o) => o.isMesh && !o.userData.isDot && bodies.push(o)));
+  hit = raycaster.intersectObjects([...bodies, ...props], true)[0];
   if (!hit) return select(null);
-  if (hit.object.userData.prop) return select({ prop: hit.object });
-  select({ char: hit.object.userData.char });
+  let o = hit.object; while (o && !o.userData.prop && !o.userData.char) o = o.parent; // imported props are groups: climb to the prop
+  if (o?.userData.prop) return select({ prop: o });
+  if (o) select({ char: o.userData.char });
 });
 
 let mode = 'rotate';
@@ -1038,19 +1161,20 @@ function select(s) {
     const obj = new THREE.Object3D(); obj.position.copy(wpos(s.joint)); scene.add(obj);
     ikTarget = { obj, chain }; mode = 'translate'; tc.setMode('translate'); tc.setSpace('world'); tc.attach(obj);
   } else if (s?.joint) { mode = 'rotate'; tc.setMode('rotate'); tc.setSpace('local'); tc.attach(s.joint); }
-  else if (s?.char) { mode = 'translate'; tc.setMode('translate'); tc.attach(s.char.group); }
+  else if (s?.char) { mode = 'translate'; tc.setMode('translate'); if (!s.char.locked) tc.attach(s.char.group); }
   else if (s?.prop) { mode = 'translate'; tc.setMode('translate'); tc.attach(s.prop); }
   $('#sel').style.display = s ? 'flex' : 'none';
   const c = s?.char;
   $('[data-act=lock]').textContent = c?.locked ? '🔒' : '🔓';
   for (const b of document.querySelectorAll('#sel button')) {
-    const charOnly = ['mirror', 'reset', 'squash', 'face', 'hands', 'lock'].includes(b.dataset.act || b.dataset.panel);
-    b.style.display = s?.prop && charOnly ? 'none' : '';
+    const key = b.dataset.act || b.dataset.panel, charOnly = ['mirror', 'reset', 'squash', 'face', 'hands', 'lock', 'ik', 'rig', 'dots'].includes(key);
+    b.style.display = (s?.prop && charOnly) || (key === 'enter' && !s?.prop) || (c?.locked && key !== 'lock' && key !== 'del') ? 'none' : '';
   }
   if (openPanel === 'squash' || openPanel === 'face' || openPanel === 'hands' || openPanel === 'color') renderPanel(openPanel);
 }
 function cycleMode() {
-  const modes = sel?.prop ? ['translate', 'rotate', 'scale'] : sel?.joint ? (sel.joint.name === 'hips' || /Hips$/.test(sel.joint.name) ? ['rotate', 'translate'] : ['rotate']) : ['translate', 'rotate'];
+  if (ikTarget) return toast('IK target only moves');
+  const modes = sel?.prop || (sel?.char && !sel.joint) ? ['translate', 'rotate', 'scale'] : sel?.joint ? (sel.joint.name === 'hips' || /Hips$/.test(sel.joint.name) ? ['rotate', 'translate'] : ['rotate']) : ['translate', 'rotate'];
   mode = modes[(modes.indexOf(mode) + 1) % modes.length];
   tc.setMode(mode); toast('Mode: ' + mode);
 }
@@ -1060,19 +1184,24 @@ let openPanel = null;
 const P = $('#panel');
 const btn = (label, fn, on) => { const b = document.createElement('button'); b.textContent = label; b.onclick = fn; if (on) b.classList.add('on'); return b; };
 const row = (...kids) => { const r = document.createElement('div'); r.className = 'row'; r.append(...kids); return r; };
-const slider = (label, min, max, step, val, fn) => {
+const slider = (label, min, max, step, val, fn, undoable = true) => {
   const l = document.createElement('label'); const i = document.createElement('input'); const v = document.createElement('span');
   Object.assign(i, { type: 'range', min, max, step, value: val }); v.textContent = (+val).toFixed(2);
   i.oninput = () => { v.textContent = (+i.value).toFixed(2); fn(+i.value); };
-  i.onpointerdown = () => pushUndo();
+  i.onpointerdown = () => { if (undoable) pushUndo(); };
   l.append(label, i, v); return l;
 };
-const swatches = (cur, fn) => {
+const swatches = (cur, fn, undoable = true) => {
   const r = row();
   for (const col of ['#efe9df', '#ffffff', '#f2c9a0', '#c68642', '#8d5524', '#ffd166', '#ef476f', '#06d6a0', '#118ab2', '#555555', '#222222']) {
-    const b = btn('', () => fn(col)); b.className = 'sw'; b.style.background = col; r.append(b);
+    const b = btn('', () => { if (undoable) pushUndo(); fn(col); }); b.className = 'sw'; b.style.background = col; r.append(b);
   }
-  const i = document.createElement('input'); i.type = 'color'; i.value = cur; i.oninput = () => fn(i.value); r.append(i);
+  const i = document.createElement('input'); i.type = 'color'; i.value = cur;
+  let pushed = false; // one undo step per picker session
+  i.onpointerdown = () => { if (undoable) pushUndo(); pushed = true; };
+  i.oninput = () => { if (undoable && !pushed) pushUndo(); pushed = true; fn(i.value); };
+  i.onchange = () => (pushed = false);
+  r.append(i);
   return r;
 };
 const charOf = () => sel?.char || chars[0];
@@ -1084,7 +1213,7 @@ function cards(items, removable) {
     const im = new Image(); im.alt = ''; im.loading = 'lazy'; if (img) im.src = img; im.onerror = () => (im.style.visibility = 'hidden');
     const cap = document.createElement('span'); cap.textContent = label;
     c.append(im, cap);
-    c.onclick = async () => { pushUndo(); toast('Loading ' + label + '…'); select({ char: await addCharacter(t) }); };
+    c.onclick = async () => { pushUndo(); toast('Loading ' + label + '…'); try { select(IMPORTS[t]?.prop ? { prop: addProp(t) } : { char: await addCharacter(t) }); } catch { undoStack.pop(); toast('Could not load ' + label); } };
     if (removable) {
       const x = document.createElement('span'); x.className = 'rm'; x.textContent = '✕'; x.title = 'Remove from my models';
       x.onclick = async (e) => { e.stopPropagation(); await removeImport(t); renderPanel('add'); toast('Removed ' + label); };
@@ -1099,38 +1228,38 @@ const PANELS = {
   add: () => [
     'Poseme characters (all features)', cards(Object.entries(STYLES).map(([t, st]) => [t, st.label, 'thumbs/' + t + '.png'])),
     'Rigged models', cards(Object.entries(MODELS).map(([t, [l]]) => [t, l, 'thumbs/' + t + '.png'])),
-    'My models (FBX, GLB, GLTF, OBJ; saved on this phone; models without bones are auto-rigged)',
+    'My models (FBX, GLB, GLTF, OBJ; saved on this phone; imports as a character are auto-rigged, as a prop they keep their size)',
     row(btn('＋ Import model…', () => pickFile('model'))),
     cards(Object.entries(IMPORTS).map(([t, m]) => [t, m.label, m.thumb]), true),
     'Props', row(...Object.keys(PROP_GEOS).map((k) => btn(k, () => { pushUndo(); select({ prop: addProp(k) }); }))),
   ],
   poses: () => {
-    const saved = JSON.parse(safeGet('poseme.saves') || '[]');
+    const saved = getSaves();
     return [
       'Preset poses (Poseme)', row(...Object.keys(PRESETS).map((n) => btn(n, () => { const c = charOf(); if (c) applyPreset(c, n); }))),
-      'Saved scenes', row(btn('＋ Save current', () => { saved.unshift({ name: 'Scene ' + new Date().toLocaleString(), st: sceneState() }); safeSet('poseme.saves', JSON.stringify(saved.slice(0, 30))); renderPanel('poses'); toast('Saved'); })),
-      row(...saved.map((s, i) => btn(s.name, async () => { pushUndo(); await loadScene(s.st); }))),
+      'Saved scenes', row(btn('＋ Save current', () => { if (addSave('Scene ')) { renderPanel('poses'); toast('Saved'); } })),
+      row(...saved.map((s, i) => btn(s.name, () => exclusive(async () => { if (!validScene(s.st)) return toast('That save is damaged'); pushUndo(); await loadScene(s.st); })))),
       row(btn('Delete all saves', () => { safeSet('poseme.saves', '[]'); renderPanel('poses'); }),
-        btn('Export JSON', () => saveFile(btoa(unescape(encodeURIComponent(JSON.stringify(sceneState())))), 'application/json', 'poseme-scene.json')),
+        btn('Export JSON', () => saveFile(b64utf8(JSON.stringify(sceneState())), 'application/json', 'poseme-scene.json')),
         btn('Import JSON', () => pickFile('json'))),
     ];
   },
   bg: () => [
-    swatches('#' + (scene.background.isColor ? scene.background.getHexString() : '8a8a8a'), (c) => { scene.background = new THREE.Color(c); }),
+    swatches('#' + (scene.background.isColor ? scene.background.getHexString() : '8a8a8a'), (c) => setBg(new THREE.Color(c)), false),
     row(btn('Image…', () => pickFile('image')), btn('Grid', () => { grid.visible = !grid.visible; renderPanel('bg'); }, grid.visible),
       btn('Floor', () => { floor.visible = !floor.visible; renderPanel('bg'); }, floor.visible)),
   ],
   light: () => [
-    slider('Direction', 0, 360, 1, light.az, (v) => { light.az = v; updateLight(); }),
-    slider('Height', 5, 90, 1, light.el, (v) => { light.el = v; updateLight(); }),
-    slider('Intensity', 0, 5, 0.05, light.power, (v) => { light.power = v; updateLight(); }),
+    slider('Direction', 0, 360, 1, light.az, (v) => { light.az = v; updateLight(); }, false),
+    slider('Height', 5, 90, 1, light.el, (v) => { light.el = v; updateLight(); }, false),
+    slider('Intensity', 0, 5, 0.05, light.power, (v) => { light.power = v; updateLight(); }, false),
     row(btn('Shadows', () => { sun.castShadow = !sun.castShadow; renderPanel('light'); }, sun.castShadow),
       btn('Arrows', () => { arrows.visible = !arrows.visible; renderPanel('light'); }, arrows.visible),
       btn('Outlines', () => { outlines = !outlines; renderPanel('light'); }, outlines),
       btn('2D cel shading', () => { toggleCel(); renderPanel('light'); }, cel)),
   ],
   camera: () => [
-    slider('Field of view', 15, 100, 1, camera.fov, (v) => { camera.fov = v; camera.updateProjectionMatrix(); }),
+    slider('Field of view', 15, 100, 1, camera.fov, (v) => { camera.fov = v; camera.updateProjectionMatrix(); }, false),
     row(btn('Front', () => setView(0, 1.1, 4.8)), btn('Back', () => setView(0, 1.1, -4.8)), btn('Left', () => setView(4.8, 1.1, 0)),
       btn('Right', () => setView(-4.8, 1.1, 0)), btn('Top', () => setView(0, 6, 0.01)), btn('Reset', resetView)),
   ],
@@ -1141,6 +1270,7 @@ const PANELS = {
       j ? slider('Stretch "' + j.name.replace('mixamorig', '') + '"', 0.3, 2.5, 0.01, j.userData.stretch, (v) => { j.userData.stretch = v; applyStretch(c); })
         : 'Tap a joint dot to stretch / squash that part',
       slider('Whole body squash ↕', 0.4, 1.8, 0.01, c.squash, (v) => { c.squash = v; applyStretch(c); }),
+      slider('Size', 0.1, 5, 0.01, c.size, (v) => { c.size = v; applyStretch(c); }),
     ];
     if (c.rig) out.push(
       row(btn('Rubber hose limbs', () => { pushUndo(); c.hose = !c.hose; renderPanel('squash'); }, c.hose)),
@@ -1150,6 +1280,9 @@ const PANELS = {
   },
   face: () => { const c = charOf(); return !c?.style?.face ? ['This character has no face to change'] : [row(...EXPRESSIONS.map((e) => btn(e, () => { pushUndo(); c.expr = e; drawFace(c); renderPanel('face'); }, c.expr === e)))]; },
   hands: () => { const c = charOf(); return !c?.fingers?.[1]?.length ? ['This character has no posable fingers'] : [row(...['open', 'relaxed', 'fist', 'point', 'peace', 'thumbsup'].map((h) => btn(h, () => { pushUndo(); setHand(c, h); renderPanel('hands'); }, c.hand === h)))]; },
+  import: () => [pendingFile ? pendingFile.name : '', row(
+    btn('Character (auto-rig)', () => doImport(false)), btn('Prop / scene (keep size, no rig)', () => doImport(true)),
+    btn('Cancel', () => { pendingFile = null; P.style.display = 'none'; openPanel = null; }))],
   rig: () => {
     if (!rigEdit) return ['Select an imported model, then tap 🦴'];
     const n = rigEdit.selected;
@@ -1166,11 +1299,15 @@ const PANELS = {
     ];
   },
   color: () => {
-    if (sel?.prop) return [swatches('#' + sel.prop.material.color.getHexString(), (col) => sel.prop.material.color.set(col))];
+    if (sel?.prop) {
+      const p = sel.prop;
+      return [slider('Size', 0.1, 5, 0.01, (p.scale.x + p.scale.y + p.scale.z) / 3, (v) => p.scale.setScalar(v)),
+        ...(p.material ? [swatches('#' + p.material.color.getHexString(), (col) => p.material.color.set(col))] : [])];
+    }
     const c = charOf(); return c ? [swatches(c.color, (col) => { c.color = col; tint(c); })] : [];
   },
 };
-const TITLES = { add: 'Add', poses: 'Poses', bg: 'Background', light: 'Light', camera: 'Camera', squash: 'Squash, stretch & rubber hose', face: 'Expression', hands: 'Hands', color: 'Color', rig: 'Skeleton editor (Rigify-style)' };
+const TITLES = { add: 'Add', poses: 'Poses', bg: 'Background', light: 'Light', camera: 'Camera', squash: 'Squash, stretch & rubber hose', face: 'Expression', hands: 'Hands', color: 'Color', rig: 'Skeleton editor (Rigify-style)', import: 'Import as…' };
 function renderPanel(name) {
   openPanel = name;
   P.innerHTML = '';
@@ -1178,28 +1315,44 @@ function renderPanel(name) {
   P.append(h, ...PANELS[name]().map((x) => (typeof x === 'string' ? Object.assign(document.createElement('div'), { textContent: x, style: 'margin:4px 0;opacity:.8' }) : x)));
   P.style.display = 'block';
 }
-function setView(x, y, z) { orbit.target.set(0, 1, 0); camera.position.set(x, y, z); orbit.update(); }
+function setView(x, y, z) { camera.near = 0.05; camera.updateProjectionMatrix(); orbit.target.set(0, 1, 0); camera.position.set(x, y, z); orbit.update(); }
 
 // ---------- files / platform bridge ----------
 function safeGet(k) { try { return localStorage.getItem(k); } catch { return null; } }
-function safeSet(k, v) { try { localStorage.setItem(k, v); } catch { toast('Storage unavailable'); } }
+function safeSet(k, v) { try { localStorage.setItem(k, v); return true; } catch { toast('Could not save (storage full or unavailable)'); return false; } }
+function getSaves() { const s = parseJSON(safeGet('poseme.saves'), []); return Array.isArray(s) ? s : []; }
+// builds the new list first; the stored list is only replaced when the write succeeds
+function addSave(prefix) { return safeSet('poseme.saves', JSON.stringify([{ name: prefix + new Date().toLocaleString(), st: sceneState() }, ...getSaves()].slice(0, 30))); }
+const b64utf8 = (s) => { const u = new TextEncoder().encode(s); let bin = ''; for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(bin); };
+function setBg(b) { if (scene.background?.isTexture) scene.background.dispose(); scene.background = b; }
 function saveFile(b64, mime, name) {
   if (window.Android?.saveFile) { toast(window.Android.saveFile(b64, mime, name)); return; }
   const a = document.createElement('a'); a.href = `data:${mime};base64,${b64}`; a.download = name; a.click();
 }
-let pickKind = null;
+let pickKind = null, pendingFile = null;
+async function doImport(asProp) {
+  const file = pendingFile; pendingFile = null;
+  P.style.display = 'none'; openPanel = null;
+  if (!file) return;
+  toast('Importing ' + file.name + '…');
+  try {
+    const t = await importModel(file, undefined, undefined, undefined, asProp);
+    pushUndo();
+    select(asProp ? { prop: addProp(t) } : { char: await addCharacter(t) });
+    toast(asProp ? 'Imported ' + file.name + ' as a prop' : IMPORTS[t].root.userData.autoRig ? 'Auto-rigged ' + file.name : 'Imported ' + file.name);
+  } catch (err) { toast('Could not import: ' + err.message); }
+}
 function pickFile(kind) { pickKind = kind; const f = $('#file'); f.value = ''; f.accept = kind === 'json' ? '.json,application/json' : kind === 'model' ? '.fbx,.glb,.gltf,.obj' : 'image/*'; f.click(); }
 $('#file').onchange = async (e) => {
   const file = e.target.files[0]; if (!file) return;
-  if (pickKind === 'model') {
-    toast('Importing ' + file.name + '…');
-    try { const t = await importModel(file); pushUndo(); select({ char: await addCharacter(t) }); toast(IMPORTS[t].root.userData.autoRig ? 'Auto-rigged ' + file.name : 'Imported ' + file.name); if (openPanel === 'add') renderPanel('add'); }
-    catch (err) { toast('Could not import: ' + err.message); }
-  } else if (pickKind === 'json') {
-    try { const st = JSON.parse(await file.text()); pushUndo(); await loadScene(st); toast('Scene imported'); } catch { toast('Not a Poseme scene file'); }
+  if (pickKind === 'model') { pendingFile = file; renderPanel('import'); } // asks: character or prop
+  else if (pickKind === 'json') {
+    const st = parseJSON(await file.text(), null);
+    if (!validScene(st)) return toast('Not a Poseme scene file');
+    try { await exclusive(async () => { pushUndo(); await loadScene(st); toast('Scene imported'); }); } catch { toast('Could not load that scene'); }
   } else {
     const url = URL.createObjectURL(file);
-    new THREE.TextureLoader().load(url, (t) => { t.colorSpace = THREE.SRGBColorSpace; scene.background = t; });
+    new THREE.TextureLoader().load(url, (t) => { t.colorSpace = THREE.SRGBColorSpace; setBg(t); URL.revokeObjectURL(url); }, undefined, () => { URL.revokeObjectURL(url); toast('Could not load that image'); });
   }
 };
 function screenshot() {
@@ -1220,21 +1373,31 @@ const ACTS = {
   rig: () => (sel?.char ? startRigEdit(sel.char) : toast('Select a character first')),
   cel: () => toggleCel(),
   shot: screenshot, undo, redo, mode: cycleMode,
-  save: () => { const saved = JSON.parse(safeGet('poseme.saves') || '[]'); saved.unshift({ name: 'Quick ' + new Date().toLocaleString(), st: sceneState() }); safeSet('poseme.saves', JSON.stringify(saved.slice(0, 30))); toast('Scene saved'); },
+  save: () => { if (addSave('Quick ')) toast('Scene saved'); },
   mirror: () => sel?.char && mirror(sel.char),
   reset: () => sel?.char && resetPose(sel.char),
   dup: async () => {
     if (!sel) return; pushUndo();
     if (sel.prop) { const p = sceneState().props[props.indexOf(sel.prop)]; p.pos[0] += 0.6; return select({ prop: addProp(p.kind, p) }); }
-    const s = charState(sel.char); s.pos[0] += 0.9; select({ char: await addCharacter(s.type, s) });
+    const s = charState(sel.char); s.pos[0] += 0.9;
+    try { select({ char: await addCharacter(s.type, s) }); } catch { undoStack.pop(); toast('Could not load ' + s.type); }
   },
   dots: () => { showDots = !showDots; chars.forEach((c) => c.dots.forEach((d) => (d.visible = showDots && !c.locked))); if (!showDots && sel?.joint) select({ char: sel.char }); },
   lock: () => { const c = sel?.char; if (!c) return; c.locked = !c.locked; c.dots.forEach((d) => (d.visible = showDots && !c.locked)); toast(c.locked ? 'Locked' : 'Unlocked'); select(null); },
+  enter: () => { // look inside the selected prop (a room): camera at its centre, eye height, looking toward -z
+    const p = sel?.prop; if (!p) return;
+    const b = new THREE.Box3().setFromObject(p), ctr = b.getCenter(new THREE.Vector3()), y = b.min.y + Math.min(1.6, 0.45 * (b.max.y - b.min.y));
+    camera.near = 0.01; camera.updateProjectionMatrix();
+    camera.position.set(ctr.x, y, ctr.z); orbit.target.set(ctr.x, y, ctr.z - 0.5); orbit.update();
+    grid.visible = false; // the grid would draw over the room floor
+    toast('Inside view (grid hidden; Camera > Reset to leave)');
+  },
   del: () => {
     if (!sel) return; pushUndo();
-    if (sel.prop) { scene.remove(sel.prop); props.splice(props.indexOf(sel.prop), 1); }
-    else { scene.remove(sel.char.group); chars.splice(chars.indexOf(sel.char), 1); }
-    select(null);
+    const dead = sel.prop ?? sel.char.group;
+    scene.remove(dead);
+    if (sel.prop) props.splice(props.indexOf(sel.prop), 1); else chars.splice(chars.indexOf(sel.char), 1);
+    select(null); disposeObject(dead);
   },
 };
 document.querySelectorAll('[data-act]').forEach((b) => (b.onclick = () => ACTS[b.dataset.act]()));
@@ -1242,13 +1405,25 @@ document.querySelectorAll('[data-panel]').forEach((b) => (b.onclick = () => (ope
 
 addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
 
+// rebuild limb tubes only when something they depend on changed (joint matrices, stretch, hose, bend)
+function tubesChanged(c) {
+  c.group.updateMatrixWorld(true);
+  const s = (c._sigB ??= []); s.length = 0;
+  s.push(c.hose ? 1 : 0, c.bend);
+  for (const [a, b, e] of LIMBS) for (const k of [a, b, e]) { const j = c.joints[k]; s.push(j.userData.stretch); for (const x of j.matrixWorld.elements) s.push(x); }
+  const old = c._sigA; c._sigA = s; c._sigB = old;
+  return !old || s.some((x, i) => x !== old[i]);
+}
 renderer.setAnimationLoop(() => {
-  for (const c of chars) if (c.rig) updateTubes(c);
+  for (const c of chars) if (c.rig && tubesChanged(c)) updateTubes(c);
   (outlines ? effect : renderer).render(scene, camera);
 });
 
-// test hook for automated checks
-window.poseme = { chars, props, addCharacter, applyPreset, mirror, select, sceneState, loadScene, undo, applyStretch, setHand, drawFace, renderPanel, scene, camera, orbit, THREE, IMPORTS, importModel, makeThumb, STYLES, MODELS, startRigEdit, applyRigEdit, rigState: () => rigEdit, tc, extrudeBone, deleteBone, fitTemplate, selectRigBone, solveIK, ikChainFor };
+renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefault(); toast('Graphics were reset, reloading…'); });
+renderer.domElement.addEventListener('webglcontextrestored', () => location.reload());
+
+// test hook for automated checks (only with ?debug)
+if (location.search.includes('debug')) window.poseme = { renderer, getSel: () => sel, chars, props, addCharacter, applyPreset, mirror, select, sceneState, loadScene, undo, applyStretch, setHand, drawFace, renderPanel, scene, camera, orbit, THREE, IMPORTS, importModel, makeThumb, STYLES, MODELS, addProp, resetPose, ACTS, startRigEdit, applyRigEdit, rigState: () => rigEdit, tc, extrudeBone, deleteBone, fitTemplate, selectRigBone, solveIK, ikChainFor };
 
 await addCharacter('poseme');
 $('#loading').remove();
