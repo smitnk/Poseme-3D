@@ -24,6 +24,9 @@ document.body.prepend(renderer.domElement);
 
 const effect = new OutlineEffect(renderer, { defaultThickness: 0.011, defaultColor: [0, 0, 0], defaultAlpha: 1 });
 let outlines = true;
+let renderUntil = 0; // keep drawing until this time (see the render loop at the bottom)
+function requestRender() { renderUntil = performance.now() + 1500; }
+requestRender();
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x8a8a8a);
 const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.05, 200);
@@ -50,6 +53,7 @@ for (let i = -1; i <= 1; i++) {
 }
 scene.add(arrows);
 function updateLight() {
+  requestRender();
   const d = new THREE.Vector3().setFromSphericalCoords(1, (90 - light.el) * D2R, light.az * D2R);
   sun.position.copy(d).multiplyScalar(12);
   sun.intensity = light.power;
@@ -129,6 +133,7 @@ function drawBlobFace(c, ctx, line) {
 
 const EXPRESSIONS = ['smile', 'neutral', 'surprised', 'sad', 'angry', 'wink', 'laugh', 'grin'];
 function drawFace(c) {
+  requestRender();
   if (!c.faceCanvas) return;
   const ctx = c.faceCanvas.getContext('2d'), W = 512, H = 256, cx = 128, ey = 112, my = 150;
   ctx.fillStyle = c.color; ctx.fillRect(0, 0, W, H);
@@ -329,6 +334,7 @@ function updateTubes(c) {
 
 const _one = new THREE.Vector3(1, 1, 1), _s = new THREE.Vector3();
 function applyStretch(c) {
+  requestRender();
   if (c.rig) {
     for (const j of Object.values(c.joints)) {
       const s = j.parent.userData?.stretch || 1;
@@ -347,6 +353,7 @@ function applyStretch(c) {
 }
 
 function setHand(c, pose) {
+  requestRender();
   c.hand = pose;
   const curls = { open: [0, 0, 0, 0], relaxed: [0.4, 0.5, 0.6, 0.3], fist: [1.7, 1.7, 1.7, 0.9], point: [0, 1.7, 1.7, 0.9], peace: [0, 0, 1.7, 0.9], thumbsup: [1.7, 1.7, 1.7, -0.6] }[pose];
   for (const s of [1, -1]) c.fingers[s].forEach((f, i) => {
@@ -474,6 +481,7 @@ async function importModel(file, id, thumb, rig, prop) {
     IMPORTS[t].thumb = await makeThumb(t);
     try { await idbDo('readwrite', (st) => st.put({ name: file.name, data: buf, thumb: IMPORTS[t].thumb, prop: !!prop }, t)); } catch { toast('Could not save to your library; it stays until you close the app'); }
   }
+  requestRender();
   return t;
 }
 
@@ -864,7 +872,7 @@ async function applyRigEdit() {
     select({ char: n });
     toast('Rig generated and saved (' + ov.bones.length + ' bones)');
   } catch (err) { toast('Rig failed: ' + (err?.message || err)); }
-  finally { endRigEdit(); }
+  finally { endRigEdit(); requestRender(); }
 }
 
 // ---------- IK limbs (Rigify-style): drag a hand or foot and the arm or leg follows ----------
@@ -884,6 +892,7 @@ function aimBone(bone, cur, want) { // rotate bone so a point that is at `cur` m
   bone.updateMatrixWorld(true);
 }
 function solveIK({ js: [a, b, e], leg }, target) {
+  requestRender();
   const pa = wpos(a), pb = wpos(b), pe = wpos(e), l1 = pa.distanceTo(pb), l2 = pb.distanceTo(pe);
   if (l1 < 1e-5 || l2 < 1e-5) return;
   const dir = target.clone().sub(pa); const d = THREE.MathUtils.clamp(dir.length(), Math.abs(l1 - l2) + 1e-4, l1 + l2 - 1e-4); dir.normalize();
@@ -938,7 +947,7 @@ async function makeThumb(type) {
     return cv.toDataURL('image/png');
   } finally {
     renderer.setRenderTarget(prevRT); renderer.setClearColor(prevCol, prevA);
-    rt.dispose(); disposeObject(c.group);
+    rt.dispose(); disposeObject(c.group); requestRender();
   }
 }
 
@@ -968,6 +977,7 @@ let cel = false;
 const toonRamp = new THREE.DataTexture(new Uint8Array([140, 140, 140, 255, 255, 255, 255, 255]), 2, 1);
 toonRamp.minFilter = toonRamp.magFilter = THREE.NearestFilter; toonRamp.needsUpdate = true;
 function setCel(c, on) {
+  requestRender();
   (c.group ?? c).traverse((o) => {
     if (!o.isMesh || o.userData.isDot) return;
     if (on) {
@@ -998,6 +1008,7 @@ async function addCharacter(type, state) {
   if (state) applyCharState(c, state);
   else c.group.position.x = (chars.length - 1) * 0.9 * (chars.length % 2 ? 1 : -1) / 1;
   c.dots.forEach((d) => (d.visible = showDots && !c.locked));
+  requestRender();
   return c;
 }
 
@@ -1028,6 +1039,7 @@ function addProp(kind, state) {
   else m.position.set(...(imp ? [0, 0, 0] : [1, 0.3, 0.5]));
   scene.add(m); props.push(m);
   if (imp && cel) setCel(m, true);
+  requestRender();
   return m;
 }
 
@@ -1068,6 +1080,7 @@ async function loadScene(st) {
     if (p.kind.startsWith('import:') && !IMPORTS[p.kind]?.prop) { toast('Imported prop not loaded; import it again'); continue; }
     addProp(p.kind, p);
   }
+  requestRender();
 }
 
 // ---------- undo / redo ----------
@@ -1091,6 +1104,7 @@ const PRESETS = {
   Sad: { spine: [15, 0, 0], neck: [20, 0, 0], head: [15, 0, 0], shoulderL: [10, 0, -80], shoulderR: [10, 0, 80] },
 };
 function applyPreset(c, name) {
+  requestRender();
   if (!c.rig && !c.autoRig) return toast('Presets work on Poseme characters and auto-rigged imports');
   pushUndo();
   const p = PRESETS[name];
@@ -1105,6 +1119,7 @@ function applyPreset(c, name) {
   if (name === 'Sad') { c.expr = 'sad'; drawFace(c); }
 }
 function resetPose(c) {
+  requestRender();
   pushUndo();
   for (const j of Object.values(c.joints)) { j.quaternion.copy(j.userData.rest || new THREE.Quaternion()); j.userData.stretch = 1; }
   const hips = c.joints.hips;
@@ -1114,6 +1129,7 @@ function resetPose(c) {
 }
 const swapSide = (n) => n.replace(/L$|R$|Left|Right/, (m) => ({ L: 'R', R: 'L', Left: 'Right', Right: 'Left' }[m]));
 function mirror(c) {
+  requestRender();
   if (!c.rig && !c.autoRig) return toast('Mirror works on Poseme characters and auto-rigged imports');
   pushUndo();
   const snap = Object.fromEntries(Object.entries(c.joints).map(([k, j]) => [k, [j.quaternion.clone(), j.userData.stretch]]));
@@ -1153,6 +1169,7 @@ renderer.domElement.addEventListener('pointerup', (e) => {
 
 let mode = 'rotate';
 function select(s) {
+  requestRender();
   sel = s;
   tc.detach();
   dropIkTarget();
@@ -1324,7 +1341,7 @@ function getSaves() { const s = parseJSON(safeGet('poseme.saves'), []); return A
 // builds the new list first; the stored list is only replaced when the write succeeds
 function addSave(prefix) { return safeSet('poseme.saves', JSON.stringify([{ name: prefix + new Date().toLocaleString(), st: sceneState() }, ...getSaves()].slice(0, 30))); }
 const b64utf8 = (s) => { const u = new TextEncoder().encode(s); let bin = ''; for (let i = 0; i < u.length; i += 0x8000) bin += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(bin); };
-function setBg(b) { if (scene.background?.isTexture) scene.background.dispose(); scene.background = b; }
+function setBg(b) { requestRender(); if (scene.background?.isTexture) scene.background.dispose(); scene.background = b; }
 function saveFile(b64, mime, name) {
   if (window.Android?.saveFile) { toast(window.Android.saveFile(b64, mime, name)); return; }
   const a = document.createElement('a'); a.href = `data:${mime};base64,${b64}`; a.download = name; a.click();
@@ -1403,7 +1420,7 @@ const ACTS = {
 document.querySelectorAll('[data-act]').forEach((b) => (b.onclick = () => ACTS[b.dataset.act]()));
 document.querySelectorAll('[data-panel]').forEach((b) => (b.onclick = () => (openPanel === b.dataset.panel ? (P.style.display = 'none', openPanel = null) : renderPanel(b.dataset.panel))));
 
-addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); requestRender(); });
 
 // rebuild limb tubes only when something they depend on changed (joint matrices, stretch, hose, bend)
 function tubesChanged(c) {
@@ -1414,8 +1431,13 @@ function tubesChanged(c) {
   const old = c._sigA; c._sigA = s; c._sigB = old;
   return !old || s.some((x, i) => x !== old[i]);
 }
+// render on demand: big models are costly to skin 3x per frame, so draw only while something changed (+1.5 s tail for async results)
+for (const e of ['pointerdown', 'pointermove', 'pointerup', 'wheel', 'keydown', 'input', 'click', 'change']) document.addEventListener(e, requestRender, { capture: true, passive: true });
+orbit.addEventListener('change', requestRender);
+tc.addEventListener('change', requestRender);
 renderer.setAnimationLoop(() => {
-  for (const c of chars) if (c.rig && tubesChanged(c)) updateTubes(c);
+  if (performance.now() > renderUntil) return;
+  for (const c of chars) if (c.rig && tubesChanged(c)) { updateTubes(c); requestRender(); }
   (outlines ? effect : renderer).render(scene, camera);
 });
 
@@ -1423,7 +1445,7 @@ renderer.domElement.addEventListener('webglcontextlost', (e) => { e.preventDefau
 renderer.domElement.addEventListener('webglcontextrestored', () => location.reload());
 
 // test hook for automated checks (only with ?debug)
-if (location.search.includes('debug')) window.poseme = { renderer, getSel: () => sel, chars, props, addCharacter, applyPreset, mirror, select, sceneState, loadScene, undo, applyStretch, setHand, drawFace, renderPanel, scene, camera, orbit, THREE, IMPORTS, importModel, makeThumb, STYLES, MODELS, addProp, resetPose, ACTS, startRigEdit, applyRigEdit, rigState: () => rigEdit, tc, extrudeBone, deleteBone, fitTemplate, selectRigBone, solveIK, ikChainFor };
+if (location.search.includes('debug')) window.poseme = { renderer, getSel: () => sel, chars, props, addCharacter, requestRender, applyPreset, mirror, select, sceneState, loadScene, undo, applyStretch, setHand, drawFace, renderPanel, scene, camera, orbit, THREE, IMPORTS, importModel, makeThumb, STYLES, MODELS, addProp, resetPose, ACTS, startRigEdit, applyRigEdit, rigState: () => rigEdit, tc, extrudeBone, deleteBone, fitTemplate, selectRigBone, solveIK, ikChainFor };
 
 await addCharacter('poseme');
 $('#loading').remove();
