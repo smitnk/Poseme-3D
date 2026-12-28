@@ -1,0 +1,26 @@
+PASS 54 distinct gesture scores and hand poses
+✔ v39/tests/dialogue.test.mjs (759.89699ms)
+aria 12 joints passed bidirectional twist stops and recovery
+iris 12 joints passed bidirectional twist stops and recovery
+puff 12 joints passed bidirectional twist stops and recovery
+pip 12 joints passed bidirectional twist stops and recovery
+pear 12 joints passed bidirectional twist stops and recovery
+reed 12 joints passed bidirectional twist stops and recovery
+pebble 12 joints passed bidirectional twist stops and recovery
+loop 12 joints passed bidirectional twist stops and recovery
+bento 12 joints passed bidirectional twist stops and recovery
+mallow 12 joints passed bidirectional twist stops and recovery
+mochi 12 joints passed bidirectional twist stops and recovery
+biscuit 12 joints passed bidirectional twist stops and recovery
+pico 6 joints passed bidirectional twist stops and recovery
+✔ v39/tests/limits.test.mjs (910.619383ms)
+Verified exact Biscuit; 324 shared action/pose pairs (174 new), 10 Pico extras, 334 distinct source tracks.
+✔ v39/tests/pack.test.mjs (1712.720613ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1752.029988

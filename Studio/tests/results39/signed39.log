@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=Poseme Studio 38
+Signer #1 certificate SHA-256 digest: 5ec013f28a2b9435c1b83cdf6d33b6c2874df12e59e4f08bb506e2ac4b5bce61
+Signer #1 certificate SHA-1 digest: e2fe17a80f6066cbddf8caf166ac633a32fa22ac
+Signer #1 certificate MD5 digest: bac60f514fb18a2ae0cb8c1692905b52
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 5da85364f09c73fd6ea68045287e498f2ce4e4b44c05a69faab052d5ef2f2f7b
+Signer #1 public key SHA-1 digest: a2facdd18e6bcc4767a75341ef6345ccf7612d65
+Signer #1 public key MD5 digest: 8e7dad9220d42bc74d548a8d0c86df73

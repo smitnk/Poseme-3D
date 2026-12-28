@@ -1,0 +1,18 @@
+{
+  "UAL1.glb": {
+    "url": "https://raw.githubusercontent.com/tilakpatell/tilakverse-assets/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/universal-animation-library/Unreal-Godot/UAL1.glb",
+    "sha256": "d1cb4537efa4c06a953ca951e5935062f88c2580ac68e45045592d587bddb43d"
+  },
+  "UAL2.glb": {
+    "url": "https://raw.githubusercontent.com/tilakpatell/tilakverse-assets/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/universal-animation-library-2/Unreal-Godot/UAL2.glb",
+    "sha256": "ad3ae049c7d3d4846133b59dba6218fdabebe05d3aec646caef6665f6c540684"
+  },
+  "BeatChest_FW.bvh": {
+    "url": "https://drive.google.com/uc?id=1mHANx5SHwYaSXbvvO2TPeb7ODppNNLa2&export=download",
+    "sha256": "267caccc5a6572779515f47ac47c9f4dce1d43f14e2ca86af3304d7a89fd794b"
+  },
+  "BouncyLeft_FW.bvh": {
+    "url": "https://drive.google.com/uc?id=1K_a4xUSfGxR-oYAExjBX_2mbxP9gTia6&export=download",
+    "sha256": "e2e41a60d84388a37acc1e4202a68f42c5420e6999451658e431e427fb780877"
+  }
+}

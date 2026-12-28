@@ -1,0 +1,49 @@
+from playwright.sync_api import sync_playwright
+import os
+from pathlib import Path
+from urllib.parse import urlparse
+web=Path(__file__).resolve().parents[1]/'app/src/main/assets/web'
+web=Path(os.environ.get("POSEME_WEB",web)).resolve()
+def serve(route):
+ path=urlparse(route.request.url).path.lstrip('/') or 'index.html'
+ f=(web/path).resolve()
+ if not f.is_relative_to(web) or not f.is_file(): return route.abort()
+ route.fulfill(path=f)
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.environ['CHROMIUM'],args=['--disable-extensions','--disable-accelerated-2d-canvas','--disable-gpu-compositing','--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+ t=b.new_page(viewport={'width':750,'height':390},has_touch=True)
+ t.route('**/*',serve)
+ errors=[]
+ t.on('pageerror',lambda e: (print(e), errors.append(e)))
+ t.on('console',lambda msg: print(msg.text[:150]) if msg.type=='error' or 'Binding' in msg.text else None)
+ t.set_default_timeout(120000)
+ t.goto('https://poseme.test/?debug',wait_until='domcontentloaded')
+ t.wait_for_function('window.poseme && poseme.chars.length')
+
+ import base64,json,struct
+ dest=Path('parts37');dest.mkdir(exist_ok=True)
+ types=t.evaluate("""async()=>{
+ window.fac=await import('./face-surface.js');window.neutral=(await import('./face-bank.js')).blank();
+ return Object.keys((await import('./face-fits.js')).fits)
+ }""")
+ for type in types:
+  pos,uv,idx,png=t.evaluate("""type=>{
+   const geo=fac.surface(type),cv=document.createElement('canvas');cv.width=cv.height=384;
+   fac.paintLook(cv,type,neutral);
+   const {position,uv}=geo.attributes;
+   const result=[[...position.array],Array.from(uv.array,(x,i)=>i%2?1-x:x),[...geo.index.array],cv.toDataURL().split(',')[1]];
+   geo.dispose();return result
+  }""",type)
+  buf=bytearray()
+  views=[]
+  def view(raw):
+   views.append(dict(buffer=0,byteOffset=len(buf),byteLength=len(raw)))
+   buf.extend(raw);buf.extend(bytes(-len(buf)%4))
+  view(struct.pack('<%df'%len(pos),*pos));view(struct.pack('<%df'%len(uv),*uv));view(struct.pack('<%dH'%len(idx),*idx));view(base64.b64decode(png))
+  acc=[dict(componentType=5126,bufferView=0,type='VEC3',count=len(pos)//3,min=[min(pos[i::3]) for i in range(3)],max=[max(pos[i::3]) for i in range(3)]),dict(componentType=5126,bufferView=1,type='VEC2',count=len(uv)//2),dict(componentType=5123,bufferView=2,type='SCALAR',count=len(idx))]
+  g=dict(asset=dict(version='2.0',generator='Poseme Studio 3.7'),scene=0,scenes=[dict(nodes=[0])],nodes=[dict(mesh=0,name=type+' face',extras=dict(parentJoint='Head',posemeType=type))],meshes=[dict(primitives=[dict(attributes=dict(POSITION=0,TEXCOORD_0=1),indices=2,material=0)])],buffers=[dict(byteLength=len(buf))],bufferViews=views,accessors=acc,images=[dict(bufferView=3,mimeType='image/png')],textures=[dict(source=0)],materials=[dict(alphaMode='BLEND',extensions=dict(KHR_materials_unlit={}),pbrMetallicRoughness=dict(baseColorTexture=dict(index=0),metallicFactor=0))],extensionsUsed=['KHR_materials_unlit'])
+  doc=json.dumps(g,allow_nan=False).encode();doc+=b' '*(-len(doc)%4)
+  raw=struct.pack('<4sIII4s',b'glTF',2,28+len(doc)+len(buf),len(doc),b'JSON')+doc+struct.pack('<I4s',len(buf),b'BIN\0')+buf
+  (dest/(type+'-face.glb')).write_bytes(raw)
+ assert not errors and len(types)==34
+ b.close()

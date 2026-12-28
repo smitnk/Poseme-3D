@@ -1,0 +1,100 @@
+.pad-active #focus-stage{display:none}
+body.pad-active #stage{top:50px;height:calc(100% - 50px)}
+#pose-pad{--mint:#8ef3c7;--blue:#8ccaff;--tint:#182236ec;--diam:clamp(96px,min(17vw,30vh),152px);position:absolute;inset:0;pointer-events:none;z-index:3;color:white}
+#pose-pad button,#pose-pad select,.pad-wheel,.pad-node{pointer-events:auto;touch-action:none}
+#pose-pad button,#pose-pad select{min-width:38px;height:38px;min-height:38px;padding:0 11px;border-radius:11px;font-size:13px;font-weight:600;background:var(--tint);color:#fff;gap:6px}
+#pose-pad button:active,#pose-pad button[aria-pressed=true],#pose-pad .pad-done{color:#0c3029;background:var(--mint)}
+#pose-pad button:disabled{opacity:.37}
+#pose-pad svg:not(.pad-guides){width:19px;height:19px;stroke-linecap:round;stroke-linejoin:round}
+.pad-top{display:flex;align-items:center;gap:6px;position:absolute;top:-50px;width:100%;height:50px;padding:5px 12px;background:#141b29;pointer-events:auto}
+#pose-pad .pad-top select{flex:1;min-width:0;font-size:15px;padding:0 8px;border:1px solid #44536d;background:#283449;text-align:center}
+#pose-pad .pad-top button{background:#283449}
+.pad-parts,.pad-tools{position:absolute;display:flex;gap:5px;flex-direction:column;top:11px}
+.pad-parts{left:12px}.pad-tools{right:12px}
+#pose-pad :is(.pad-parts,.pad-tools) button{min-width:68px;box-shadow:0 1px 3px #14243928}
+.pad-modes{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);border-radius:14px;background:var(--tint);padding:4px;display:flex;gap:2px}
+#pose-pad .pad-modes button,#pose-pad .pad-modes select{height:33px;min-height:33px;background:transparent;padding:0 11px}
+#pose-pad .pad-modes select{width:72px;background:#35445a;padding:0 5px}
+.pad-stick{position:absolute;bottom:12px;display:flex;align-items:center;gap:6px;flex-direction:column;--tone:var(--mint)}
+.pad-left{left:max(12px,3vw)}.pad-right{right:max(12px,3vw);--tone:var(--blue)}
+.pad-stick span{padding:5px 10px;border-radius:9px;background:var(--tint);font-size:12px;font-weight:650;color:var(--tone)}
+.pad-wheel{width:var(--diam);height:var(--diam);border-radius:50%;display:grid;place-items:center;position:relative;border:1px solid #f4fdff99;background:radial-gradient(circle,#213049c7 46%,#15243be3 47%);box-shadow:0 3px 12px #12243c38,inset 0 0 0 3px #172131,inset 0 0 0 4px #bcdcff50}
+.pad-wheel:before,.pad-wheel:after,.pad-cross:before,.pad-cross:after{content:'';position:absolute;left:calc(50% - 3px);top:9%;width:6px;height:6px;border-top:2px solid var(--tone);border-left:2px solid var(--tone);transform:rotate(45deg)}
+.pad-wheel:after{top:auto;bottom:9%;transform:rotate(225deg)}
+.pad-cross{position:absolute;inset:0;transform:rotate(90deg)}
+.pad-cross:after{top:auto;bottom:9%;transform:rotate(225deg)}
+.pad-knob{width:39%;height:39%;background:linear-gradient(140deg,#fff8,transparent 75%),var(--tone);border-radius:50%;box-shadow:0 4px 8px #0715318a,inset 0 -3px 0 #081c382e;border:1px solid #fff9}
+.pad-wheel.held{outline:3px solid var(--tone);outline-offset:-3px}
+#pose-pad .pad-guides{position:absolute;width:100%;height:100%;inset:0;overflow:hidden;stroke-width:1.8;pointer-events:none}
+.pad-guides line{stroke:#1230478c;stroke-width:2;stroke-dasharray:4 3}
+.pad-node{color:#93f7cc;cursor:pointer}
+.pad-node.left{color:#ff9985}.pad-node.right{color:#72c8ff}
+.pad-mark{stroke:currentColor;fill:#14233cc9}
+.pad-center{stroke:none;fill:currentColor}
+.pad-halo{fill:none;stroke:#fff;stroke-width:2;display:none}
+.chosen .pad-halo{display:block}
+.chosen .pad-mark{stroke:#fff;fill:currentColor}
+.chosen .pad-center{fill:#153045}
+.pad-cursor{fill:none;stroke:white;stroke-dasharray:4 2}
+@media(orientation:portrait){
+  #pose-pad{--diam:clamp(98px,31vw,160px)}
+  .pad-stick{bottom:66px}
+  .pad-top{gap:3px;padding:5px}
+  #pose-pad .pad-top button{min-width:34px;padding:0 7px;font-size:0;gap:0}
+  #pose-pad .pad-top select{font-size:13px}
+  .pad-parts,.pad-tools{flex-direction:row;top:8px;left:auto;right:8px}
+  .pad-parts{left:8px;right:auto}
+  #pose-pad :is(.pad-parts,.pad-tools) button{min-width:0;padding:0 8px;font-size:12px}
+}
+@media(orientation:landscape) and (max-height:360px){
+  #pose-pad{--diam:clamp(76px,27vh,98px)}
+  #pose-pad :is(.pad-parts,.pad-tools) button{min-height:32px;height:32px}
+  .pad-stick{bottom:6px}
+}
+@media(max-width:365px){
+  #pose-pad :is(.pad-parts,.pad-tools) button{padding:0 5px}
+}
+#sel .pad-entry{background:var(--accent);color:#102c27}
+#pose-pad .pad-top{position:fixed;top:env(safe-area-inset-top);left:env(safe-area-inset-left);right:env(safe-area-inset-right);width:auto;z-index:4}
+#pose-pad .pad-modes button[aria-pressed=true],#pose-pad .pad-top .pad-done{background:var(--mint);color:#102b24}
+#pose-pad .pad-top button[aria-pressed=true]{background:#225044;color:var(--mint)}
+.pad-options{display:flex;gap:5px;align-items:center}
+#pose-pad .pad-options select{width:108px;min-width:0;flex:none;font-size:13px}
+#pose-pad .pad-options .locked{color:#ffe49d;border-color:#ffce77}
+#pose-pad .pad-options button{font-size:13px;padding:0 9px}
+#pose-pad .pad-options [hidden]{display:none}
+#pose-pad .pad-options [aria-pressed=true]{background:#8ef3c7;color:#123b33}
+#pose-pad.touch-only .pad-stick{display:none}
+.pad-hint{position:absolute;left:50%;transform:translateX(-50%);padding:5px 11px;top:7px;
+background:#162135e8;color:#dcfff0;font-size:12px;border-radius:10px;pointer-events:none;white-space:nowrap;max-width:88%;overflow:hidden;text-overflow:ellipsis}
+.pad-hint.blocked{background:#4d321a;color:#ffde97}
+.pad-hint:empty{display:none}
+.pad-cursor{touch-action:none}
+.pad-node{cursor:grab}
+.pad-node:active{cursor:grabbing}
+@media(orientation:portrait),(max-width:780px){
+ #pose-pad .pad-options{position:absolute;top:102px;left:50%;transform:translateX(-50%);gap:4px}
+ #pose-pad .pad-options button,#pose-pad .pad-options select{font-size:12px;height:34px;min-height:34px;padding:0 7px}
+ #pose-pad .pad-options select{width:99px}
+ .pad-hint{top:auto;bottom:58px}
+}
+@media(orientation:landscape) and (max-width:780px){
+ #pose-pad .pad-options{top:55px}
+ .pad-hint{top:auto;bottom:53px}
+}
+@media(orientation:portrait){
+ #pose-pad:not(.touch-only) .pad-hint{bottom:auto;top:91px}
+}
+.pad-guides .pad-trace{stroke:#123047;stroke-width:2.8;stroke-dasharray:4 4}
+.pad-tip{fill:#8ef3c74a;stroke:white;stroke-width:2.4}
+.pad-tip.blocked{stroke:#ffb45e;fill:#f79b4f59}
+/* Android Chromium consults the SVG viewport and its HTML ancestors when
+   deciding whether to cancel pointer input in favour of page scrolling. */
+#pose-pad,#pose-pad .pad-guides,#pose-pad .pad-node *{touch-action:none}
+body.pad-active #stage{touch-action:none}
+#pose-pad.skeleton-editor .pad-done{font-size:13px;padding:0 10px}
+@media(max-width:540px){
+ #pose-pad.skeleton-editor .pad-done svg{display:none}
+ #pose-pad.skeleton-editor .pad-tools button{padding:0 5px}
+ #pose-pad.skeleton-editor .pad-parts button{padding:0 5px}
+}

@@ -1,0 +1,125 @@
+# Source track number | Library action | Still pose
+[Everyday]
+94|Wave hello|Friendly wave
+81|Cheer aloud|Victory salute
+49|Shift weight|Glance aside
+50|Interact|Hand forward
+51|Pick up|Picking reach
+55|Throw|Throwing stance
+56|Use item|Item in hand
+46|Flinch|Light impact
+47|Recoil|Heavy impact
+[Locomotion]
+78|Walk briskly|Brisk stride
+79|Walk with a swing|Swinging stride
+80|Walk slowly|Slow step
+69|Walk backwards|Back step
+75|Run fast|Sprint stride
+76|Run low|Runner in motion
+65|Strafe left|Left crossing step
+66|Strafe right|Right crossing step
+63|Run with bow|Archer stride
+64|Run with rifle|Patrol stride
+67|Sneak|Quiet step
+58|Crouch walk|Low stance
+57|Crawl|On all fours
+[Agility]
+70|Long jump|Long jump apex
+71|Short hop|Hop in flight
+74|Spring up|Jump takeoff
+73|Land a jump|Landing crouch
+60|Dodge forward|Forward feint
+59|Dodge back|Backwards lean
+61|Dodge left|Left evasion
+62|Dodge right|Right evasion
+[Floor & seat]
+86|Sit on chair|Chair descent
+88|Get up from chair|Chair rise
+89|Sit on floor|Settling down
+90|Rest on floor|Floor seat
+91|Get up from floor|Pushing upright
+82|Lie down|Reclining
+84|Get up from lying|Halfway up
+85|Push-ups|Push-up hold
+92|Sit-ups|Ab curl
+[Stage combat]
+20|Boxing bounce|Hands up guard
+19|Punch|Extended punch
+18|Front kick|Kick extension
+11|Raise guard|High block
+12|Counterattack|Block and strike
+13|Absorb hit|Bracing for impact
+0|Overhand chop|Overhand strike
+1|Jumping chop|Aerial strike
+2|Diagonal cut|Diagonal slash
+3|Horizontal cut|Level slash
+4|Forward thrust|Duel stance
+5|Two-hand chop|Two-hand swing
+6|Two-hand sweep|Wide sweep
+7|Spin attack|Turning strike
+8|Continuous spin|Spinning hold
+9|Two-hand thrust|Two-hand extension
+15|Dual chop|Twin strike
+16|Dual slash|Double sweep
+17|Dual thrust|Twin points
+[Archery & aim]
+31|Draw bow|Bow drawn
+32|Draw bow upward|High draw
+34|Loose arrow|Release stance
+35|Loose arrow upward|High release
+22|One-hand aim|Single-hand sight
+23|One-hand reload|Close reload
+24|Single shot|Single-hand recoil
+26|Two-hand aim|Steady aim
+27|Two-hand reload|Two-hand reset
+28|Two-hand shot|Two-hand recoil
+[Fantasy]
+36|Raise magic|Enchantment
+37|Magic blast|Blast release
+38|Channel magic|Casting focus
+39|Cast long spell|Spell in motion
+40|Summon|Summoning gesture
+106|Taunt|Challenger
+107|Long taunt|Long challenge
+108|Undead shuffle|Stiff stride
+[Fishing]
+115|Cast line|Casting arc
+114|Fish bites|Hooked
+120|Tug line|Line taut
+118|Reel in|Reeling grip
+119|Fight the current|Pull against weight
+116|Land the catch|Catch secured
+[Workshop]
+110|Chop wood|Woodcutter swing
+111|Steady chopping|Axe rhythm
+112|Dig a hole|Shovel scoop
+113|Steady digging|Shovel lift
+121|Hammer a nail|Hammer swing
+122|Hammer repeatedly|Hammer rhythm
+126|Pick a lock|Bent over lock
+127|Steady lockpicking|Locksmith grip
+128|Break rock|Miner swing
+129|Steady mining|Mining rhythm
+130|Saw wood|Sawyer stance
+131|Steady sawing|Saw stroke
+133|Workshop task A|First work stance
+134|Workshop task B|Second work stance
+135|Workshop task C|Third work stance
+136|Work cycle A|First work grip
+137|Work cycle B|Second work grip
+138|Work cycle C|Third work grip
+[Reactions]
+42|Drop back|Knocked down
+44|Slow collapse|Losing strength
+[Fantasy]
+98|Undead awakening|Reawakened
+102|Undead idle|Undead stance
+[Stage combat]
+10|Two-hand ready|Two-hand guard
+14|Hold a block|Shield stance
+[Archery & aim]
+25|One-hand burst|One-hand follow-through
+29|Two-hand burst|Two-hand follow-through
+[Floor & seat]
+87|Rest in chair|Seated pause
+83|Rest lying down|Lying still

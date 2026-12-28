@@ -1,0 +1,63 @@
+aria { down: 69, roll: 0, spread: 4, air: 0.7414961214285393 } [ [ 'Expression', 'Cel', 2437 ] ]
+Distinct aria 139
+iris { down: 70, roll: 0, spread: 5, air: 0.9657916801843954 } [ [ 'Expression', 'Cel', 2437 ] ]
+Distinct iris 139
+puff { down: 57, roll: 0, spread: 11, air: 0.6824162935768069 } [ [ 'Expression', 'Cel', 2437 ] ]
+Distinct puff 139
+mallow undefined [ [ 'Expression', 'Ink • Cocoa, buttercream and cherry', 3621 ] ]
+Distinct mallow 139
+pico undefined [
+  [ 'Phosphor______BrowL', '13   •   Green phosphor', 471 ],
+  [ 'Phosphor______BrowR', '13   •   Green phosphor', 471 ],
+  [ 'Phosphor______Mouth', '14   •   Dim pixels', 911 ],
+  [ 'Phosphor______SpiralL', '12   •   Mint phosphor', 1857 ],
+  [ 'Phosphor______SpiralR', '12   •   Mint phosphor', 1857 ]
+]
+Distinct pico 139
+mochi undefined [ [ 'Expression', 'Ink • Cocoa, buttercream and cherry', 3621 ] ]
+Distinct mochi 139
+biscuit undefined [
+  [
+    'Biscuit__|__single_seamless_surface__|__editable_cage',
+    '01   Warm porcelain',
+    56655
+  ],
+  [
+    'Biscuit__|__single_seamless_surface__|__editable_cage_1',
+    '02   Almond  |  eyes',
+    3010
+  ],
+  [
+    'Biscuit__|__single_seamless_surface__|__editable_cage_2',
+    '03   Cocoa  |  eye contour',
+    1152
+  ],
+  [
+    'Biscuit__|__single_seamless_surface__|__editable_cage_3',
+    '04   Inner smile',
+    864
+  ],
+  [
+    'Biscuit__|__single_seamless_surface__|__editable_cage_4',
+    '05   Toasted umber  |  mouth',
+    3025
+  ],
+  [ 'Smile__|__inner_tongue', '06   Apricot cream', 1474 ]
+]
+Distinct biscuit 139
+mallowFemale undefined [ [ 'Expression', 'Ink • Cocoa, buttercream and cherry', 3621 ] ]
+Distinct mallowFemale 139
+mochiFemale undefined [ [ 'Expression', 'Ink • Cocoa, buttercream and cherry', 3621 ] ]
+Distinct mochiFemale 139
+pip { down: 68, roll: 78, spread: 5, air: 0.890854693943916 } [ [ 'Expression', 'Cel atlas', 2132 ] ]
+Distinct pip 139
+pear { down: 63, roll: 0, spread: 3, air: 0.6837333190451683 } [ [ 'Expression', 'Cel atlas', 1844 ] ]
+Distinct pear 139
+reed { down: 71, roll: 0, spread: 4, air: 0.9207612419706653 } [ [ 'Expression', 'Cel atlas', 1844 ] ]
+Distinct reed 139
+pebble { down: 55, roll: -9, spread: 12, air: 0.55 } [ [ 'Expression', 'Cel atlas', 1844 ] ]
+Distinct pebble 139
+loop { down: 70, roll: 0, spread: 4, air: 0.9146877480321922 } [ [ 'Expression', 'Cel atlas', 1460 ] ]
+Distinct loop 139
+bento { down: 59, roll: 0, spread: 8, air: 0.7788485258667435 } [ [ 'Expression', 'Cel atlas', 1460 ] ]
+Distinct bento 139

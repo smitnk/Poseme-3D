@@ -1,0 +1,111 @@
+Action,Pose,Original track,Source GLB,Seconds,Samples,Pose index (zero-based),Time in original (s),Loop
+Wave hello,Friendly wave,Waving,Rig_Medium_Simulation.glb,2.133333,60,30,1.084746,True
+Cheer aloud,Victory salute,Cheering,Rig_Medium_Simulation.glb,1.666667,51,14,0.466667,True
+Shift weight,Glance aside,Idle_B,Rig_Medium_General.glb,2.133333,60,29,1.048588,True
+Interact,Hand forward,Interact,Rig_Medium_General.glb,1.3,40,17,0.566667,True
+Pick up,Picking reach,PickUp,Rig_Medium_General.glb,1.3,40,17,0.566667,True
+Throw,Throwing stance,Throw,Rig_Medium_General.glb,1.366667,42,19,0.633333,True
+Use item,Item in hand,Use_Item,Rig_Medium_General.glb,1.6,49,20,0.666667,True
+Flinch,Light impact,Hit_A,Rig_Medium_General.glb,0.666667,21,3,0.1,True
+Recoil,Heavy impact,Hit_B,Rig_Medium_General.glb,0.866667,27,5,0.166667,True
+Walk briskly,Brisk stride,Walking_A,Rig_Medium_MovementBasic.glb,1.066667,33,17,0.566667,True
+Walk with a swing,Swinging stride,Walking_B,Rig_Medium_MovementBasic.glb,1.066667,33,15,0.5,True
+Walk slowly,Slow step,Walking_C,Rig_Medium_MovementBasic.glb,1.6,49,24,0.8,True
+Walk backwards,Back step,Walking_Backwards,Rig_Medium_MovementAdvanced.glb,1.066667,33,16,0.533333,True
+Run fast,Sprint stride,Running_A,Rig_Medium_MovementBasic.glb,0.8,25,22,0.733333,True
+Run low,Runner in motion,Running_B,Rig_Medium_MovementBasic.glb,0.8,25,5,0.166667,True
+Strafe left,Left crossing step,Running_Strafe_Left,Rig_Medium_MovementAdvanced.glb,0.8,25,12,0.4,True
+Strafe right,Right crossing step,Running_Strafe_Right,Rig_Medium_MovementAdvanced.glb,0.8,25,12,0.4,True
+Run with bow,Archer stride,Running_HoldingBow,Rig_Medium_MovementAdvanced.glb,0.8,25,17,0.566667,True
+Run with rifle,Patrol stride,Running_HoldingRifle,Rig_Medium_MovementAdvanced.glb,0.8,25,4,0.133333,True
+Sneak,Quiet step,Sneaking,Rig_Medium_MovementAdvanced.glb,2.133333,60,34,1.229379,True
+Crouch walk,Low stance,Crouching,Rig_Medium_MovementAdvanced.glb,1.066667,33,23,0.766667,True
+Crawl,On all fours,Crawling,Rig_Medium_MovementAdvanced.glb,1.066667,33,16,0.533333,True
+Long jump,Long jump apex,Jump_Full_Long,Rig_Medium_MovementBasic.glb,2.333333,60,42,1.661017,True
+Short hop,Hop in flight,Jump_Full_Short,Rig_Medium_MovementBasic.glb,1.166667,36,12,0.4,True
+Spring up,Jump takeoff,Jump_Start,Rig_Medium_MovementBasic.glb,0.6,19,9,0.3,False
+Land a jump,Landing crouch,Jump_Land,Rig_Medium_MovementBasic.glb,0.666667,21,5,0.166667,False
+Dodge forward,Forward feint,Dodge_Forward,Rig_Medium_MovementAdvanced.glb,0.4,13,4,0.133333,False
+Dodge back,Backwards lean,Dodge_Backward,Rig_Medium_MovementAdvanced.glb,0.4,13,3,0.1,False
+Dodge left,Left evasion,Dodge_Left,Rig_Medium_MovementAdvanced.glb,0.4,13,6,0.2,False
+Dodge right,Right evasion,Dodge_Right,Rig_Medium_MovementAdvanced.glb,0.4,13,6,0.2,False
+Sit on chair,Chair descent,Sit_Chair_Down,Rig_Medium_Simulation.glb,0.8,25,11,0.366667,False
+Get up from chair,Chair rise,Sit_Chair_StandUp,Rig_Medium_Simulation.glb,0.8,25,14,0.466667,False
+Sit on floor,Settling down,Sit_Floor_Down,Rig_Medium_Simulation.glb,1.0,31,26,0.866667,False
+Rest on floor,Floor seat,Sit_Floor_Idle,Rig_Medium_Simulation.glb,4.0,60,22,1.491525,True
+Get up from floor,Pushing upright,Sit_Floor_StandUp,Rig_Medium_Simulation.glb,1.133333,35,7,0.233333,False
+Lie down,Reclining,Lie_Down,Rig_Medium_Simulation.glb,3.0,60,39,1.983051,False
+Get up from lying,Halfway up,Lie_StandUp,Rig_Medium_Simulation.glb,2.333333,60,25,0.988701,False
+Push-ups,Push-up hold,Push_Ups,Rig_Medium_Simulation.glb,1.033333,32,11,0.366667,True
+Sit-ups,Ab curl,Sit_Ups,Rig_Medium_Simulation.glb,1.733333,53,28,0.933333,True
+Boxing bounce,Hands up guard,Melee_Unarmed_Idle,Rig_Medium_CombatMelee.glb,1.066667,33,16,0.533333,True
+Punch,Extended punch,Melee_Unarmed_Attack_Punch_A,Rig_Medium_CombatMelee.glb,1.166667,36,15,0.5,True
+Front kick,Kick extension,Melee_Unarmed_Attack_Kick,Rig_Medium_CombatMelee.glb,0.933333,29,13,0.433333,True
+Raise guard,High block,Melee_Block,Rig_Medium_CombatMelee.glb,1.066667,33,6,0.2,False
+Counterattack,Block and strike,Melee_Block_Attack,Rig_Medium_CombatMelee.glb,1.066667,33,14,0.466667,True
+Absorb hit,Bracing for impact,Melee_Block_Hit,Rig_Medium_CombatMelee.glb,1.066667,33,4,0.133333,True
+Overhand chop,Overhand strike,Melee_1H_Attack_Chop,Rig_Medium_CombatMelee.glb,1.066667,33,14,0.466667,True
+Jumping chop,Aerial strike,Melee_1H_Attack_Jump_Chop,Rig_Medium_CombatMelee.glb,1.333333,41,16,0.533333,True
+Diagonal cut,Diagonal slash,Melee_1H_Attack_Slice_Diagonal,Rig_Medium_CombatMelee.glb,1.0,31,10,0.333333,True
+Horizontal cut,Level slash,Melee_1H_Attack_Slice_Horizontal,Rig_Medium_CombatMelee.glb,1.366667,42,6,0.2,False
+Forward thrust,Duel stance,Melee_1H_Attack_Stab,Rig_Medium_CombatMelee.glb,1.6,49,13,0.433333,True
+Two-hand chop,Two-hand swing,Melee_2H_Attack_Chop,Rig_Medium_CombatMelee.glb,1.633333,50,27,0.9,True
+Two-hand sweep,Wide sweep,Melee_2H_Attack_Slice,Rig_Medium_CombatMelee.glb,1.1,34,22,0.733333,True
+Spin attack,Turning strike,Melee_2H_Attack_Spin,Rig_Medium_CombatMelee.glb,2.4,60,24,0.976271,True
+Continuous spin,Spinning hold,Melee_2H_Attack_Spinning,Rig_Medium_CombatMelee.glb,0.666667,21,7,0.233333,True
+Two-hand thrust,Two-hand extension,Melee_2H_Attack_Stab,Rig_Medium_CombatMelee.glb,1.6,49,10,0.333333,True
+Dual chop,Twin strike,Melee_Dualwield_Attack_Chop,Rig_Medium_CombatMelee.glb,1.266667,39,27,0.9,True
+Dual slash,Double sweep,Melee_Dualwield_Attack_Slice,Rig_Medium_CombatMelee.glb,1.166667,36,26,0.866667,True
+Dual thrust,Twin points,Melee_Dualwield_Attack_Stab,Rig_Medium_CombatMelee.glb,1.6,49,22,0.733333,True
+Draw bow,Bow drawn,Ranged_Bow_Draw,Rig_Medium_CombatRanged.glb,1.333333,41,22,0.733333,False
+Draw bow upward,High draw,Ranged_Bow_Draw_Up,Rig_Medium_CombatRanged.glb,1.333333,41,22,0.733333,False
+Loose arrow,Release stance,Ranged_Bow_Release,Rig_Medium_CombatRanged.glb,1.333333,41,9,0.3,False
+Loose arrow upward,High release,Ranged_Bow_Release_Up,Rig_Medium_CombatRanged.glb,1.366667,42,2,0.066667,False
+One-hand aim,Single-hand sight,Ranged_1H_Aiming,Rig_Medium_CombatRanged.glb,1.066667,33,7,0.233333,False
+One-hand reload,Close reload,Ranged_1H_Reload,Rig_Medium_CombatRanged.glb,1.166667,36,20,0.666667,True
+Single shot,Single-hand recoil,Ranged_1H_Shoot,Rig_Medium_CombatRanged.glb,1.066667,33,31,1.033333,True
+Two-hand aim,Steady aim,Ranged_2H_Aiming,Rig_Medium_CombatRanged.glb,1.6,49,7,0.233333,False
+Two-hand reload,Two-hand reset,Ranged_2H_Reload,Rig_Medium_CombatRanged.glb,1.6,49,26,0.866667,True
+Two-hand shot,Two-hand recoil,Ranged_2H_Shoot,Rig_Medium_CombatRanged.glb,1.066667,33,3,0.1,False
+Raise magic,Enchantment,Ranged_Magic_Raise,Rig_Medium_CombatRanged.glb,2.1,60,29,1.032203,True
+Magic blast,Blast release,Ranged_Magic_Shoot,Rig_Medium_CombatRanged.glb,0.933333,29,12,0.4,True
+Channel magic,Casting focus,Ranged_Magic_Spellcasting,Rig_Medium_CombatRanged.glb,0.666667,21,9,0.3,True
+Cast long spell,Spell in motion,Ranged_Magic_Spellcasting_Long,Rig_Medium_CombatRanged.glb,2.533333,60,40,1.717514,True
+Summon,Summoning gesture,Ranged_Magic_Summon,Rig_Medium_CombatRanged.glb,4.3,60,46,3.352543,True
+Taunt,Challenger,Skeletons_Taunt,Rig_Medium_Special.glb,1.033333,32,8,0.266667,False
+Long taunt,Long challenge,Skeletons_Taunt_Longer,Rig_Medium_Special.glb,3.0,60,33,1.677966,False
+Undead shuffle,Stiff stride,Skeletons_Walking,Rig_Medium_Special.glb,1.6,49,23,0.766667,True
+Cast line,Casting arc,Fishing_Cast,Rig_Medium_Tools.glb,1.933333,59,24,0.8,True
+Fish bites,Hooked,Fishing_Bite,Rig_Medium_Tools.glb,2.233333,60,5,0.189266,True
+Tug line,Line taut,Fishing_Tug,Rig_Medium_Tools.glb,1.9,58,6,0.2,True
+Reel in,Reeling grip,Fishing_Reeling,Rig_Medium_Tools.glb,1.6,49,28,0.933333,True
+Fight the current,Pull against weight,Fishing_Struggling,Rig_Medium_Tools.glb,3.433333,60,19,1.10565,True
+Land the catch,Catch secured,Fishing_Catch,Rig_Medium_Tools.glb,3.233333,60,35,1.918079,True
+Chop wood,Woodcutter swing,Chop,Rig_Medium_Tools.glb,4.333333,60,24,1.762712,True
+Steady chopping,Axe rhythm,Chopping,Rig_Medium_Tools.glb,1.333333,41,16,0.533333,True
+Dig a hole,Shovel scoop,Dig,Rig_Medium_Tools.glb,4.666667,60,24,1.898305,True
+Steady digging,Shovel lift,Digging,Rig_Medium_Tools.glb,1.4,43,24,0.8,True
+Hammer a nail,Hammer swing,Hammer,Rig_Medium_Tools.glb,4.333333,60,22,1.615819,True
+Hammer repeatedly,Hammer rhythm,Hammering,Rig_Medium_Tools.glb,2.666667,60,39,1.762712,True
+Pick a lock,Bent over lock,Lockpick,Rig_Medium_Tools.glb,3.0,60,33,1.677966,True
+Steady lockpicking,Locksmith grip,Lockpicking,Rig_Medium_Tools.glb,2.333333,60,17,0.672316,True
+Break rock,Miner swing,Pickaxe,Rig_Medium_Tools.glb,6.033333,60,24,2.454237,True
+Steady mining,Mining rhythm,Pickaxing,Rig_Medium_Tools.glb,3.733333,60,37,2.341243,True
+Saw wood,Sawyer stance,Saw,Rig_Medium_Tools.glb,2.4,60,25,1.016949,True
+Steady sawing,Saw stroke,Sawing,Rig_Medium_Tools.glb,0.666667,21,10,0.333333,True
+Workshop task A,First work stance,Work_A,Rig_Medium_Tools.glb,2.533333,60,24,1.030508,True
+Workshop task B,Second work stance,Work_B,Rig_Medium_Tools.glb,3.1,60,27,1.418644,True
+Workshop task C,Third work stance,Work_C,Rig_Medium_Tools.glb,3.666667,60,27,1.677966,True
+Work cycle A,First work grip,Working_A,Rig_Medium_Tools.glb,1.5,46,42,1.4,True
+Work cycle B,Second work grip,Working_B,Rig_Medium_Tools.glb,2.533333,60,18,0.772881,True
+Work cycle C,Third work grip,Working_C,Rig_Medium_Tools.glb,2.0,60,40,1.355932,True
+Drop back,Knocked down,Death_A,Rig_Medium_General.glb,0.8,25,24,0.8,False
+Slow collapse,Losing strength,Death_B,Rig_Medium_General.glb,2.633333,60,59,2.633333,False
+Undead awakening,Reawakened,Skeletons_Awaken_Standing,Rig_Medium_Special.glb,1.0,31,19,0.633333,False
+Undead idle,Undead stance,Skeletons_Idle,Rig_Medium_Special.glb,4.266667,60,22,1.590961,True
+Two-hand ready,Two-hand guard,Melee_2H_Idle,Rig_Medium_CombatMelee.glb,1.066667,33,16,0.533333,True
+Hold a block,Shield stance,Melee_Blocking,Rig_Medium_CombatMelee.glb,1.066667,33,16,0.533333,True
+One-hand burst,One-hand follow-through,Ranged_1H_Shooting,Rig_Medium_CombatRanged.glb,1.6,49,26,0.866667,True
+Two-hand burst,Two-hand follow-through,Ranged_2H_Shooting,Rig_Medium_CombatRanged.glb,1.066667,33,18,0.6,True
+Rest in chair,Seated pause,Sit_Chair_Idle,Rig_Medium_Simulation.glb,3.6,60,24,1.464407,True
+Rest lying down,Lying still,Lie_Idle,Rig_Medium_Simulation.glb,2.666667,60,36,1.627119,True

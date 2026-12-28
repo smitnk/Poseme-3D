@@ -1,0 +1,61 @@
+Facial preset sources
+=====================
+100 added presets: 32 MakeHuman expressions, 12 individual eye/brow
+and cheek actions, 26 TalkingHead emoji looks, 7 TalkingHead mood
+baselines and 23 published action-unit (AU) combinations. The 16
+original Studio expressions remain available on the three jointed faces.
+Biscuit exposes 13 of the new lid patterns and 10 original eye shapes.
+Only the eye openings move on Biscuit; its smile does not change.
+
+The derived presets are an approximation for the available cartoon joints,
+not one-to-one facial capture or a complete implementation of either rig.
+PoseMe maps weighted lid, squint, brow, cheek and mouth motion to its eye
+openings, gaze, eyebrow / mouth rotations and jaw. Pico uses a display
+stroke instead of a jaw. Biscuit has separate custom eyelid controls.
+
+MakeHuman Community 1.3.0 • MakeHuman Team
+(c) 2020 Data Collection AB, Joel Palmius, Jonas Hauquier
+32 individual expression files explicitly marked CC0; unit_poses from
+usr/share/makehuman-community/data/expressions/*.mhpose.
+12 single-unit shapes from the CC0 Standard face pose units (v110),
+usr/share/makehuman-community/data/poseunits/face-poseunits.json.
+https://static.makehumancommunity.org/makehuman/releases/releases_130.html
+https://ppa.launchpadcontent.net/makehuman-official/makehuman-community/ubuntu/pool/main/m/makehuman-community/makehuman-community_1.3.0+20240427162744-1ppa1_all.deb
+SHA256 8f3f0dd22ce30a183389fa77124a50f2d1ddc76a49a76b9a66711fa842dd9e7b
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Byoung Chul Ko, A Brief Review of Facial Emotion Recognition Based
+on Visual Information, Sensors 2018, 18(2), 401, Table 1 (after Du et al.).
+© 2018 the author, CC BY 4.0. The reported active units are retargeted
+to cartoon controls with Poseme-specific intensities and display labels.
+No photographs or face database records are used. Carry this attribution
+and indicate your changes when redistributing these adaptations.
+https://doi.org/10.3390/s18020401
+https://creativecommons.org/licenses/by/4.0/
+
+TalkingHead • animMoods baselines and animEmojis; adapted from the most
+expressive frame, skipping aliases and duplicate/unsupported projections.
+https://github.com/met4citizen/TalkingHead/blob/e3facf9551020fa19fdbc9d6abb92f223498abb6/modules/talkinghead.mjs#L418-L690
+https://github.com/met4citizen/TalkingHead/blob/e3facf9551020fa19fdbc9d6abb92f223498abb6/LICENSE
+
+MIT License
+
+Copyright (c) 2023-2024 Mika Suominen
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

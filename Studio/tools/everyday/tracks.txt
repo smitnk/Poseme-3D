@@ -1,0 +1,67 @@
+#Seated|sit sitting seat chair rest
+1 Sitting_Enter|Take a seat|Half seated|.62
+1 Sitting_Exit|Rise from chair|Pushing up to stand|.42
+1 Sitting_Idle_Loop|Seated rest|Seated at ease|.38
+1 Sitting_Idle02_Loop|Shift in chair|Chair weight shift|.58
+1 Sitting_Idle03_Loop|Wait on chair|Chair waiting pose|.44
+1 Sitting_Nodding_Loop|Listen while seated|Seated agreement|.63|talking yes conversation
+1 Sitting_Talking_Loop|Seated conversation|Seated mid-sentence|.49|talking explain hand gesture dialogue
+1 GroundSit_Enter|Sit down on ground|Lowering to ground|.73
+1 GroundSit_Idle_Loop|Rest on ground|Ground sitting|.49
+1 GroundSit_Exit|Get up from ground|Ground rise|.39
+1 Driving_Loop|Steer a car|Hands on wheel|.35
+#Everyday|daily routine
+2 IdleToLay|Lie down to sleep|Lying at rest|.99|bed sleeping tired
+2 LayToIdle|Get out of bed|Rising from bed|.48|sleeping wake up
+2 Idle_FoldArms_Loop|Wait with folded arms|Arms held folded|.3|angry listening
+2 Idle_No_Loop|Disagree quietly|Head turned in refusal|.42|talking no gesture
+2 Idle_Rail_Loop|Lean on railing|Resting at rail|.5
+2 Consume|Eat a snack|Bite of food|.54
+2 Chest_Open|Open a chest|Lifting a lid|.59
+1 PickUp_Kneeling|Kneel and retrieve|Reaching to the ground|.5
+1 PickUp_Table|Pick up from table|Hand over table|.51
+1 Interact|Use a switch|Reach to operate|.49
+1 Counter_Give|Hand over at counter|Offering an item|.52|hand gesture talking
+1 Counter_Idle_Loop|Wait at counter|Counter lean|.48
+1 Push_Enter|Brace to push|Hands against crate|.79
+1 Push_Loop|Push a heavy object|Push in progress|.42
+1 Push_Exit|Finish pushing|Hands coming away|.53
+2 OverhandThrow|Throw overhand|Throw wind-up|.33
+2 Walk_Carry_Loop|Carry a box|Carrying in stride|.56
+#Running|run running jog jogging
+1 Jog_Fwd_Loop|Jog straight ahead|Forward jogging stride|.19
+1 Jog_Fwd_LeanL_Loop|Jog leaning left|Left lean at speed|.4
+1 Jog_Fwd_LeanR_Loop|Jog leaning right|Right lean at speed|.4
+1 Jog_Left_Loop|Jog sideways left|Left jog step|.21
+1 Jog_Right_Loop|Jog sideways right|Right jog step|.21
+1 Jog_Bwd_Loop|Jog backwards|Backpedalling step|.25
+1 Jog_Fwd_L_Loop|Jog diagonally left|Forward left jog|.61
+1 Jog_Fwd_R_Loop|Jog diagonally right|Forward right jog|.61
+1 Jog_Bwd_L_Loop|Jog back and left|Rear left jog|.6
+1 Jog_Bwd_R_Loop|Jog back and right|Rear right jog|.6
+1 Sprint_Enter|Accelerate to sprint|Sprint push-off|.46
+1 Sprint_Loop|Full speed dash|Full speed stride|.27
+1 Sprint_Exit|Brake from sprint|Braking step|.53
+2 Zombie_Run_Fwd_Loop|Zombie chase|Lurching sprint|.38
+#Footwork|walk walking step
+1 Walk_Formal_Loop|Walk formally|Formal stride|.16
+2 Walk_Bwd_Loop|Step backwards|Retreating stride|.38
+2 Walk_L_Loop|Sidestep to left|Left lateral stride|.58
+2 Walk_R_Loop|Sidestep to right|Right lateral stride|.58
+2 StepUp|Climb one step|Foot on step|.4
+1 Crouch_Exit|Rise from crouch|Halfway upright|.52
+1 Crouch_Fwd_Loop|Sneak ahead|Low sneaking step|.27
+1 Crouch_Bwd_Loop|Sneak backwards|Low backward stride|.36
+1 Crouch_Left_Loop|Sneak to left|Low left stride|.22
+1 Crouch_Right_Loop|Sneak to right|Low right stride|.22
+1 Jump_Land|Absorb a landing|Landing compression|.27
+#Outdoor work|work chores garden
+2 Farm_Harvest|Harvest crops|Gathering crops|.42
+2 Farm_PickingTree|Pick fruit|Reaching for fruit|.5
+2 Farm_PlantSeed|Plant a seed|Setting a seed|.49
+2 Farm_ScatteringSeeds|Scatter seeds|Casting seeds|.61
+2 Farm_Watering|Water plants|Watering tilt|.5
+2 Fish_Cast|Cast a line|Rod held high|.42
+2 Fish_Reel|Reel in a fish|Pulling on the rod|.51
+2 Mining_Loop|Swing pickaxe|Pickaxe lift|.42
+2 TreeChopping_Loop|Split firewood|Axe swing|.4

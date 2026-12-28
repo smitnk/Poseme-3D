@@ -1,0 +1,140 @@
+16:29:52 | INFO: Data are loaded, start creating Blender stuff
+16:29:52 | INFO: Blender create Mesh node Head shell
+16:29:52 | INFO: Blender create Mesh node Ponytail
+16:29:52 | INFO: Blender create Mesh node Surface.001
+16:29:52 | INFO: Blender create Mesh node Expression
+16:29:53 | INFO: glTF import finished in 0.25s
+PASS 01-Aria.glb
+16:29:53 | INFO: Data are loaded, start creating Blender stuff
+16:29:53 | INFO: Blender create Mesh node Head shell
+16:29:53 | INFO: Blender create Mesh node Surface.001
+16:29:53 | INFO: Blender create Mesh node Expression
+16:29:53 | INFO: glTF import finished in 0.21s
+PASS 01-Pip.glb
+16:29:53 | INFO: Data are loaded, start creating Blender stuff
+16:29:53 | INFO: Blender create Mesh node Head shell
+16:29:53 | INFO: Blender create Mesh node Surface.001
+16:29:53 | INFO: Blender create Mesh node Expression
+16:29:53 | INFO: glTF import finished in 0.21s
+PASS 02-Iris.glb
+16:29:53 | INFO: Data are loaded, start creating Blender stuff
+16:29:53 | INFO: Blender create Mesh node Head shell
+16:29:53 | INFO: Blender create Mesh node Surface.001
+16:29:53 | INFO: Blender create Mesh node Expression
+16:29:53 | INFO: glTF import finished in 0.19s
+PASS 02-Pear.glb
+16:29:54 | INFO: Data are loaded, start creating Blender stuff
+16:29:54 | INFO: Blender create Mesh node Head shell
+16:29:54 | INFO: Blender create Mesh node Surface.001
+16:29:54 | INFO: Blender create Mesh node Expression
+16:29:54 | INFO: glTF import finished in 0.22s
+PASS 03-Puff.glb
+16:29:54 | INFO: Data are loaded, start creating Blender stuff
+16:29:54 | INFO: Blender create Mesh node Head shell
+16:29:54 | INFO: Blender create Mesh node Surface.001
+16:29:54 | INFO: Blender create Mesh node Expression
+16:29:54 | INFO: glTF import finished in 0.15s
+PASS 03-Reed.glb
+16:29:54 | INFO: Data are loaded, start creating Blender stuff
+16:29:54 | INFO: Blender create Mesh node Head shell
+16:29:54 | INFO: Blender create Mesh node Surface.001
+16:29:54 | INFO: Blender create Mesh node Expression
+16:29:54 | INFO: glTF import finished in 0.19s
+PASS 04-Pebble.glb
+16:29:54 | INFO: Data are loaded, start creating Blender stuff
+16:29:54 | INFO: Blender create Mesh node Head shell
+16:29:54 | INFO: Blender create Mesh node Surface.001
+16:29:54 | INFO: Blender create Mesh node Expression
+16:29:55 | INFO: glTF import finished in 0.24s
+PASS 05-Loop.glb
+16:29:55 | INFO: Data are loaded, start creating Blender stuff
+16:29:55 | INFO: Blender create Mesh node Head shell
+16:29:55 | INFO: Blender create Mesh node Surface.001
+16:29:55 | INFO: Blender create Mesh node Expression
+16:29:55 | INFO: glTF import finished in 0.24s
+PASS 06-Bento.glb
+16:29:55 | INFO: Data are loaded, start creating Blender stuff
+16:29:55 | INFO: Blender create Mesh node 01   /   Seamless body.001
+16:29:55 | INFO: Blender create Mesh node 02   /   Head shell
+16:29:56 | INFO: Blender create Mesh node 05   /   Gathered hair
+16:29:56 | INFO: Blender create Mesh node 06   /   Bun
+16:29:56 | INFO: Blender create Mesh node 07   /   Swept fringe.001
+16:29:56 | INFO: Blender create Mesh node 08   /   Bun tie.001
+16:29:56 | INFO: Blender create Mesh node Expression
+16:29:56 | INFO: glTF import finished in 0.75s
+PASS Mallow-Mittens-Female.glb
+16:29:56 | INFO: Data are loaded, start creating Blender stuff
+16:29:56 | INFO: Blender create Mesh node 01   /   Seamless body.001
+16:29:56 | INFO: Blender create Mesh node 02   /   Head shell
+16:29:56 | INFO: Blender create Mesh node Expression
+16:29:56 | INFO: glTF import finished in 0.51s
+PASS Mallow-Mittens.glb
+16:29:56 | INFO: Data are loaded, start creating Blender stuff
+16:29:56 | INFO: Blender create Mesh node 01   /   Body.002
+16:29:57 | INFO: Blender create Mesh node 02   /   Head.001
+16:29:57 | INFO: Blender create Mesh node 05   /   Gathered hair
+16:29:57 | INFO: Blender create Mesh node 06   /   Bun
+16:29:57 | INFO: Blender create Mesh node 07   /   Swept fringe.001
+16:29:57 | INFO: Blender create Mesh node 08   /   Ears.001
+16:29:57 | INFO: Blender create Mesh node Expression
+16:29:57 | INFO: glTF import finished in 0.74s
+PASS Mochi-Female.glb
+16:29:57 | INFO: Data are loaded, start creating Blender stuff
+16:29:57 | INFO: Blender create Mesh node 01   /   Body.001
+16:29:58 | INFO: Blender create Mesh node 02   /   Head.001
+16:29:58 | INFO: Blender create Mesh node Expression
+16:29:58 | INFO: glTF import finished in 0.62s
+PASS Mochi-Fingers.glb
+16:29:58 | INFO: Data are loaded, start creating Blender stuff
+16:29:58 | INFO: Blender create Mesh node Velvet roll
+16:29:58 | INFO: Blender create Mesh node Ribbon shards
+16:29:58 | INFO: Blender create Mesh node Swirl wave
+16:29:58 | INFO: Blender create Mesh node Comet tails
+16:29:58 | INFO: Blender create Mesh node Paper crop
+16:29:58 | INFO: Blender create Mesh node Rococo
+16:29:58 | INFO: Blender create Mesh node Swoop
+16:29:58 | INFO: Blender create Mesh node Cloud bun
+16:29:58 | INFO: Blender create Mesh node Apple bob
+16:29:58 | INFO: Blender create Mesh node Braided cloud
+16:29:58 | INFO: Blender create Mesh node Chisel bob
+16:29:58 | INFO: Blender create Mesh node Long drape
+16:29:58 | INFO: Blender create Mesh node Petal fringe
+16:29:58 | INFO: Blender create Mesh node Star flip
+16:29:58 | INFO: Blender create Mesh node Bell bob
+16:29:58 | INFO: Blender create Mesh node Candy rolls
+16:29:58 | INFO: Blender create Mesh node Twin scroll
+16:29:58 | INFO: Blender create Mesh node Marshmallow
+16:29:58 | INFO: Blender create Mesh node Heart puff
+16:29:58 | INFO: Blender create Mesh node Flame bob
+16:29:58 | INFO: Blender create Mesh node Twin knots
+16:29:58 | INFO: Blender create Mesh node Mini flip
+16:29:58 | INFO: Blender create Mesh node Bun curls
+16:29:58 | INFO: Blender create Mesh node Buzz
+16:29:58 | INFO: Blender create Mesh node Crop
+16:29:58 | INFO: Blender create Mesh node Mohawk
+16:29:58 | INFO: Blender create Mesh node Nova spikes
+16:29:58 | INFO: Blender create Mesh node Coils
+16:29:58 | INFO: Blender create Mesh node Locs
+16:29:58 | INFO: Blender create Mesh node Side part
+16:29:58 | INFO: Blender create Mesh node Quiff
+16:29:58 | INFO: Blender create Mesh node Bowl
+16:29:58 | INFO: Blender create Mesh node Curtains
+16:29:58 | INFO: Blender create Mesh node Choppy
+16:29:58 | INFO: Blender create Mesh node Side fringe
+16:29:58 | INFO: Blender create Mesh node Afro
+16:29:58 | INFO: Blender create Mesh node Soft waves
+16:29:58 | INFO: Blender create Mesh node Wolf cut
+16:29:59 | INFO: Blender create Mesh node Layered flip
+16:29:59 | INFO: Blender create Mesh node Straight
+16:29:59 | INFO: Blender create Mesh node Ringlets
+16:29:59 | INFO: Blender create Mesh node Side pony
+16:29:59 | INFO: Blender create Mesh node Top knot
+16:29:59 | INFO: Blender create Mesh node Long straight
+16:29:59 | INFO: Blender create Mesh node Butterfly
+16:29:59 | INFO: Blender create Mesh node Side braid
+16:29:59 | INFO: Blender create Mesh node Shag
+16:29:59 | INFO: glTF import finished in 0.88s
+PASS hair
+Blender 4.3.2
+
+Blender quit

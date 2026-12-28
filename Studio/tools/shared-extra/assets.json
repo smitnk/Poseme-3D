@@ -1,0 +1,50 @@
+{
+  "UAL1.glb": {
+    "url": "https://raw.githubusercontent.com/tilakpatell/tilakverse-assets/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/universal-animation-library/Unreal-Godot/UAL1.glb",
+    "sha256": "d1cb4537efa4c06a953ca951e5935062f88c2580ac68e45045592d587bddb43d"
+  },
+  "UAL2.glb": {
+    "url": "https://raw.githubusercontent.com/tilakpatell/tilakverse-assets/85064399bbdacc0e8cc50807179490314bc4ff1c/quaternius/universal-animation-library-2/Unreal-Godot/UAL2.glb",
+    "sha256": "ad3ae049c7d3d4846133b59dba6218fdabebe05d3aec646caef6665f6c540684"
+  },
+  "LimpLeft_FW.bvh": {
+    "url": "https://drive.google.com/uc?id=1iE3iuUXpBAdZ_RhQ8bt2GMik6sGyE3yc&export=download",
+    "sha256": "89821601d4ec3bf15f8657bba0afc0c79f270b56fe33f2b48cbbac209bdefc1d"
+  },
+  "LimpRight_FW.bvh": {
+    "url": "https://drive.google.com/uc?id=1fdpBjAYy8Xo5gFHHk8Ekm0gWq7_UoPMv&export=download",
+    "sha256": "d284507e7d314f8677220bdd17a59fdc05fc9e2db58a1a3042fdf8a4b84cbba9"
+  },
+  "DragLeftLeg_FW.bvh": {
+    "url": "https://drive.google.com/uc?id=1-D8KGz2bh9BRgYFRvKK0DPmhb4aQNPva&export=download",
+    "sha256": "33a6b97e05e162cb3013ff9bfd626a5163795d413c68bfee8cd58bb3ee9d4610"
+  },
+  "Angry_FW.bvh": {
+    "url": "https://drive.google.com/uc?id=1DSMlJpsU2yK2ClJYEiQwLnB-MDDlM_18&export=download",
+    "sha256": "8b9972926e14b73134abced127be068c9d99b6b9fd77fdbf585ae26bdd6739e4"
+  },
+  "Depressed_FW.bvh": {
+    "url": "https://drive.google.com/uc?id=1rojQ60Srrc2C61FnU7fQ5pEUsjy_vkbX&export=download",
+    "sha256": "16e5a44ae16fbf732a52dca8e59d2a9b6eeb7be9822ad5758402f73828088b66"
+  },
+  "Elated_FW.bvh": {
+    "url": "https://drive.google.com/uc?id=1TJ2ktPuskuAvEY_gelQ0dz0QASaHskqs&export=download",
+    "sha256": "c7dd0a6b9c85d6cac9946ac403f173facbdea06e227d3c57b1a1d40b6725f9e2"
+  },
+  "Elated_ID.bvh": {
+    "url": "https://drive.google.com/uc?id=1jSoMS20uLV5AkAWe2EE0axEs_tIlpYO3&export=download",
+    "sha256": "e400e99295abd5432af79c1d554a3ef5c09fa487fa6d83988d4a637ab63d9946"
+  },
+  "Proud_FW.bvh": {
+    "url": "https://drive.google.com/uc?id=1KVawIc51q7SZxtuMJDXFeIztNFEFqSn8&export=download",
+    "sha256": "dde403f6e8a64f1ff13689354d6b3e495c41c295fe364c620965ba98beeb7dca"
+  },
+  "KarateChop_FW.bvh": {
+    "url": "https://drive.google.com/uc?id=1kbbwrqrMahm6fDLyliXL_bPqZ-2IfjbK&export=download",
+    "sha256": "a32674ca05d57d277379b87696109aa95c5fe17c820646e5010850e11c3502ad"
+  },
+  "ShieldedLeft_FW.bvh": {
+    "url": "https://drive.google.com/uc?id=12YbXd1l-0IDAfrc4M02CrAnKemFOzH9G&export=download",
+    "sha256": "f0c6ec17dc3595c96a1d4d7f75ab531e693657777e416b555caa4c031f648376"
+  }
+}

@@ -1,0 +1,139 @@
+13:29:21 | INFO: Data are loaded, start creating Blender stuff
+13:29:21 | INFO: Blender create Mesh node 0
+13:29:21 | INFO: glTF import finished in 0.03s
+ASSET aria.glb [] [('ariaRig', 46)]
+13:29:21 | INFO: Data are loaded, start creating Blender stuff
+13:29:21 | INFO: Blender create Mesh node 0
+13:29:21 | INFO: glTF import finished in 0.04s
+ASSET bento.glb [] [('bentoRig', 46)]
+13:29:21 | INFO: Data are loaded, start creating Blender stuff
+13:29:21 | INFO: Blender create Mesh node 0
+13:29:21 | INFO: glTF import finished in 0.06s
+ASSET biscuit.glb [] [('biscuitRig', 46)]
+13:29:21 | INFO: Data are loaded, start creating Blender stuff
+13:29:21 | INFO: Blender create Mesh node 0
+13:29:22 | INFO: glTF import finished in 0.03s
+ASSET blob.glb [] [('blobRig', 46)]
+13:29:22 | INFO: Data are loaded, start creating Blender stuff
+13:29:22 | INFO: Blender create Mesh node 0
+13:29:22 | INFO: glTF import finished in 0.05s
+ASSET cesium.glb [] [('cesiumRig', 46)]
+13:29:22 | INFO: Data are loaded, start creating Blender stuff
+13:29:22 | INFO: Blender create Mesh node 0
+13:29:22 | INFO: glTF import finished in 0.57s
+ASSET chibi.glb [] [('chibiRig', 46)]
+13:29:23 | INFO: Data are loaded, start creating Blender stuff
+13:29:23 | INFO: Blender create Mesh node 0
+13:29:23 | INFO: glTF import finished in 0.10s
+ASSET chibigirl.glb [] [('chibigirlRig', 46)]
+13:29:23 | INFO: Data are loaded, start creating Blender stuff
+13:29:23 | INFO: Blender create Mesh node 0
+13:29:23 | INFO: glTF import finished in 0.03s
+ASSET claychibi.glb [] [('claychibiRig', 46)]
+13:29:23 | INFO: Data are loaded, start creating Blender stuff
+13:29:23 | INFO: Blender create Mesh node 0
+13:29:23 | INFO: glTF import finished in 0.07s
+ASSET female.glb [] [('femaleRig', 46)]
+13:29:23 | INFO: Data are loaded, start creating Blender stuff
+13:29:23 | INFO: Blender create Mesh node 0
+13:29:23 | INFO: glTF import finished in 0.04s
+ASSET figure.glb [] [('figureRig', 46)]
+13:29:23 | INFO: Data are loaded, start creating Blender stuff
+13:29:23 | INFO: Blender create Mesh node 0
+13:29:23 | INFO: glTF import finished in 0.07s
+ASSET forgekid.glb [] [('forgekidRig', 46)]
+13:29:24 | INFO: Data are loaded, start creating Blender stuff
+13:29:24 | INFO: Blender create Mesh node 0
+13:29:24 | INFO: glTF import finished in 0.04s
+ASSET gorilla.glb [] [('gorillaRig', 46)]
+13:29:24 | INFO: Data are loaded, start creating Blender stuff
+13:29:24 | INFO: Blender create Mesh node 0
+13:29:24 | INFO: glTF import finished in 0.13s
+ASSET iris.glb [] [('irisRig', 46)]
+13:29:24 | INFO: Data are loaded, start creating Blender stuff
+13:29:24 | INFO: Blender create Mesh node 0
+13:29:24 | INFO: glTF import finished in 0.04s
+ASSET loop.glb [] [('loopRig', 46)]
+13:29:24 | INFO: Data are loaded, start creating Blender stuff
+13:29:24 | INFO: Blender create Mesh node 0
+13:29:24 | INFO: glTF import finished in 0.05s
+ASSET mallow.glb [] [('mallowRig', 46)]
+13:29:25 | INFO: Data are loaded, start creating Blender stuff
+13:29:25 | INFO: Blender create Mesh node 0
+13:29:25 | INFO: glTF import finished in 0.04s
+ASSET mallowFemale.glb [] [('mallowFemaleRig', 46)]
+13:29:25 | INFO: Data are loaded, start creating Blender stuff
+13:29:25 | INFO: Blender create Mesh node 0
+13:29:25 | INFO: glTF import finished in 0.07s
+ASSET mannequin.glb [] [('mannequinRig', 46)]
+13:29:25 | INFO: Data are loaded, start creating Blender stuff
+13:29:25 | INFO: Blender create Mesh node 0
+13:29:25 | INFO: glTF import finished in 0.05s
+ASSET michelle.glb [] [('michelleRig', 46)]
+13:29:25 | INFO: Data are loaded, start creating Blender stuff
+13:29:25 | INFO: Blender create Mesh node 0
+13:29:25 | INFO: glTF import finished in 0.04s
+ASSET mochi.glb [] [('mochiRig', 46)]
+13:29:25 | INFO: Data are loaded, start creating Blender stuff
+13:29:25 | INFO: Blender create Mesh node 0
+13:29:25 | INFO: glTF import finished in 0.04s
+ASSET mochiFemale.glb [] [('mochiFemaleRig', 46)]
+13:29:26 | INFO: Data are loaded, start creating Blender stuff
+13:29:26 | INFO: Blender create Mesh node 0
+13:29:26 | INFO: glTF import finished in 0.04s
+ASSET pear.glb [] [('pearRig', 46)]
+13:29:26 | INFO: Data are loaded, start creating Blender stuff
+13:29:26 | INFO: Blender create Mesh node 0
+13:29:26 | INFO: glTF import finished in 0.10s
+ASSET pebble.glb [] [('pebbleRig', 46)]
+13:29:26 | INFO: Data are loaded, start creating Blender stuff
+13:29:26 | INFO: Blender create Mesh node 0
+13:29:26 | INFO: glTF import finished in 0.08s
+ASSET pico.glb [] [('picoRig', 46)]
+13:29:26 | INFO: Data are loaded, start creating Blender stuff
+13:29:26 | INFO: Blender create Mesh node 0
+13:29:26 | INFO: glTF import finished in 0.07s
+ASSET pip.glb [] [('pipRig', 46)]
+13:29:27 | INFO: Data are loaded, start creating Blender stuff
+13:29:27 | INFO: Blender create Mesh node 0
+13:29:27 | INFO: glTF import finished in 0.06s
+ASSET poseme.glb [] [('posemeRig', 46)]
+13:29:27 | INFO: Data are loaded, start creating Blender stuff
+13:29:27 | INFO: Blender create Mesh node 0
+13:29:27 | INFO: glTF import finished in 0.11s
+ASSET puff.glb [] [('puffRig', 46)]
+13:29:27 | INFO: Data are loaded, start creating Blender stuff
+13:29:27 | INFO: Blender create Mesh node 0
+13:29:27 | INFO: glTF import finished in 0.07s
+ASSET reed.glb [] [('reedRig', 46)]
+13:29:27 | INFO: Data are loaded, start creating Blender stuff
+13:29:27 | INFO: Blender create Mesh node 0
+13:29:28 | INFO: glTF import finished in 0.04s
+ASSET robot.glb [] [('robotRig', 46)]
+13:29:28 | INFO: Data are loaded, start creating Blender stuff
+13:29:28 | INFO: Blender create Mesh node 0
+13:29:28 | INFO: glTF import finished in 0.03s
+ASSET roundbuddy.glb [] [('roundbuddyRig', 46)]
+13:29:28 | INFO: Data are loaded, start creating Blender stuff
+13:29:28 | INFO: Blender create Mesh node 0
+13:29:28 | INFO: glTF import finished in 0.08s
+ASSET snowbuddy.glb [] [('snowbuddyRig', 46)]
+13:29:28 | INFO: Data are loaded, start creating Blender stuff
+13:29:28 | INFO: Blender create Mesh node 0
+13:29:28 | INFO: glTF import finished in 0.03s
+ASSET soldier.glb [] [('soldierRig', 46)]
+13:29:28 | INFO: Data are loaded, start creating Blender stuff
+13:29:28 | INFO: Blender create Mesh node 0
+13:29:28 | INFO: glTF import finished in 0.05s
+ASSET squarebot.glb [] [('squarebotRig', 46)]
+13:29:28 | INFO: Data are loaded, start creating Blender stuff
+13:29:28 | INFO: Blender create Mesh node 0
+13:29:28 | INFO: glTF import finished in 0.06s
+ASSET stickbot.glb [] [('stickbotRig', 46)]
+13:29:29 | INFO: Data are loaded, start creating Blender stuff
+13:29:29 | INFO: Blender create Mesh node 0
+13:29:29 | INFO: glTF import finished in 0.07s
+ASSET xbot.glb [] [('xbotRig', 46)]
+Blender 4.3.2
+
+Blender quit

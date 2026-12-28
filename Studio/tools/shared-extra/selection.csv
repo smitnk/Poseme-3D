@@ -1,0 +1,41 @@
+source,category,name,poseName,poseIndex,start,stop
+UAL1/Hit_Stomach,Reactions,Stomach hit reaction,Doubled over,5,,
+UAL1/Hit_Head,Reactions,Head hit reaction,Head snapped back,3,,
+UAL1/Hit_Chest,Reactions,Chest hit reaction,Chest recoil,2,,
+UAL1/Hit_Shoulder_L,Reactions,Left shoulder hit,Left shoulder recoil,1,,
+UAL1/Hit_Shoulder_R,Reactions,Right shoulder hit,Right shoulder recoil,1,,
+UAL2/Hit_Knockback,Reactions,Knocked backward,Off balance,8,,
+UAL2/Bandage_Loop,Reactions,Wrap a bandage,Bandaging,6,,
+100STYLE/LimpLeft_FW,Reactions,Limp on the left,Left limp,34,700,837
+100STYLE/LimpRight_FW,Reactions,Limp on the right,Right limp,45,607,744
+100STYLE/DragLeftLeg_FW,Reactions,Drag the left leg,Trailing left leg,38,827,988
+UAL1/Counter_Angry,Emotion,Frustration at the counter,Angry lean,21,,
+UAL1/Crying,Emotion,Cry,Sobbing,11,,
+UAL1/Celebration,Emotion,Joyful celebration,Elated gesture,8,,
+UAL1/Idle_Tired_Loop,Emotion,Tired breathing,Worn out,43,,
+UAL2/Surprise,Emotion,Startled reaction,Startled stance,8,,
+100STYLE/Angry_FW,Emotion,Angry walk,Angry stride,24,634,771
+100STYLE/Depressed_FW,Emotion,Sad walk,Downcast stride,33,754,933
+100STYLE/Elated_FW,Emotion,Happy walk,Happy step,48,601,714
+100STYLE/Elated_ID,Emotion,Elated idle,Feeling elated,20,774,911
+100STYLE/Proud_FW,Emotion,Proud walk,Proud stride,36,5278,5415
+UAL1/Punch_Cross,Stage combat,Boxing cross,Cross at full reach,9,,
+UAL1/Punch_Jab,Stage combat,Boxing jab,Jab extension,6,,
+UAL1/PunchKick_Enter,Stage combat,Enter fighting stance,Fighting guard,13,,
+UAL1/Kick,Stage combat,Turning kick,Turning kick apex,9,,
+UAL2/Melee_Combo,Stage combat,Melee combination,Mid-combination,30,,
+UAL2/Melee_Hook,Stage combat,Hook punch,Hook in motion,3,,
+UAL2/Melee_Knee,Stage combat,Knee strike,Knee raised,14,,
+UAL2/Melee_Uppercut,Stage combat,Uppercut,Uppercut in motion,5,,
+100STYLE/KarateChop_FW,Stage combat,Karate chop walk,Karate chop step,42,2805,2918
+100STYLE/ShieldedLeft_FW,Stage combat,Shielded walk left,Left side shielded,32,3180,3317
+UAL1/Dance_Loop,Everyday,Dance to the beat,Dance step,15,,
+UAL1/Fixing_Kneeling,Everyday,Kneeling repair,Repair stance,28,,
+UAL1/Idle_Talking_Loop,Everyday,Talk while standing,Conversational gesture,51,,
+UAL1/Drink,Everyday,Take a drink,Mid-sip,22,,
+UAL1/Swim_Idle_Loop,Everyday,Tread water,Treading water,36,,
+UAL1/Counter_Show,Everyday,Show an item,Counter display,17,,
+UAL2/Idle_TalkingPhone_Loop,Everyday,Phone conversation,On the phone,50,,
+UAL2/Idle_Rail_Call,Everyday,Call from a railing,Leaning call,33,,
+UAL2/MonsterTransformation,Fantasy,Monster transformation,Transforming,12,,
+UAL2/Yes,Emotion,Emphatic yes,Emphatic gesture,10,,

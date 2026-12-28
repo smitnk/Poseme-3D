@@ -1,0 +1,33 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'com.smitnk.poseme'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'com.smitnk.poseme'
+        minSdk 24
+        targetSdk 35
+        manifestPlaceholders = [appTitle: 'Poseme 3D']
+        versionCode 22
+        versionName '4.0'
+    }
+    buildTypes {
+        // Sign the unsigned Studio output with tools/sign40.sh.
+        studio {
+            signingConfig null
+            applicationIdSuffix '.studio40'
+            manifestPlaceholders = [appTitle: 'Poseme Studio 4.0']
+            debuggable false
+            matchingFallbacks = ['debug']
+        }
+        release {
+            minifyEnabled true
+            shrinkResources false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // No release keystore exists yet: sign with the debug key so the APK is installable. Replace for Play Store.
+            signingConfig signingConfigs.debug
+        }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    androidResources { noCompress 'glb' }
+}
+dependencies { implementation 'androidx.webkit:webkit:1.11.0' }

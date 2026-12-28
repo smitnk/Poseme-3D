@@ -1,0 +1,7 @@
+# RobotExpressive → Pico
+
+The ten Pico action clips and ten frame selections in `app/src/main/assets/web/pico-pack.js` are retargeted from [RobotExpressive.glb](https://github.com/mrdoob/three.js/tree/r180/examples/models/gltf/RobotExpressive) by Tomás Laulhé ([Quaternius](https://quaternius.com/packs/animatedrobot)), with modifications by Don McCurdy. [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). See ROBOT-LICENSE.md for the upstream notice.
+
+The already bundled GLB is byte-identical to the three.js r180 download (SHA-256 `047f5e5fb3bb6d378bd1df16ca6137f2a596c99b3a1b5690b4020c05aaf6f319`). Pico uses a different armature. No GLB or animation is downloaded at runtime.
+
+Run `python tools/robot/retarget.py` with NumPy and SciPy to rebuild. Every entry keeps the original track name in `source`; `poseIndex` is the zero-based still frame in the converted clip. The script samples rotations and joint positions in the source hierarchy at uniform times (max 60 frames), retargets arms from measured world-space landmarks, preserves Dance's full mechanical head spin and maps the animated right fingers in Wave and ThumbsUp. Pico's roller and receivers follow the source gait and gaze via bounded mechanical linkages; raised display tilt and arm swing are limited to fit the shell. The two jumps use the source feet's vertical travel. These are adaptations, not direct replays on identical skeletons.

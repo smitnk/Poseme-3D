@@ -1,0 +1,36 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import {registerHooks} from 'node:module';
+const web=new URL('../app/src/main/assets/web/',import.meta.url);
+registerHooks({resolve(s,ctx,next){return s==='three'?{shortCircuit:true,url:new URL('lib/three.module.min.js',web).href}:next(s,ctx)}});
+const mod=s=>import(new URL(s,web));
+const T=await import('three'),{GLTFLoader}=await mod('lib/addons/loaders/GLTFLoader.js');
+const {jointKey}=await mod('adapters.js');
+const {cast,initRig,poseRig,posesFor,actionsFor,makeClip,applyFrame,captureFrame,expression,grip,validAction}=await mod('studio.js');
+globalThis.self=globalThis;
+globalThis.ProgressEvent=class{};
+globalThis.fetch=async p=>new Response(fs.readFileSync(new URL(p,web)));
+for(const type of ['mallowFemale','mochiFemale']){
+ const root=(await new GLTFLoader().parseAsync(await (await fetch(cast[type][1])).arrayBuffer(),'')).scene;
+ const c={type,group:new T.Group(),joints:{},dots:[],color:'#ffffff',squash:1,size:1,hose:false,bend:1,tubes:[],balls:[],hand:'relaxed',expr:'smile',studio:true}; c.group.add(root);
+ root.updateMatrixWorld(true);root.traverse(o=>o.isSkinnedMesh&&o.skeleton.update());const box=new T.Box3().setFromObject(root,true),k=1.75/(box.max.y-box.min.y);root.scale.multiplyScalar(k);root.position.set(-(box.min.x+box.max.x)/2*k,-box.min.y*k,-(box.min.z+box.max.z)/2*k);root.updateMatrixWorld(true);
+ root.traverse(o=>{if(o.isBone){o.userData={stretch:1,base:null,rest:o.quaternion.clone(),restScale:o.scale.clone()};o.name=jointKey(type,o.name);c.joints[o.name]=o;}});
+ initRig(c);poseRig(c,posesFor(c)['T-pose']);poseRig(c,posesFor(c).Idle);
+ console.log(type,Object.keys(c.joints).length);
+ if(process.argv.includes('--render'))await (await import('../tools/render-node.mjs')).render(c,T,web);
+ const {animatedGLB}=await mod('action-file.js'),{matchStudio,convert}=await mod('animated-import.js');
+ const base=captureFrame(c);
+ for(const p of Object.values(posesFor(c))){
+  poseRig(c,p); c.group.updateMatrixWorld(true);
+  for(const j of Object.values(c.joints))assert(j.matrixWorld.elements.every(Number.isFinite));
+ }
+ applyFrame(c,base);
+ for(const name of Object.keys(actionsFor(c)))assert(validAction(c,makeClip(c,name).data),name);
+ console.log(type,Object.keys(actionsFor(c)).length,'actions passed');
+ const data=makeClip(c,'Hello').data;
+ const bytes=await animatedGLB(c,data);
+ const g=await new GLTFLoader().parseAsync(bytes.buffer,'');
+ assert.equal(await matchStudio(g),type);
+ assert(validAction(c,convert(c,g,0)));
+ console.log(type,Object.keys(posesFor(c)).length,'poses and animated GLB round trip passed');
+}

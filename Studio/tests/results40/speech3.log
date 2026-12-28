@@ -1,0 +1,92 @@
+16:26:04 | INFO: Data are loaded, start creating Blender stuff
+16:26:04 | INFO: Blender create Mesh node Head shell
+16:26:04 | INFO: Blender create Mesh node Ponytail
+16:26:04 | INFO: Blender create Mesh node Surface.001
+16:26:04 | INFO: Blender create Mesh node Expression
+16:26:04 | INFO: glTF import finished in 0.14s
+SPEECH 01-Aria.glb 2437 54 1292
+16:26:04 | INFO: Data are loaded, start creating Blender stuff
+16:26:04 | INFO: Blender create Mesh node Head shell
+16:26:04 | INFO: Blender create Mesh node Surface.001
+16:26:04 | INFO: Blender create Mesh node Expression
+16:26:04 | INFO: glTF import finished in 0.12s
+SPEECH 01-Pip.glb 2132 54 1376
+16:26:04 | INFO: Data are loaded, start creating Blender stuff
+16:26:04 | INFO: Blender create Mesh node Head shell
+16:26:04 | INFO: Blender create Mesh node Surface.001
+16:26:04 | INFO: Blender create Mesh node Expression
+16:26:04 | INFO: glTF import finished in 0.12s
+SPEECH 02-Iris.glb 2437 54 1292
+16:26:04 | INFO: Data are loaded, start creating Blender stuff
+16:26:04 | INFO: Blender create Mesh node Head shell
+16:26:04 | INFO: Blender create Mesh node Surface.001
+16:26:04 | INFO: Blender create Mesh node Expression
+16:26:05 | INFO: glTF import finished in 0.13s
+SPEECH 02-Pear.glb 1844 54 1088
+16:26:05 | INFO: Data are loaded, start creating Blender stuff
+16:26:05 | INFO: Blender create Mesh node Head shell
+16:26:05 | INFO: Blender create Mesh node Surface.001
+16:26:05 | INFO: Blender create Mesh node Expression
+16:26:05 | INFO: glTF import finished in 0.13s
+SPEECH 03-Puff.glb 2437 54 1292
+16:26:05 | INFO: Data are loaded, start creating Blender stuff
+16:26:05 | INFO: Blender create Mesh node Head shell
+16:26:05 | INFO: Blender create Mesh node Surface.001
+16:26:05 | INFO: Blender create Mesh node Expression
+16:26:05 | INFO: glTF import finished in 0.12s
+SPEECH 03-Reed.glb 1844 54 1088
+16:26:05 | INFO: Data are loaded, start creating Blender stuff
+16:26:05 | INFO: Blender create Mesh node Head shell
+16:26:05 | INFO: Blender create Mesh node Surface.001
+16:26:05 | INFO: Blender create Mesh node Expression
+16:26:05 | INFO: glTF import finished in 0.19s
+SPEECH 04-Pebble.glb 1844 54 1088
+16:26:05 | INFO: Data are loaded, start creating Blender stuff
+16:26:05 | INFO: Blender create Mesh node Head shell
+16:26:05 | INFO: Blender create Mesh node Surface.001
+16:26:05 | INFO: Blender create Mesh node Expression
+16:26:05 | INFO: glTF import finished in 0.12s
+SPEECH 05-Loop.glb 1460 54 704
+16:26:06 | INFO: Data are loaded, start creating Blender stuff
+16:26:06 | INFO: Blender create Mesh node Head shell
+16:26:06 | INFO: Blender create Mesh node Surface.001
+16:26:06 | INFO: Blender create Mesh node Expression
+16:26:06 | INFO: glTF import finished in 0.12s
+SPEECH 06-Bento.glb 1460 54 704
+16:26:06 | INFO: Data are loaded, start creating Blender stuff
+16:26:06 | INFO: Blender create Mesh node 01   /   Seamless body.001
+16:26:06 | INFO: Blender create Mesh node 02   /   Head shell
+16:26:06 | INFO: Blender create Mesh node 05   /   Gathered hair
+16:26:06 | INFO: Blender create Mesh node 06   /   Bun
+16:26:06 | INFO: Blender create Mesh node 07   /   Swept fringe.001
+16:26:06 | INFO: Blender create Mesh node 08   /   Bun tie.001
+16:26:06 | INFO: Blender create Mesh node Expression
+16:26:06 | INFO: glTF import finished in 0.46s
+SPEECH Mallow-Mittens-Female.glb 3621 54 1956
+16:26:07 | INFO: Data are loaded, start creating Blender stuff
+16:26:07 | INFO: Blender create Mesh node 01   /   Seamless body.001
+16:26:07 | INFO: Blender create Mesh node 02   /   Head shell
+16:26:07 | INFO: Blender create Mesh node Expression
+16:26:07 | INFO: glTF import finished in 0.32s
+SPEECH Mallow-Mittens.glb 3621 54 1956
+16:26:07 | INFO: Data are loaded, start creating Blender stuff
+16:26:07 | INFO: Blender create Mesh node 01   /   Body.002
+16:26:08 | INFO: Blender create Mesh node 02   /   Head.001
+16:26:08 | INFO: Blender create Mesh node 05   /   Gathered hair
+16:26:08 | INFO: Blender create Mesh node 06   /   Bun
+16:26:08 | INFO: Blender create Mesh node 07   /   Swept fringe.001
+16:26:08 | INFO: Blender create Mesh node 08   /   Ears.001
+16:26:08 | INFO: Blender create Mesh node Expression
+16:26:08 | INFO: glTF import finished in 0.45s
+Mochi pivot 0.9420002
+SPEECH Mochi-Female.glb 3621 54 1956
+16:26:09 | INFO: Data are loaded, start creating Blender stuff
+16:26:09 | INFO: Blender create Mesh node 01   /   Body.001
+16:26:09 | INFO: Blender create Mesh node 02   /   Head.001
+16:26:09 | INFO: Blender create Mesh node Expression
+16:26:09 | INFO: glTF import finished in 0.42s
+Mochi pivot 0.9420002
+SPEECH Mochi-Fingers.glb 3621 54 1956
+Blender 4.3.2
+
+Blender quit

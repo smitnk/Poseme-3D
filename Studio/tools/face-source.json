@@ -1,0 +1,1746 @@
+{
+  "MakeHuman": {
+    "anger01": {
+      "MouthMoveLeft": 0.01,
+      "lowerLipDown": 0.186,
+      "NoseWrinkler": 0.472,
+      "UpperLipUp": 1.0,
+      "NasolabialDeepener": 1.0,
+      "RightBrowDown": 0.357,
+      "MouthRightPlatysma": 0.161,
+      "LeftBrowDown": 0.643,
+      "RightCheekUp": 0.854,
+      "LipsKiss": 0.01,
+      "MouthLeftPlatysma": 0.327,
+      "LeftCheekUp": 0.965,
+      "CheeksSuck": 0.307
+    },
+    "attention01": {
+      "MouthMoveLeft": 0.01,
+      "RightCheekUp": 0.005,
+      "RightBrowDown": 0.146,
+      "LipsKiss": 0.01,
+      "NoseWrinkler": 0.352,
+      "LeftBrowDown": 0.06
+    },
+    "boring01": {
+      "LeftUpperLidClosed": 0.101,
+      "LeftInnerBrowUp": 0.327,
+      "RightInnerBrowUp": 0.256,
+      "LipsKiss": 0.241,
+      "RightUpperLidClosed": 0.126,
+      "CheeksPump": 1.0
+    },
+    "cry01": {
+      "lowerLipDown": 0.206,
+      "LeftInnerBrowUp": 0.578,
+      "NasolabialDeepener": 0.608,
+      "LeftUpperLidClosed": 0.382,
+      "MouthRightPlatysma": 0.578,
+      "RightInnerBrowUp": 0.643,
+      "RightLowerLidUp": 0.593,
+      "MouthLeftPlatysma": 0.528,
+      "RightUpperLidClosed": 0.412,
+      "LeftLowerLidUp": 0.688
+    },
+    "determination01": {
+      "NoseWrinkler": 0.126,
+      "MouthRightPullUp": 0.347,
+      "LeftBrowDown": 0.312,
+      "RightBrowDown": 0.075,
+      "MouthLeftPullSide": 0.382
+    },
+    "determination02": {
+      "MouthLeftPullUp": 0.241,
+      "MouthRightPullUp": 0.347,
+      "RightBrowDown": 0.075,
+      "LeftCheekUp": 0.307,
+      "RightCheekUp": 0.116,
+      "RightLowerLidUp": 0.236,
+      "LeftLowerLidUp": 0.186,
+      "NoseWrinkler": 0.126,
+      "LeftBrowDown": 0.312,
+      "MouthLeftPullSide": 0.382
+    },
+    "disgust01": {
+      "MouthMoveLeft": 0.01,
+      "lowerLipDown": 0.156,
+      "NoseWrinkler": 0.181,
+      "LeftLowerLidUp": 0.161,
+      "UpperLipStretched": 0.156,
+      "NasolabialDeepener": 1.0,
+      "LeftUpperLidClosed": 0.126,
+      "MouthRightPlatysma": 0.95,
+      "LeftBrowDown": 0.276,
+      "RightCheekUp": 0.698,
+      "LipsKiss": 0.01,
+      "MouthLeftPlatysma": 1.0,
+      "RightUpperLidClosed": 0.106,
+      "RightLowerLidUp": 0.156,
+      "LeftCheekUp": 0.598,
+      "CheeksSuck": 0.01
+    },
+    "doubt01": {
+      "LeftEyeturnRight": 0.492,
+      "RightEyeUp": 0.573,
+      "MouthRightPullDown": 0.146,
+      "UpperLipBackward": 0.362,
+      "RightOuterBrowUp": 0.322,
+      "LeftEyeUp": 0.563,
+      "MouthLeftPullDown": 0.181,
+      "lowerLipUp": 0.327,
+      "LeftBrowDown": 0.045,
+      "RightEyeturnRight": 0.497
+    },
+    "effort01": {
+      "LeftUpperLidClosed": 0.286,
+      "RightCheekUp": 0.724,
+      "UpperLipUp": 0.95,
+      "RightEyeUp": 0.005,
+      "NasolabialDeepener": 0.603,
+      "RightBrowDown": 0.201,
+      "MouthRightPlatysma": 0.97,
+      "LeftCheekUp": 0.678,
+      "RightLowerLidUp": 0.98,
+      "MouthLeftPlatysma": 0.985,
+      "RightUpperLidClosed": 0.286,
+      "LeftLowerLidUp": 1.0,
+      "NoseWrinkler": 0.427,
+      "LeftBrowDown": 0.206
+    },
+    "effort02": {
+      "LeftUpperLidClosed": 0.291,
+      "NoseWrinkler": 0.427,
+      "JawDrop": 0.628,
+      "UpperLipUp": 0.95,
+      "MouthRightPullUp": 0.523,
+      "RightEyeUp": 0.005,
+      "NasolabialDeepener": 1.0,
+      "RightBrowDown": 0.357,
+      "MouthLeftPlatysma": 0.477,
+      "RightCheekUp": 0.724,
+      "RightLowerLidUp": 0.98,
+      "RightUpperLidClosed": 0.382,
+      "LeftLowerLidUp": 1.0,
+      "JawDropStretched": 0.663
+    },
+    "effort03": {
+      "LeftUpperLidClosed": 0.417,
+      "lowerLipDown": 0.698,
+      "RightCheekUp": 0.724,
+      "UpperLipUp": 1.0,
+      "MouthRightPullUp": 0.523,
+      "RightEyeUp": 0.005,
+      "NasolabialDeepener": 1.0,
+      "RightBrowDown": 0.447,
+      "MouthRightPlatysma": 0.523,
+      "RightLowerLidUp": 0.98,
+      "MouthLeftPlatysma": 0.477,
+      "RightUpperLidClosed": 0.598,
+      "LeftLowerLidUp": 1.0,
+      "NoseWrinkler": 0.789,
+      "LeftBrowDown": 0.171
+    },
+    "fear01": {
+      "MouthMoveLeft": 0.01,
+      "JawDrop": 0.432,
+      "LeftUpperLidOpen": 0.528,
+      "NasolabialDeepener": 1.0,
+      "RightInnerBrowUp": 0.075,
+      "LipsKiss": 0.01,
+      "RightLowerLidUp": 0.005,
+      "RightUpperLidOpen": 0.457,
+      "CheeksSuck": 0.01
+    },
+    "fear02": {
+      "LeftUpperLidOpen": 1.0,
+      "MouthRightPlatysma": 0.176,
+      "RightOuterBrowUp": 0.729,
+      "LeftOuterBrowUp": 0.462,
+      "JawDropStretched": 0.99,
+      "RightUpperLidOpen": 0.995,
+      "ChinRight": 1.0
+    },
+    "fear03": {
+      "lowerLipDown": 0.171,
+      "LeftUpperLidOpen": 1.0,
+      "LeftInnerBrowUp": 0.462,
+      "MouthRightPlatysma": 0.281,
+      "RightInnerBrowUp": 0.181,
+      "MouthLeftPlatysma": 0.342,
+      "RightOuterBrowUp": 0.729,
+      "LeftOuterBrowUp": 0.462,
+      "RightUpperLidOpen": 0.995,
+      "ChinRight": 1.0
+    },
+    "fear04": {
+      "lowerLipDown": 0.171,
+      "LeftUpperLidOpen": 1.0,
+      "LeftInnerBrowUp": 0.618,
+      "MouthRightPlatysma": 0.281,
+      "RightInnerBrowUp": 0.548,
+      "MouthLeftPlatysma": 0.342,
+      "RightOuterBrowUp": 0.357,
+      "LeftOuterBrowUp": 0.322,
+      "JawDropStretched": 1.0,
+      "RightUpperLidOpen": 1.0,
+      "ChinRight": 1.0
+    },
+    "laugh01": {
+      "MouthLeftPullUp": 0.261,
+      "lowerLipBackward": 0.226,
+      "MouthRightPullUp": 0.256,
+      "NasolabialDeepener": 0.437,
+      "UpperLipStretched": 0.513,
+      "LeftCheekUp": 0.653,
+      "RightCheekUp": 0.633,
+      "JawDropStretched": 0.588
+    },
+    "laugh02": {
+      "MouthLeftPullUp": 0.261,
+      "lowerLipBackward": 0.226,
+      "MouthRightPullUp": 0.256,
+      "UpperLipStretched": 0.558,
+      "LeftInnerBrowUp": 0.266,
+      "NasolabialDeepener": 0.543,
+      "LeftCheekUp": 0.653,
+      "RightInnerBrowUp": 0.417,
+      "RightLowerLidUp": 0.523,
+      "LeftLowerLidUp": 0.342,
+      "JawDropStretched": 0.784,
+      "RightCheekUp": 0.402
+    },
+    "sad01": {
+      "UpperLipBackward": 0.286,
+      "RightInnerBrowUp": 0.422,
+      "lowerLipForward": 0.05,
+      "LeftInnerBrowUp": 0.337,
+      "lowerLipUp": 1.0
+    },
+    "sad02": {
+      "RightInnerBrowUp": 0.578,
+      "MouthLeftPullDown": 0.533,
+      "LeftInnerBrowUp": 0.523,
+      "MouthRightPullDown": 0.487,
+      "lowerLipUp": 0.211
+    },
+    "sceptical01": {
+      "LeftBrowDown": 0.05,
+      "RightOuterBrowUp": 0.618
+    },
+    "sleep01": {
+      "LeftUpperLidClosed": 1.0,
+      "JawDrop": 0.065,
+      "RightUpperLidClosed": 1.0
+    },
+    "smile01": {
+      "MouthLeftPullUp": 0.598,
+      "NasolabialDeepener": 0.05,
+      "MouthRightPullUp": 0.226
+    },
+    "smile02": {
+      "MouthLeftPullUp": 0.894,
+      "MouthRightPullUp": 0.543,
+      "NasolabialDeepener": 0.251,
+      "LeftCheekUp": 0.628,
+      "RightLowerLidUp": 0.111,
+      "LeftLowerLidUp": 0.211,
+      "LeftBrowDown": 0.116
+    },
+    "smile03": {
+      "UpperLipBackward": 0.548,
+      "MouthRightPullUp": 0.352,
+      "MouthLeftPullUp": 0.357,
+      "MouthLeftPullSide": 0.327
+    },
+    "smile04": {
+      "LeftUpperLidClosed": 0.08,
+      "MouthRightPullSide": 0.03,
+      "MouthRightPullUp": 0.804,
+      "CheeksSuck": 0.899,
+      "NasolabialDeepener": 0.221,
+      "LeftCheekUp": 0.372,
+      "MouthLeftPullUp": 0.859,
+      "RightLowerLidUp": 0.437,
+      "RightUpperLidClosed": 0.095,
+      "RightCheekUp": 0.382,
+      "LeftLowerLidUp": 0.482,
+      "lowerLipBackward": 0.291,
+      "LeftBrowDown": 0.151,
+      "MouthLeftPullSide": 0.02
+    },
+    "smile05": {
+      "lowerLipDown": 0.177,
+      "RightCheekUp": 0.749,
+      "lowerLipBackward": 0.472,
+      "NasolabialDeepener": 0.839,
+      "UpperLipStretched": 0.658,
+      "LeftCheekUp": 0.759,
+      "RightLowerLidUp": 0.201,
+      "LeftLowerLidUp": 0.256,
+      "lowerLipUp": 0.01
+    },
+    "stunned01": {
+      "LeftUpperLidClosed": 0.422,
+      "JawDrop": 0.161,
+      "LeftUpperLidOpen": 0.01,
+      "RightUpperLidClosed": 0.638,
+      "LeftOuterBrowUp": 0.216,
+      "JawDropStretched": 0.015
+    },
+    "surprise01": {
+      "MouthLeftPullUp": 0.347,
+      "JawDrop": 0.518,
+      "MouthRightPullUp": 0.322,
+      "LeftUpperLidOpen": 0.352,
+      "LeftInnerBrowUp": 0.412,
+      "RightInnerBrowUp": 0.317,
+      "LipsKiss": 0.347,
+      "RightUpperLidOpen": 0.417
+    },
+    "surprise02": {
+      "MouthLeftPullUp": 0.698,
+      "MouthRightPullUp": 0.432,
+      "LeftUpperLidOpen": 0.352,
+      "LeftInnerBrowUp": 0.412,
+      "RightInnerBrowUp": 0.317,
+      "LipsKiss": 0.347,
+      "JawDropStretched": 0.633,
+      "RightUpperLidOpen": 0.417
+    },
+    "threaten01": {
+      "NoseWrinkler": 0.126,
+      "LeftBrowDown": 0.352,
+      "RightBrowDown": 0.231
+    },
+    "threaten02": {
+      "LeftUpperLidClosed": 0.171,
+      "UpperLipUp": 0.513,
+      "NasolabialDeepener": 0.558,
+      "RightBrowDown": 0.075,
+      "RightLowerLidUp": 0.734,
+      "RightUpperLidClosed": 0.276,
+      "LeftLowerLidUp": 0.834,
+      "NoseWrinkler": 0.261,
+      "LeftBrowDown": 0.588
+    },
+    "vocalize01": {
+      "MouthMoveLeft": 0.126,
+      "JawDrop": 0.146,
+      "UpperLipUp": 0.869,
+      "lowerLipForward": 0.437,
+      "NasolabialDeepener": 0.653,
+      "LipsKiss": 0.583,
+      "UpperLipForward": 0.442
+    }
+  },
+  "TalkingHead": {
+    "Straight face": {
+      "emoji": "😐",
+      "channels": {
+        "browInnerUp": [
+          0.4
+        ],
+        "eyeWideLeft": [
+          0.7
+        ],
+        "eyeWideRight": [
+          0.7
+        ],
+        "mouthPressLeft": [
+          0.6
+        ],
+        "mouthPressRight": [
+          0.6
+        ],
+        "mouthRollLower": [
+          0.3
+        ],
+        "mouthStretchLeft": [
+          1
+        ],
+        "mouthStretchRight": [
+          1
+        ]
+      }
+    },
+    "Smirk": {
+      "emoji": "😏",
+      "channels": {
+        "eyeContact": [
+          0
+        ],
+        "browDownRight": [
+          0.1
+        ],
+        "browInnerUp": [
+          0.7
+        ],
+        "browOuterUpRight": [
+          0.2
+        ],
+        "eyeLookInRight": [
+          0.7
+        ],
+        "eyeLookOutLeft": [
+          0.7
+        ],
+        "eyeSquintLeft": [
+          1
+        ],
+        "eyeSquintRight": [
+          0.8
+        ],
+        "eyesRotateY": [
+          0.7
+        ],
+        "mouthLeft": [
+          0.4
+        ],
+        "mouthPucker": [
+          0.4
+        ],
+        "mouthShrugLower": [
+          0.3
+        ],
+        "mouthShrugUpper": [
+          0.2
+        ],
+        "mouthSmile": [
+          0.2
+        ],
+        "mouthSmileLeft": [
+          0.4
+        ],
+        "mouthSmileRight": [
+          0.2
+        ],
+        "mouthStretchLeft": [
+          0.5
+        ],
+        "mouthUpperUpLeft": [
+          0.6
+        ],
+        "noseSneerLeft": [
+          0.7
+        ]
+      }
+    },
+    "Gentle smile": {
+      "emoji": "🙂",
+      "channels": {
+        "mouthSmile": [
+          0.5
+        ]
+      }
+    },
+    "Rosy smile": {
+      "emoji": "😊",
+      "channels": {
+        "browInnerUp": [
+          0.6
+        ],
+        "eyeSquintLeft": [
+          1
+        ],
+        "eyeSquintRight": [
+          1
+        ],
+        "mouthSmile": [
+          0.7
+        ],
+        "noseSneerLeft": [
+          0.7
+        ],
+        "noseSneerRight": [
+          0.7
+        ]
+      }
+    },
+    "Grin": {
+      "emoji": "😀",
+      "channels": {
+        "browInnerUp": [
+          0.6
+        ],
+        "jawOpen": [
+          0.1
+        ],
+        "mouthDimpleLeft": [
+          0.2
+        ],
+        "mouthDimpleRight": [
+          0.2
+        ],
+        "mouthOpen": [
+          0.3
+        ],
+        "mouthPressLeft": [
+          0.3
+        ],
+        "mouthPressRight": [
+          0.3
+        ],
+        "mouthRollLower": [
+          0.4
+        ],
+        "mouthShrugUpper": [
+          0.4
+        ],
+        "mouthSmile": [
+          0.7
+        ],
+        "mouthUpperUpLeft": [
+          0.3
+        ],
+        "mouthUpperUpRight": [
+          0.3
+        ],
+        "noseSneerLeft": [
+          0.4
+        ],
+        "noseSneerRight": [
+          0.4
+        ]
+      }
+    },
+    "Bright grin": {
+      "emoji": "😃",
+      "channels": {
+        "browInnerUp": [
+          0.6
+        ],
+        "eyeWideLeft": [
+          0.7
+        ],
+        "eyeWideRight": [
+          0.7
+        ],
+        "jawOpen": [
+          0.1
+        ],
+        "mouthDimpleLeft": [
+          0.2
+        ],
+        "mouthDimpleRight": [
+          0.2
+        ],
+        "mouthOpen": [
+          0.3
+        ],
+        "mouthPressLeft": [
+          0.3
+        ],
+        "mouthPressRight": [
+          0.3
+        ],
+        "mouthRollLower": [
+          0.4
+        ],
+        "mouthShrugUpper": [
+          0.4
+        ],
+        "mouthSmile": [
+          0.7
+        ],
+        "mouthUpperUpLeft": [
+          0.3
+        ],
+        "mouthUpperUpRight": [
+          0.3
+        ],
+        "noseSneerLeft": [
+          0.4
+        ],
+        "noseSneerRight": [
+          0.4
+        ]
+      }
+    },
+    "Glee": {
+      "emoji": "😄",
+      "channels": {
+        "browInnerUp": [
+          0.3
+        ],
+        "eyeSquintLeft": [
+          1
+        ],
+        "eyeSquintRight": [
+          1
+        ],
+        "jawOpen": [
+          0.2
+        ],
+        "mouthDimpleLeft": [
+          0.2
+        ],
+        "mouthDimpleRight": [
+          0.2
+        ],
+        "mouthOpen": [
+          0.3
+        ],
+        "mouthPressLeft": [
+          0.3
+        ],
+        "mouthPressRight": [
+          0.3
+        ],
+        "mouthRollLower": [
+          0.4
+        ],
+        "mouthShrugUpper": [
+          0.4
+        ],
+        "mouthSmile": [
+          0.7
+        ],
+        "mouthUpperUpLeft": [
+          0.3
+        ],
+        "mouthUpperUpRight": [
+          0.3
+        ],
+        "noseSneerLeft": [
+          0.4
+        ],
+        "noseSneerRight": [
+          0.4
+        ]
+      }
+    },
+    "Beaming": {
+      "emoji": "😁",
+      "channels": {
+        "browInnerUp": [
+          0.3
+        ],
+        "eyeSquintLeft": [
+          1
+        ],
+        "eyeSquintRight": [
+          1
+        ],
+        "jawOpen": [
+          0.3
+        ],
+        "mouthDimpleLeft": [
+          0.2
+        ],
+        "mouthDimpleRight": [
+          0.2
+        ],
+        "mouthPressLeft": [
+          0.5
+        ],
+        "mouthPressRight": [
+          0.5
+        ],
+        "mouthShrugUpper": [
+          0.4
+        ],
+        "mouthSmile": [
+          0.7
+        ],
+        "mouthUpperUpLeft": [
+          0.3
+        ],
+        "mouthUpperUpRight": [
+          0.3
+        ],
+        "noseSneerLeft": [
+          0.4
+        ],
+        "noseSneerRight": [
+          0.4
+        ]
+      }
+    },
+    "Giggling": {
+      "emoji": "😆",
+      "channels": {
+        "browInnerUp": [
+          0.3
+        ],
+        "eyeSquintLeft": [
+          1
+        ],
+        "eyeSquintRight": [
+          1
+        ],
+        "eyesClosed": [
+          0.6
+        ],
+        "jawOpen": [
+          0.3
+        ],
+        "mouthDimpleLeft": [
+          0.2
+        ],
+        "mouthDimpleRight": [
+          0.2
+        ],
+        "mouthPressLeft": [
+          0.5
+        ],
+        "mouthPressRight": [
+          0.5
+        ],
+        "mouthShrugUpper": [
+          0.4
+        ],
+        "mouthSmile": [
+          0.7
+        ],
+        "mouthUpperUpLeft": [
+          0.3
+        ],
+        "mouthUpperUpRight": [
+          0.3
+        ],
+        "noseSneerLeft": [
+          0.4
+        ],
+        "noseSneerRight": [
+          0.4
+        ]
+      }
+    },
+    "Silly": {
+      "emoji": "😝",
+      "channels": {
+        "browInnerUp": [
+          0.8
+        ],
+        "eyesClosed": [
+          1
+        ],
+        "jawOpen": [
+          0.7
+        ],
+        "mouthFunnel": [
+          0.5
+        ],
+        "mouthSmile": [
+          1
+        ]
+      }
+    },
+    "Happy tears": {
+      "emoji": "😂",
+      "channels": {
+        "browInnerUp": [
+          0.3
+        ],
+        "eyeSquintLeft": [
+          1
+        ],
+        "eyeSquintRight": [
+          1
+        ],
+        "eyesClosed": [
+          0.6
+        ],
+        "jawOpen": [
+          0.3
+        ],
+        "mouthDimpleLeft": [
+          0.2
+        ],
+        "mouthDimpleRight": [
+          0.2
+        ],
+        "mouthPressLeft": [
+          0.5
+        ],
+        "mouthPressRight": [
+          0.5
+        ],
+        "mouthShrugUpper": [
+          0.4
+        ],
+        "mouthSmile": [
+          0.7
+        ],
+        "mouthUpperUpLeft": [
+          0.3
+        ],
+        "mouthUpperUpRight": [
+          0.3
+        ],
+        "noseSneerLeft": [
+          0.4
+        ],
+        "noseSneerRight": [
+          0.4
+        ]
+      }
+    },
+    "Playful wink": {
+      "emoji": "😉",
+      "channels": {
+        "mouthSmile": [
+          0.5
+        ],
+        "mouthOpen": [
+          0.2
+        ],
+        "mouthSmileLeft": [
+          0,
+          0.5,
+          0
+        ],
+        "eyeBlinkLeft": [
+          0,
+          0.7,
+          0
+        ],
+        "eyeBlinkRight": [
+          0,
+          0,
+          0
+        ],
+        "browDownLeft": [
+          0,
+          0.7,
+          0
+        ],
+        "cheekSquintLeft": [
+          0,
+          0.7,
+          0
+        ],
+        "eyeSquintLeft": [
+          0,
+          1,
+          0
+        ],
+        "eyesClosed": [
+          0
+        ]
+      }
+    },
+    "Sobbing": {
+      "emoji": "😭",
+      "channels": {
+        "browInnerUp": [
+          1
+        ],
+        "eyeSquintLeft": [
+          1
+        ],
+        "eyeSquintRight": [
+          1
+        ],
+        "eyesClosed": [
+          0.1
+        ],
+        "jawOpen": [
+          0
+        ],
+        "mouthFrownLeft": [
+          1
+        ],
+        "mouthFrownRight": [
+          1
+        ],
+        "mouthOpen": [
+          0.5
+        ],
+        "mouthPucker": [
+          0.5
+        ],
+        "mouthUpperUpLeft": [
+          0.6
+        ],
+        "mouthUpperUpRight": [
+          0.6
+        ]
+      }
+    },
+    "Pleading": {
+      "emoji": "🥺",
+      "channels": {
+        "browDownLeft": [
+          0.2
+        ],
+        "browDownRight": [
+          0.2
+        ],
+        "browInnerUp": [
+          1
+        ],
+        "eyeWideLeft": [
+          0.9
+        ],
+        "eyeWideRight": [
+          0.9
+        ],
+        "eyesClosed": [
+          0.1
+        ],
+        "mouthClose": [
+          0.2
+        ],
+        "mouthFrownLeft": [
+          1
+        ],
+        "mouthFrownRight": [
+          1
+        ],
+        "mouthPressLeft": [
+          0.4
+        ],
+        "mouthPressRight": [
+          0.4
+        ],
+        "mouthPucker": [
+          1
+        ],
+        "mouthRollLower": [
+          0.6
+        ],
+        "mouthRollUpper": [
+          0.2
+        ],
+        "mouthUpperUpLeft": [
+          0.8
+        ],
+        "mouthUpperUpRight": [
+          0.8
+        ]
+      }
+    },
+    "Disappointed": {
+      "emoji": "😞",
+      "channels": {
+        "browInnerUp": [
+          0.7
+        ],
+        "eyeSquintLeft": [
+          1
+        ],
+        "eyeSquintRight": [
+          1
+        ],
+        "eyesClosed": [
+          0.5
+        ],
+        "mouthClose": [
+          0.2
+        ],
+        "mouthFrownLeft": [
+          1
+        ],
+        "mouthFrownRight": [
+          1
+        ],
+        "mouthPucker": [
+          1
+        ],
+        "mouthRollLower": [
+          1
+        ],
+        "mouthShrugLower": [
+          0.2
+        ],
+        "mouthUpperUpLeft": [
+          0.8
+        ],
+        "mouthUpperUpRight": [
+          0.8
+        ]
+      }
+    },
+    "Pensive": {
+      "emoji": "😔",
+      "channels": {
+        "browInnerUp": [
+          1
+        ],
+        "eyeSquintLeft": [
+          1
+        ],
+        "eyeSquintRight": [
+          1
+        ],
+        "eyesClosed": [
+          0.5
+        ],
+        "mouthClose": [
+          0.2
+        ],
+        "mouthFrownLeft": [
+          1
+        ],
+        "mouthFrownRight": [
+          1
+        ],
+        "mouthPressLeft": [
+          0.4
+        ],
+        "mouthPressRight": [
+          0.4
+        ],
+        "mouthPucker": [
+          1
+        ],
+        "mouthRollLower": [
+          0.6
+        ],
+        "mouthRollUpper": [
+          0.2
+        ],
+        "mouthUpperUpLeft": [
+          0.8
+        ],
+        "mouthUpperUpRight": [
+          0.8
+        ]
+      }
+    },
+    "Flustered": {
+      "emoji": "😳",
+      "channels": {
+        "browInnerUp": [
+          1
+        ],
+        "eyeWideLeft": [
+          0.5
+        ],
+        "eyeWideRight": [
+          0.5
+        ],
+        "eyesRotateY": [
+          0.05
+        ],
+        "eyesRotateX": [
+          0.05
+        ],
+        "mouthClose": [
+          0.2
+        ],
+        "mouthFunnel": [
+          0.5
+        ],
+        "mouthPucker": [
+          0.4
+        ],
+        "mouthRollLower": [
+          0.4
+        ],
+        "mouthRollUpper": [
+          0.4
+        ]
+      }
+    },
+    "Frown": {
+      "emoji": "☹️",
+      "channels": {
+        "mouthFrownLeft": [
+          1
+        ],
+        "mouthFrownRight": [
+          1
+        ],
+        "mouthPucker": [
+          0.1
+        ],
+        "mouthRollLower": [
+          0.8
+        ]
+      }
+    },
+    "Kiss": {
+      "emoji": "😚",
+      "channels": {
+        "browInnerUp": [
+          0.6
+        ],
+        "eyeBlinkLeft": [
+          1
+        ],
+        "eyeBlinkRight": [
+          1
+        ],
+        "eyeSquintLeft": [
+          1
+        ],
+        "eyeSquintRight": [
+          1
+        ],
+        "mouthPucker": [
+          0,
+          0.5
+        ],
+        "noseSneerLeft": [
+          0,
+          0.7
+        ],
+        "noseSneerRight": [
+          0,
+          0.7
+        ]
+      }
+    },
+    "Air kiss": {
+      "emoji": "😘",
+      "channels": {
+        "browInnerUp": [
+          0.6
+        ],
+        "eyeBlinkLeft": [
+          0,
+          0,
+          1,
+          0
+        ],
+        "eyeBlinkRight": [
+          0
+        ],
+        "eyesRotateY": [
+          0
+        ],
+        "eyeSquintLeft": [
+          1
+        ],
+        "eyeSquintRight": [
+          1
+        ],
+        "mouthPucker": [
+          0,
+          0.5,
+          0
+        ],
+        "noseSneerLeft": [
+          0,
+          0.7
+        ],
+        "noseSneerRight": [
+          0.7
+        ]
+      }
+    },
+    "Adoring": {
+      "emoji": "🥰",
+      "channels": {
+        "browInnerUp": [
+          0.6
+        ],
+        "eyeSquintLeft": [
+          1
+        ],
+        "eyeSquintRight": [
+          1
+        ],
+        "mouthSmile": [
+          0.7
+        ],
+        "noseSneerLeft": [
+          0.7
+        ],
+        "noseSneerRight": [
+          0.7
+        ]
+      }
+    },
+    "Enchanted": {
+      "emoji": "😍",
+      "channels": {
+        "browInnerUp": [
+          0.6
+        ],
+        "jawOpen": [
+          0.1
+        ],
+        "mouthDimpleLeft": [
+          0.2
+        ],
+        "mouthDimpleRight": [
+          0.2
+        ],
+        "mouthOpen": [
+          0.3
+        ],
+        "mouthPressLeft": [
+          0.3
+        ],
+        "mouthPressRight": [
+          0.3
+        ],
+        "mouthRollLower": [
+          0.4
+        ],
+        "mouthShrugUpper": [
+          0.4
+        ],
+        "mouthSmile": [
+          0.7
+        ],
+        "mouthUpperUpLeft": [
+          0.3
+        ],
+        "mouthUpperUpRight": [
+          0.3
+        ],
+        "noseSneerLeft": [
+          0.4
+        ],
+        "noseSneerRight": [
+          0.4
+        ]
+      }
+    },
+    "Pouting": {
+      "emoji": "😡",
+      "channels": {
+        "browDownLeft": [
+          1
+        ],
+        "browDownRight": [
+          1
+        ],
+        "eyesLookUp": [
+          0.2
+        ],
+        "jawForward": [
+          0.3
+        ],
+        "mouthFrownLeft": [
+          1
+        ],
+        "mouthFrownRight": [
+          1
+        ]
+      }
+    },
+    "Furious": {
+      "emoji": "😠",
+      "channels": {
+        "browDownLeft": [
+          1
+        ],
+        "browDownRight": [
+          1
+        ],
+        "eyesLookUp": [
+          0.2
+        ],
+        "jawForward": [
+          0.3
+        ],
+        "mouthFrownLeft": [
+          1
+        ],
+        "mouthFrownRight": [
+          1
+        ]
+      }
+    },
+    "Unimpressed": {
+      "emoji": "😒",
+      "channels": {
+        "eyeContact": [
+          0
+        ],
+        "browDownRight": [
+          0.1
+        ],
+        "browInnerUp": [
+          0.7
+        ],
+        "browOuterUpRight": [
+          0.2
+        ],
+        "eyeLookInRight": [
+          0.7
+        ],
+        "eyeLookOutLeft": [
+          0.7
+        ],
+        "eyeSquintLeft": [
+          1
+        ],
+        "eyeSquintRight": [
+          0.8
+        ],
+        "eyesRotateY": [
+          0.7
+        ],
+        "mouthFrownLeft": [
+          1
+        ],
+        "mouthFrownRight": [
+          1
+        ],
+        "mouthLeft": [
+          0.2
+        ],
+        "mouthPucker": [
+          0.5
+        ],
+        "mouthRollLower": [
+          0.2
+        ],
+        "mouthRollUpper": [
+          0.2
+        ],
+        "mouthShrugLower": [
+          0.2
+        ],
+        "mouthShrugUpper": [
+          0.2
+        ],
+        "mouthStretchLeft": [
+          0.5
+        ]
+      }
+    },
+    "Scream": {
+      "emoji": "😱",
+      "channels": {
+        "browInnerUp": [
+          0.8
+        ],
+        "eyeWideLeft": [
+          0.5
+        ],
+        "eyeWideRight": [
+          0.5
+        ],
+        "jawOpen": [
+          0.7
+        ],
+        "mouthFunnel": [
+          0.5
+        ]
+      }
+    },
+    "Grimace": {
+      "emoji": "😬",
+      "channels": {
+        "browDownLeft": [
+          1
+        ],
+        "browDownRight": [
+          1
+        ],
+        "browInnerUp": [
+          1
+        ],
+        "mouthDimpleLeft": [
+          0.5
+        ],
+        "mouthDimpleRight": [
+          0.5
+        ],
+        "mouthLowerDownLeft": [
+          1
+        ],
+        "mouthLowerDownRight": [
+          1
+        ],
+        "mouthPressLeft": [
+          0.4
+        ],
+        "mouthPressRight": [
+          0.4
+        ],
+        "mouthPucker": [
+          0.5
+        ],
+        "mouthSmile": [
+          0.1
+        ],
+        "mouthSmileLeft": [
+          0.2
+        ],
+        "mouthSmileRight": [
+          0.2
+        ],
+        "mouthStretchLeft": [
+          1
+        ],
+        "mouthStretchRight": [
+          1
+        ],
+        "mouthUpperUpLeft": [
+          1
+        ],
+        "mouthUpperUpRight": [
+          1
+        ]
+      }
+    },
+    "Eye roll": {
+      "emoji": "🙄",
+      "channels": {
+        "browInnerUp": [
+          0.8
+        ],
+        "eyeWideLeft": [
+          1
+        ],
+        "eyeWideRight": [
+          1
+        ],
+        "eyesRotateX": [
+          -0.8
+        ],
+        "mouthPucker": [
+          0.5
+        ],
+        "mouthRollLower": [
+          0.6
+        ],
+        "mouthRollUpper": [
+          0.5
+        ],
+        "mouthShrugLower": [
+          0
+        ],
+        "mouthSmile": [
+          0
+        ]
+      }
+    },
+    "Thinking": {
+      "emoji": "🤔",
+      "channels": {
+        "browDownLeft": [
+          1
+        ],
+        "browOuterUpRight": [
+          1
+        ],
+        "eyeSquintLeft": [
+          0.6
+        ],
+        "mouthFrownLeft": [
+          0.7
+        ],
+        "mouthFrownRight": [
+          0.7
+        ],
+        "mouthLowerDownLeft": [
+          0.3
+        ],
+        "mouthPressRight": [
+          0.4
+        ],
+        "mouthPucker": [
+          0.1
+        ],
+        "mouthRight": [
+          0.5
+        ],
+        "mouthRollLower": [
+          0.5
+        ],
+        "mouthRollUpper": [
+          0.2
+        ]
+      }
+    },
+    "Side glance": {
+      "emoji": "👀",
+      "channels": {
+        "eyesRotateY": [
+          -0.8
+        ]
+      }
+    },
+    "Dozing": {
+      "emoji": "😴",
+      "channels": {
+        "eyeBlinkLeft": [
+          1
+        ],
+        "eyeBlinkRight": [
+          1
+        ]
+      }
+    }
+  },
+  "TalkingHeadMoods": {
+    "neutral": {
+      "eyesLookDown": 0.1
+    },
+    "happy": {
+      "mouthSmile": 0.2,
+      "eyesLookDown": 0.1
+    },
+    "angry": {
+      "eyesLookDown": 0.1,
+      "browDownLeft": 0.6,
+      "browDownRight": 0.6,
+      "jawForward": 0.3,
+      "mouthFrownLeft": 0.7,
+      "mouthFrownRight": 0.7,
+      "mouthRollLower": 0.2,
+      "mouthShrugLower": 0.3
+    },
+    "sad": {
+      "eyesLookDown": 0.2,
+      "browDownRight": 0.1,
+      "browInnerUp": 0.6,
+      "browOuterUpRight": 0.2,
+      "eyeSquintLeft": 0.7,
+      "eyeSquintRight": 0.7,
+      "mouthFrownLeft": 0.8,
+      "mouthFrownRight": 0.8,
+      "mouthLeft": 0.2,
+      "mouthPucker": 0.5,
+      "mouthRollLower": 0.2,
+      "mouthRollUpper": 0.2,
+      "mouthShrugLower": 0.2,
+      "mouthShrugUpper": 0.2,
+      "mouthStretchLeft": 0.4
+    },
+    "fear": {
+      "browInnerUp": 0.7,
+      "eyeSquintLeft": 0.5,
+      "eyeSquintRight": 0.5,
+      "eyeWideLeft": 0.6,
+      "eyeWideRight": 0.6,
+      "mouthClose": 0.1,
+      "mouthFunnel": 0.3,
+      "mouthShrugLower": 0.5,
+      "mouthShrugUpper": 0.5
+    },
+    "disgust": {
+      "browDownLeft": 0.7,
+      "browDownRight": 0.1,
+      "browInnerUp": 0.3,
+      "eyeSquintLeft": 1.0,
+      "eyeSquintRight": 1.0,
+      "eyeWideLeft": 0.5,
+      "eyeWideRight": 0.5,
+      "eyesRotateX": 0.05,
+      "mouthLeft": 0.4,
+      "mouthPressLeft": 0.3,
+      "mouthRollLower": 0.3,
+      "mouthShrugLower": 0.3,
+      "mouthShrugUpper": 0.8,
+      "mouthUpperUpLeft": 0.3,
+      "noseSneerLeft": 1.0,
+      "noseSneerRight": 0.7
+    },
+    "love": {
+      "browInnerUp": 0.4,
+      "browOuterUpLeft": 0.2,
+      "browOuterUpRight": 0.2,
+      "mouthSmile": 0.2,
+      "eyeBlinkLeft": 0.6,
+      "eyeBlinkRight": 0.6,
+      "eyeWideLeft": 0.7,
+      "eyeWideRight": 0.7,
+      "mouthDimpleLeft": 0.1,
+      "mouthDimpleRight": 0.1,
+      "mouthPressLeft": 0.2,
+      "mouthShrugUpper": 0.2,
+      "mouthUpperUpLeft": 0.1,
+      "mouthUpperUpRight": 0.1
+    }
+  },
+  "Ko2018": {
+    "Open smile": [
+      12,
+      25
+    ],
+    "Long face": [
+      4,
+      15
+    ],
+    "Frightened": [
+      1,
+      4,
+      20,
+      25
+    ],
+    "Clenched anger": [
+      4,
+      7,
+      24
+    ],
+    "Shock": [
+      1,
+      2,
+      25,
+      26
+    ],
+    "Revulsion": [
+      9,
+      10,
+      17
+    ],
+    "Bittersweet": [
+      4,
+      6,
+      12,
+      25
+    ],
+    "Delighted surprise": [
+      1,
+      2,
+      12,
+      25
+    ],
+    "Wry amusement": [
+      10,
+      12,
+      25
+    ],
+    "Dismay": [
+      1,
+      4,
+      15,
+      25
+    ],
+    "Frustration": [
+      4,
+      7,
+      15
+    ],
+    "Sad surprise": [
+      1,
+      4,
+      25,
+      26
+    ],
+    "Sad disgust": [
+      4,
+      10
+    ],
+    "Fear and anger": [
+      4,
+      20,
+      25
+    ],
+    "Startled fear": [
+      1,
+      2,
+      5,
+      20,
+      25
+    ],
+    "Horror": [
+      1,
+      4,
+      10,
+      20,
+      25
+    ],
+    "Outrage": [
+      4,
+      25,
+      26
+    ],
+    "Shock and disgust": [
+      1,
+      2,
+      5,
+      10
+    ],
+    "Nervous joy": [
+      1,
+      2,
+      12,
+      25,
+      26
+    ],
+    "Scorn": [
+      4,
+      10,
+      17
+    ],
+    "Awe": [
+      1,
+      2,
+      5,
+      25
+    ],
+    "Appalled": [
+      4,
+      9,
+      10
+    ],
+    "Hatred": [
+      4,
+      7,
+      10
+    ]
+  },
+  "MakeHumanUnits": {
+    "framemapping": [
+      "Rest",
+      "LeftBrowDown",
+      "RightBrowDown",
+      "LeftOuterBrowUp",
+      "RightOuterBrowUp",
+      "LeftInnerBrowUp",
+      "RightInnerBrowUp",
+      "NoseWrinkler",
+      "LeftUpperLidOpen",
+      "RightUpperLidOpen",
+      "LeftUpperLidClosed",
+      "RightUpperLidClosed",
+      "LeftLowerLidUp",
+      "RightLowerLidUp",
+      "LeftEyeDown",
+      "RightEyeDown",
+      "LeftEyeUp",
+      "RightEyeUp",
+      "LeftEyeturnRight",
+      "RightEyeturnRight",
+      "LeftEyeturnLeft",
+      "RightEyeturnLeft",
+      "LeftCheekUp",
+      "RightCheekUp",
+      "CheeksPump",
+      "CheeksSuck",
+      "NasolabialDeepener",
+      "ChinLeft",
+      "ChinRight",
+      "ChinDown",
+      "ChinForward",
+      "lowerLipUp",
+      "lowerLipDown",
+      "lowerLipBackward",
+      "lowerLipForward",
+      "UpperLipUp",
+      "UpperLipBackward",
+      "UpperLipForward",
+      "UpperLipStretched",
+      "JawDrop",
+      "JawDropStretched",
+      "LipsKiss",
+      "MouthMoveLeft",
+      "MouthMoveRight",
+      "MouthLeftPullUp",
+      "MouthRightPullUp",
+      "MouthLeftPullSide",
+      "MouthRightPullSide",
+      "MouthLeftPullDown",
+      "MouthRightPullDown",
+      "MouthLeftPlatysma",
+      "MouthRightPlatysma",
+      "TongueOut",
+      "TongueUshape",
+      "TongueUp",
+      "TongueDown",
+      "TongueLeft",
+      "TongueRight",
+      "TonguePointUp",
+      "TonguePointDown"
+    ],
+    "copyright": "(c) 2020 Data Collection AB, Joel Palmius, Jonas Hauquier",
+    "license": "CC0",
+    "name": "Standard face pose units",
+    "version": 110,
+    "animation_file": "poseunits.bvh",
+    "homepage": "www.makehumancommunity.org",
+    "author": "MakeHuman"
+  }
+}

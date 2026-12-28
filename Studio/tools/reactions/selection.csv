@@ -1,0 +1,17 @@
+source,category,name,poseName,fraction,start,stop,air,keywords
+UAL1/Dodge_Left,Stage combat,Deep slip left,Low left slip,.25,,,,dodge sideways evasive fight stunt
+UAL1/Dodge_Right,Stage combat,Deep slip right,Low right slip,.25,,,,dodge sideways evasive fight stunt
+UAL1/PunchKick_Exit,Stage combat,Lower the guard,Guard disengaging,.57,,,,fight guard release reset stance
+UAL1/Crouch_Enter,Reactions,Duck quickly,Ducked down,.90,,,,duck crouch surprise alarm
+UAL1/Idle_LookAround_Loop,Emotion,Search nervously,Hand to head look,.76,,,,worry panic alert scan
+UAL2/Idle_Shield_Break,Reactions,Guard knocked aside,Guard thrown open,.47,,,,impact defense recoil surprised
+UAL2/Shield_OneShot,Stage combat,Quick guard parry,Quick parry stance,.32,,,,deflect block shield defense fight
+UAL2/Shield_Dash,Stage combat,Guarded lunge,Guarded lunge extension,.27,,,,forward fight block defense dash
+UAL2/LiftAir_Hit_L,Reactions,Suspended impact left,Airborne left recoil,.25,,,0.16,after impact hurt aerial recoil left
+UAL2/LiftAir_Hit_R,Reactions,Suspended impact right,Airborne right recoil,.38,,,0.16,after impact hurt aerial recoil right
+UAL2/Melee_Hook_Rec,Stage combat,Regain guard after hook,Hook follow-through,.20,,,,fight boxing recover recovery
+UAL2/NinjaJump_Land,Reactions,Tucked landing recovery,Tucked landing brace,.24,,,,stunt stumble drop land recover
+UAL2/Slide_Exit,Reactions,Recover from a slide,Slide recovery brace,.28,,,,stumble slip regain balance
+UAL2/Fish_Reel_Failed,Emotion,Lose the catch,Surprised fishing recoil,.33,,,,oops disappointment frustrated setback fish
+100STYLE/BeatChest_FW,Emotion,Triumphant strut,Chest-beating stride,.53,651,812,,victory celebration joy proud
+100STYLE/BouncyLeft_FW,Emotion,Bounce with excitement,Lively lifted step,.46,656,793,,eager happy excitement joy

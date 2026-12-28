@@ -1,0 +1,53 @@
+Scene checks aria
+PASS aria 364 350
+Scene checks iris
+PASS iris 364 350
+Scene checks puff
+PASS puff 364 350
+Scene checks mallow
+PASS mallow 364 350
+PASS pico 369 358
+Scene checks mochi
+PASS mochi 364 350
+PASS biscuit 364 350
+Scene checks mallowFemale
+PASS mallowFemale 364 350
+Scene checks mochiFemale
+PASS mochiFemale 364 350
+PASS pip 364 350
+PASS pear 364 350
+PASS reed 364 350
+PASS pebble 364 350
+PASS loop 364 350
+PASS bento 364 350
+PASS xbot 364 348
+PASS soldier 364 348
+PASS michelle 364 348
+PASS robot 364 348
+PASS cesium 364 348
+PASS figure 364 348
+PASS claychibi 364 348
+PASS forgekid 364 348
+PASS gorilla 364 348
+PASS roundbuddy 364 348
+PASS snowbuddy 364 348
+PASS poseme 364 348
+PASS chibigirl 364 348
+PASS blob 364 348
+PASS female 364 348
+PASS chibi 364 348
+PASS mannequin 364 348
+PASS stickbot 364 348
+PASS squarebot 364 348
+PASS import:xbot 364 348
+PASS import:mochi 364 348
+PASS import:robot 364 348
+PASS import:special 364 348
+PASS import:mesh 364 348
+ORIGINAL Xbot 67 bones 2 skins animated
+ORIGINAL CesiumMan 19 bones 1 skins animated
+ORIGINAL RobotExpressive 43 bones 4 skins animated
+ORIGINAL Mochi-Fingers 58 bones 3 skins animated
+ORIGINAL Soldier 49 bones 2 skins animated
+ORIGINAL RiggedFigure 19 bones 1 skins animated
+Partial mapping retained all 67 joints including repeated and empty names

@@ -1,0 +1,43 @@
+324 shared poses and actions • 10 more for Pico
+2.4 adds 62 retargeted Quaternius clips and 42 original Poseme performances.
+Each pose is an extracted frame of the named source performance.
+2.3 adds 14 Quaternius and 2 100STYLE performances; the matching stills come from those same clips.
+
+The 100STYLE Dataset - Ian Mason
+12 shared excerpts • CC BY 4.0
+https://www.ianxmason.com/100style/
+https://creativecommons.org/licenses/by/4.0/
+PoseMe trimmed and reoriented the BVH captures, removed horizontal travel, resampled the joint rotations, retargeted them to the characters and selected still frames. Source labels begin with 100STYLE/. Please carry this credit and mention further modifications when sharing adaptations.
+
+KayKit Character Animations Free 1.1 - Kay Lousberg
+110 shared clips • CC0 1.0
+https://kaylousberg.itch.io/kaykit-character-animations
+
+Universal Animation Library 1 & 2 - Quaternius (Tomás Laulhé)
+106 shared clips • CC0 1.0
+https://quaternius.itch.io/universal-animation-library
+https://quaternius.itch.io/universal-animation-library-2
+
+RobotExpressive - Quaternius (Tomás Laulhé), modified by Don McCurdy
+10 Pico clips • CC0 1.0
+https://github.com/mrdoob/three.js/tree/r180/examples/models/gltf/RobotExpressive
+These clips use Pico's grippers, monitor and roller instead of the source robot's skeleton.
+
+CC0 public domain dedication
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Dialogue • 54 original gesture sequences and matching stills
+
+Poseme's Dialogue module combines 54 hand-authored scores with upper and lower body motion sampled from 10 existing Quaternius tracks. Each score directs both arms, wrists, hand shapes and expression. The clips are new edits, not new motion-capture recordings. The 9 seated scores use the source seated posture. A chair is not included.
+
+The editable scores, generator and new gestures in dialogue.js are offered under CC0 1.0 Universal, to the extent any rights apply. This dedication is limited to this gesture module and does not cover the character meshes or other app assets.
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Source performances by Tomás Laulhé (Quaternius), CC0 1.0
+https://quaternius.itch.io/universal-animation-library
+https://quaternius.itch.io/universal-animation-library-2
+
+UAL1: Idle_Talking_Loop, Counter_Show, Counter_Give, Idle_Tired_Loop, Counter_Angry, Sitting_Talking_Loop, Sitting_Nodding_Loop.
+UAL2: Yes, Idle_No_Loop, Surprise.
+
+Each entry records its original source in the origin field. The generator takes evenly spaced body samples from motion-extras.js and open-motion.js, replaces both arm chains, and assigns a grip and facial cue to each beat. In a score, two letters specify the left and right arm respectively. A dot rests that arm and an asterisk selects the still. Poseme adapts grips to the available fingers, grippers or thumbs and interpolates the joints for playback.

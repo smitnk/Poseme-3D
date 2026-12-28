@@ -1,0 +1,101 @@
+ERROR Draco mesh compression is not available because library could not be found at /usr/bin/4.3/python/lib/python3.13/site-packages/libextern_draco.so
+16:29:03 | INFO: Starting glTF 2.0 export
+16:29:03 | INFO: Extracting primitive: Velvet roll
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Ribbon shards
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Swirl wave
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Comet tails
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Paper crop
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Rococo
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Swoop
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Cloud bun
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Apple bob
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Braided cloud
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Chisel bob
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Long drape
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Petal fringe
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Star flip
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Bell bob
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Candy rolls
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Twin scroll
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Marshmallow
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Heart puff
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Flame bob
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Twin knots
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Mini flip
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Bun curls
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Buzz
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Crop
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Mohawk
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Nova spikes
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Coils
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Locs
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Side part
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Quiff
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Bowl
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Curtains
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Choppy
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Side fringe
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Afro
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Soft waves
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Wolf cut
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Layered flip
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Straight
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Ringlets
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Side pony
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Top knot
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Long straight
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Butterfly
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Side braid
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Extracting primitive: Shag
+16:29:03 | INFO: Primitives created: 1
+16:29:03 | INFO: Finished glTF 2.0 export in 0.4578282833099365 s
+
+Blender 4.3.2
+
+Blender quit

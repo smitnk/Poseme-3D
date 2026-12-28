@@ -1,0 +1,20 @@
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+
+# Signing assets must stay outside this repository.
+*.p12
+*.pfx
+*.jks
+*.keystore
+*.key
+*.pem
+*password*.txt
+keystore.properties
+signing.properties
+__pycache__/
+*.apk
+*.idsig
