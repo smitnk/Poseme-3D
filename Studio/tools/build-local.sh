@@ -22,14 +22,14 @@ get_aar webkit 1.11.0 4801af58afed7f7f88f5a0216d3f8cafb00473475eba44974e48f95717
 get_aar core 1.13.1 2c27de199535675005553066597a4b20fa1eea7c228ab4ef6b32b5fe39ca1f59
 # WebViewAssetLoader's only non-annotation AndroidX Core class dependency is Pair.
 (cd "$out"; unzip -oq core.jar androidx/core/util/Pair.class 'androidx/core/util/ObjectsCompat*.class'; jar cf pair.jar androidx/core/util/*.class)
-sed -e 's/<manifest /<manifest package="com.smitnk.poseme.studio40" /' -e 's/\${appTitle}/Poseme Studio 4.0/' -e 's/android:name="\.MainActivity"/android:name="com.smitnk.poseme.MainActivity"/' app/src/main/AndroidManifest.xml > "$out/AndroidManifest.xml"
+sed -e 's/<manifest /<manifest package="com.smitnk.poseme.studio40" /' -e 's/\${appTitle}/Poseme Studio 4.1/' -e 's/android:name="\.MainActivity"/android:name="com.smitnk.poseme.MainActivity"/' app/src/main/AndroidManifest.xml > "$out/AndroidManifest.xml"
 "$tools/aapt2" compile --dir app/src/main/res -o "$out/res.zip"
 "$tools/aapt2" link -o "$out/unsigned.apk" -I "$android" --manifest "$out/AndroidManifest.xml" \
-  --min-sdk-version 24 --target-sdk-version 35 --version-code 22 --version-name 4.0 \
+  --min-sdk-version 24 --target-sdk-version 35 --version-code 23 --version-name 4.1 \
   -A app/src/main/assets -0 glb "$out/res.zip"
 javac --release 17 -encoding UTF-8 -classpath "$android:$out/webkit.jar:$out/pair.jar" -d "$out/classes" app/src/main/java/com/smitnk/poseme/*.java
 jar cf "$out/poseme.jar" -C "$out/classes" .
 "$tools/d8" --min-api 24 --release --lib "$android" --output "$out/dex" "$out/poseme.jar" "$out/webkit.jar" "$out/pair.jar"
 (cd "$out/dex"; zip -q -0 ../unsigned.apk classes.dex)
 "$tools/zipalign" -f 4 "$out/unsigned.apk" "$out/aligned.apk"
-APKSIGNER="$tools/apksigner" bash tools/sign40.sh "$out/aligned.apk" "$out/Poseme-Studio-4.0.apk"
+APKSIGNER="$tools/apksigner" bash tools/sign40.sh "$out/aligned.apk" "$out/Poseme-Studio-4.1.apk"

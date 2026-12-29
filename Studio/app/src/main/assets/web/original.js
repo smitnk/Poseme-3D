@@ -20,7 +20,7 @@ function authoredShape(c,part,v,dst){
  let start=0;
  for(const [count,kind,key] of islands[c.type]){
   const end=start+count*3,side=key==='l'?'.L':'.R',s=key==='l'?1:-1;
-  const get=k=>dict[k]??dict[k+side]??dict[alias[k]]??dict.Neutral;
+  const get=k=>dict[k]??dict[k+side]??dict[alias[k]]??dict[alias[k]+side]??dict.Neutral;
   const weights=new Map();
   function put(k,x){const id=get(k);weights.set(id,(weights.get(id)||0)+x)}
   const anchor=base&&(kind==='mouth'?base.v.m===v.m:base.v[key]===v[key])?base:null;
@@ -120,6 +120,13 @@ export function originals(c,rig,list){
  if(c.faceMesh&&islands[c.type]){
   const p=part(c.faceMesh);
   if(islands[c.type].reduce((n,v)=>n+v[0],0)+68!==p.src.attributes.position.count)throw Error('Face topology changed');
+  const ranges=[];let offset=0;
+  for(const [count,kind] of islands[c.type]){
+   if(kind==='mouth')ranges.push([offset,offset+3*count]);
+   offset+=3*count;
+  }
+  ranges.push([offset,p.buf.length]); // authored dental and tongue vertices
+  p.mouth=ranges;
   return [p]
  }
  if(!profile[c.type]||!list.length)return null;
@@ -157,8 +164,7 @@ export function deform(c,p,v,out){
    const target=targets[p.mesh.morphTargetDictionary['Speech_'+v.speech]];
    if(target){
     const mix=(v.amount??100)/100;
-    const n=a.length/3-68,start=3*(n-({3621:1665,2437:1145}[n]||756));
-    for(let i=start;i<a.length;i++)out[i]+=(a[i]+target.array[i]-out[i])*mix
+    for(const [start,end] of p.mouth)for(let i=start;i<end;i++)out[i]+=(a[i]+target.array[i]-out[i])*mix
    }
   }
  }else{
@@ -167,10 +173,10 @@ export function deform(c,p,v,out){
  }
  return out
 }
-export function drive(c,s,a,b,t){
+export function drive(c,s,a,b,t,from){
  for(const p of s.parts){
   const pos=p.geometry.attributes.position,out=pos.array;
-  deform(c,p,t===1?b:a,out);
+  if(from&&t<1)out.set(from.get(p));else deform(c,p,t===1?b:a,out);
   if(t>0&&t<1){
    deform(c,p,b,p.buf);
    for(let i=0;i<out.length;i++)out[i]+=(p.buf[i]-out[i])*t

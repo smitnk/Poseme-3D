@@ -1,5 +1,5 @@
 import {validLook} from "./face-surface.js";
-import {between} from "./face-art.js";
+
 // Embedded GLB playback and conversion for matching Studio armatures.
 import {AnimationMixer,LoopOnce,Vector3,Quaternion} from 'three';
 import {cast,newAction,validAction} from './studio.js';
@@ -80,10 +80,13 @@ export function convert(c,g,index){
   if(Object.keys(c.joints).some(k=>!nodes.has(k)))return null;
   const duration=animation.duration;
   if(duration<.1||duration>120)return null;
-  const count=Math.max(2,Math.min(601,1+Math.round(30*duration)));
+
   const clip=player(g.scene,animation),frames=[];
   const meta=json.animations[index].extras,looks=meta?.posemeLooks;
   if(looks&&(!Array.isArray(looks)||looks.length<2||looks.length>602||!looks.every(validLook)))return null;
+  // Sample exported Studio actions at their actual authored key times.
+  // Reconstructing categorical visemes at 30 Hz caused a hard mouth switch.
+  const count=looks?.length||Math.max(2,Math.min(601,1+Math.round(30*duration)));
   try{
     for(let i=0;i<count;i++){
       clip.sample(i/(count-1));
@@ -97,15 +100,19 @@ export function convert(c,g,index){
       }
       const frame={joints,y:0,face:face?.morphTargetInfluences.slice(0,39)};
       if(looks){
-        const u=i*(looks.length-1)/(count-1),k=Math.min(looks.length-2,Math.floor(u)),t=u-k,a=looks[k],b=looks[k+1];
-        frame.look=a&&b?between(a,b,meta.curve==="smooth"?t*t*(3-2*t):t):(t<.5?a:b)??undefined;
+        frame.look=looks[i]??undefined;
+        const weights=meta.posemeFaces?.[i];
+        if(c.faceMesh&&weights)frame.face=weights;
+        if(c.eyes&&meta.posemeEyes?.[i])frame.eyes=meta.posemeEyes[i];
       }
       if(translations.size)frame.positions=positions;
       frames.push(frame);
     }
   }finally{clip.stop()}
   const name=(animation.name?.trim()||'Clip '+(index+1)).slice(0,48);
-  const data=newAction(c.type,name,frames,duration,'linear',false);
+  const closed=frames.length===602;
+  if(closed)frames.pop();
+  const data=newAction(c.type,name,frames,duration,looks&&meta.curve==='smooth'?'smooth':'linear',closed);
   return validAction(c,data)?data:null;
 }
 // Cancel horizontal travel in the parent frame, keeping the vertical bounce.

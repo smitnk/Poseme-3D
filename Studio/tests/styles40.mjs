@@ -43,6 +43,26 @@ for(const type of Object.keys(cast)){
   setLook(c,{...bank[4].v,speech:sound,amount:85},{...bank[2].v,speech:'A'},.5);
   for(const part of c.surface.parts)assert(part.mesh.geometry.attributes.position.array.every(Number.isFinite))
  }
+ // Original expression and lip channels must coexist without accumulating
+ // speech into the upper face, even for a half-selected custom action.
+ if(c.faceMesh){
+  expression(c,'Happy');
+  const part=c.surface.parts[0],nativeBase=c.faceMesh.morphTargetInfluences.slice(0,39);
+  const plain={...bank[0].v,nativeBase},spoken={...plain,speech:'TH',amount:100};
+  const vertices=()=>part.mesh.geometry.attributes.position.array.slice();
+  setLook(c,plain);const x=vertices();
+  setLook(c,spoken);const z=vertices();
+  const split=part.mouth[0][0];
+  assert(x.subarray(0,split).every((v,i)=>v===z[i]),'speech modified eyes');
+  assert(x.some((v,i)=>Math.abs(v-z[i])>1e-4),'no speech displacement');
+  setLook(c,undefined,spoken,.5,nativeBase,nativeBase);
+  assert(vertices().every((v,i)=>Math.abs(v-(x[i]+z[i])/2)<1e-6),'native interpolation');
+  setLook(c,spoken);
+  const blink=makeClip(c,'Blink twice');
+  assert(blink.data.frames.every(f=>f.look.speech==='TH'));
+  assert(blink.data.frames.some(f=>f.look.nativeBase[c.faceMesh.morphTargetDictionary['Blink.R']]===1));
+  assert.equal(nativeBase[c.faceMesh.morphTargetDictionary['Blink.R']],0);
+ }
  const d=makeClip(c,'Hello').data;d.loop=false;
  d.frames.forEach((f,i)=>f.look={...bank[Math.round(2*i/(d.frames.length-1))].v,speech:['A','L','O'][Math.round(2*i/(d.frames.length-1))]});
  const b=await animatedGLB(c,d),g=await loader.parseAsync(b.buffer,'');
@@ -50,6 +70,16 @@ for(const type of Object.keys(cast)){
  assert(g.scene.getObjectByName('Hairstyle'));assert(face);assert.equal(face.morphTargetInfluences.length,2);
  const clip=player(g.scene,g.animations[0]);clip.sample(0);assert(face.morphTargetInfluences[1]<.01);clip.sample(1);assert(face.morphTargetInfluences[1]>.98);clip.stop();
  const back=convert(c,g,0);assert(back&&back.frames.at(-1).look.l===7&&back.frames.at(-1).look.speech==='O');assert.equal(await matchStudio(g),type);
+ assert.equal(back.frames.length,d.frames.length);
+ assert.equal(back.curve,d.curve);
+ for(const t of [.11,.32,.47,.51,.83]){
+  const display=data=>{
+   makeClip(c,data).sample(t);
+   return c.surface.parts.map(p=>p.mesh.geometry.attributes.position.array.slice());
+  };
+  const ref=display(d),out=display(back);
+  assert(ref.every((a,i)=>a.every((v,k)=>Math.abs(v-out[i][k])<1e-6)),'reimported mouth differed at '+t);
+ }
  fs.mkdirSync('examples',{recursive:true});fs.writeFileSync('examples/'+type+'.glb',b);
  console.log('PASS',type);
 }

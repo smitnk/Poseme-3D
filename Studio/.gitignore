@@ -18,3 +18,4 @@ signing.properties
 __pycache__/
 *.apk
 *.idsig
+Poseme-Studio-recovery-*

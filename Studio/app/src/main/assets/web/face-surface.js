@@ -106,24 +106,38 @@ function restore(c){
  s.mesh.visible=false;
  s.hide.forEach(m=>m.visible=true);s.active=false;s.last=''
 }
-export function setLook(c,a,b,t=0){
+function nativeLook(c,weights){
+ const v=blank();
+ if(c.faceMesh)v.nativeBase=weights||c.faceMesh.morphTargetInfluences.slice(0,39);
+ else if(c.rig)return classic(c.expr);
+ else v.i=0;
+ return v
+}
+export function setLook(c,a,b,t=0,aw,bw){
  if(!supports(c))return;
  if(arguments.length<3)b=a;
  delete c.faceTween;
  if((!a&&!b)||(!a&&t===0)||(!b&&t===1)){c.look=undefined;restore(c);return}
- a??=blank();b??=blank();
+ a??=nativeLook(c,aw);b??=nativeLook(c,bw);
  c.look=t===0?a:t===1?b:between(a,b,t);
  show(c,a,b,t)
 }
 export function transition(c,end,request){
- const start=c.look||blank();
- setLook(c,end);c.faceTween={start,end,when:performance.now()};request()
+ const start=c.look||nativeLook(c);
+ const s=c.surface;
+ // A second tap can interrupt a transition. Start it at the displayed
+ // coordinates, while keeping the chosen end state for Save / Add frame.
+ const from=c.faceTween&&s?.active&&s.parts?new Map(s.parts.map(p=>[p,p.geometry.attributes.position.array.slice()])):null;
+ c.look=end;c.faceTween={start,end,from,when:performance.now()};request()
 }
 export function animateLooks(chars,request){
  for(const c of chars){
   const f=c.faceTween;if(!f)continue;
   const t=Math.min(1,(performance.now()-f.when)/235);
-  show(c,f.start,f.end,t*t*(3-2*t));if(t===1)delete c.faceTween;else request()
+  const u=t*t*(3-2*t);
+  if(f.from&&t<1){drive(c,c.surface,f.start,f.end,u,f.from);c.surface.last=''}
+  else show(c,f.start,f.end,u);
+  if(t===1)delete c.faceTween;else request()
  }
 }
 export function flipLook(c){

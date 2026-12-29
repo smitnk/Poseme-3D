@@ -399,7 +399,7 @@ export function validAction(c,data) {
 }
 const tmpQ = new Quaternion();
 export function applyFrame(c,a,b=a,f=0) {
-  if(c.look||a.look||b.look)setLook(c,a.look,b.look,f);
+  if(c.look||a.look||b.look)setLook(c,a.look,b.look,f,a.face,b.face);
   if(c.actorFace)blendFace(c,a.face??c.faceMesh.morphTargetInfluences,b.face??a.face??c.faceMesh.morphTargetInfluences,f,c.faceMesh.morphTargetInfluences);
   else if(c.six)morph(c,a.face,b.face,f);
   if(c.eyes) applyEyes(c,a.eyes??[1,1],b.eyes??[1,1],f);
@@ -425,6 +425,12 @@ export function timeline(data) {
 // between blinks, without erasing its smile, brows or gaze.
 function keyLids(frame,expr,c) {
   if(frame.look){
+    if(frame.look.nativeBase&&c.faceMesh){
+      const weights=frame.look.nativeBase.slice();
+      for(const s of ['L','R'])weights[c.faceMesh.morphTargetDictionary['Blink.'+s]]=+(expr==='Blink'||expr==='Wink '+s);
+      frame.look.nativeBase=weights;
+      return
+    }
     if(expr==='Blink'||expr==='Wink R')frame.look.ro=0;
     if(expr==='Blink')frame.look.lo=0;
     return
@@ -500,7 +506,7 @@ export function makeClip(c, source) {
       poseRig(c,p);
       if(p.expr && !p.hands && !lids) expression(c,p.expr);
       const frame=captureFrame(c);
-      if(c.actorFace&&c.holdFace)frame.face=initial.face.slice();
+      if(c.faceMesh&&(c.holdFace||initial.look))frame.face=initial.face.slice();
       if(lids) keyLids(frame,p.expr,c);
       return frame;
     });
@@ -511,6 +517,12 @@ export function makeClip(c, source) {
     data=newAction(c.type,source,samples,duration,bake?'linear':curve,pack?.loop ?? true);
     const credit=motionAttribution(pack?.source);
     if (credit) data.motionAttribution=credit;
+  }
+  // A body-only saved take inherits the selected expression, including speech.
+  // Explicit facial keys always win. Keep the saved take immutable.
+  if(c.look&&Array.isArray(data?.frames)&&data.frames.every(f=>f&&!f.look)&&
+     data.frames.every(f=>JSON.stringify(f.face)===JSON.stringify(data.frames[0].face)&&JSON.stringify(f.eyes)===JSON.stringify(data.frames[0].eyes))){
+    data={...data,frames:data.frames.map(f=>({...f,look:{...c.look}}))}
   }
   if(!validAction(c,data)) throw Error('Invalid action for '+(cast[c.type]?.[0]||c.type));
   const frames=timeline(data);
@@ -527,7 +539,12 @@ const bodyKeys=['Hips','Spine','Chest','Neck','Head',...['L','R'].flatMap(side=>
   ['UpperArm','Forearm','Hand','Thigh','Shin','Foot'].map(k=>k+side))];
 export function skeletonPose(c){
   const p={};
-  for(const key of bodyKeys)p[key]=read(c.joints[key==='Hips'?'Root':key]).toArray();
+  const j=c.joints;
+  const rot=k=>j[k]?read(j[k]):new Quaternion();
+  for(const k of bodyKeys)p[k]=rot(k).toArray();
+  p.Hips=rot('Root').multiply(rot('Hips')).multiply(rot('Body')).normalize().toArray();
+  p.Chest=rot('Chest').multiply(rot('UpperChest')).normalize().toArray();
+  for(const s of ['L','R'])p['UpperArm'+s]=rot('Shoulder'+s).multiply(rot('UpperArm'+s)).normalize().toArray();
   c.group.updateMatrixWorld(true);
   // Keep intentional airtime without copying the source character's leg length.
   p.lift=Math.max(0,supportHeight(c)??0);

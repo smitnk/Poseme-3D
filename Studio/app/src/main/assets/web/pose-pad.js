@@ -146,6 +146,7 @@ export function createPad({c,stage,camera,touchOnly=false,limits,setLimits,ikCha
       lift(c,c.offset-height+v.y);
     }
   })));
+  if(proxy?.gizmos)el('.pad-parts').append(cssButton('Gizmos','Apply and edit with gizmos',proxy.gizmos));
   if(proxy)el('.pad-tools').append(cssButton('Idle','Reset skeleton to idle',()=>edit(proxy.idle)));
   function sync(){
     safety.setAttribute('aria-pressed',limits);

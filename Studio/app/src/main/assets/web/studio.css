@@ -118,3 +118,4 @@ body.canvas-only{display:block}
 .fw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(83px,1fr));gap:7px}
 .fw-grid button{display:flex;flex-direction:column;gap:5px;align-items:center;justify-content:center;width:100%;padding:8px 3px;font-size:12px;white-space:normal;line-height:1.25}
 .fw-grid img{width:55px;height:55px}.fw-grid>span{grid-column:1/-1}
+#guide-layer{position:absolute;inset:0;pointer-events:none}#guide-layer[hidden]{display:none}

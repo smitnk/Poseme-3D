@@ -1,14 +1,14 @@
-# Poseme Studio 4.0
+# Poseme Studio 4.1
 
-Offline Android character posing and animation with 47 haircuts, a color wheel, keyframed speech shapes and revised Mochi rigs. See [the editor and test guide](UPDATE40.md).
+Offline Android posing and animation. See [Guides, live rig and facial animation](UPDATE41.md) for this release and [hair and speech](UPDATE40.md) for the previous release.
 
 ## Android release
 
-The Studio project lives in this directory. Run all build commands from here. Keep the package ID `com.smitnk.poseme.studio40` for all updates and increase the version code above 22. The Studio 3.8 and 3.9 package uses a different identity.
+The Studio project lives in this directory. Run all build commands from here. Keep the package ID `com.smitnk.poseme.studio40` for all updates and increase the version code above 23. The Studio 3.8 and 3.9 package uses a different identity.
 
-The signed 4.0 APK has SHA-256 `2fff63d9f960836d2cac0db0008896de9fdf295fc0a4c31a44a417b339cf9d80`.
+The signed 4.1 APK has SHA-256 `465da5930b84ba1b934da090aa812785eb65197903fcf3a152307ea638b033b4`.
 
-The expected SHA-256 signing certificate fingerprint is `d639352f83120250b0208d480764307381c2caaee6dc070d148b9854268a9811`. The private PKCS12 and password are backed up outside Git. Recover the existing keystore before building an update. Never generate a replacement to publish under the same application ID.
+The expected SHA-256 signing certificate fingerprint is `d639352f83120250b0208d480764307381c2caaee6dc070d148b9854268a9811`. The encrypted recovery bundle in tools/ holds the original PKCS12 and password. The decryption key is held privately outside Git. See [recovery](UPDATE41.md#recovery). Recover the existing keystore before building an update. Never generate a replacement to publish under the same application ID.
 
 For a full source build use JDK 17 and the Android SDK as described by `tools/build-local.sh`. Set `STUDIO_KEY` to the path of the recovered keystore. Optionally set `STUDIO_PASSWORD_FILE` to a private local password file. Without it apksigner prompts for the password.
 
@@ -18,11 +18,11 @@ bash tools/build-local.sh
 
 Alternatively run `./gradlew assembleStudio` and then `tools/sign40.sh input-unsigned.apk output.apk` with apksigner on PATH. The signing script checks the certificate before releasing the output. Studio builds do not use a debug certificate.
 
-The supplied build uses the unchanged native shell from Studio 3.9. To reproduce its packaging with that APK and Python 3, run the following commands.
+The supplied build uses the unchanged native shell from Studio 4.0. To reproduce its packaging with that APK and Python 3, run the following commands.
 
 ```sh
-python3 tools/package40.py Poseme-Studio-3.9-Original.apk
-bash tools/sign40.sh Poseme-4.0-unsigned.apk Poseme-Studio-4.0.apk
+python3 tools/package41.py Poseme-Studio-4.0.apk
+bash tools/sign40.sh Poseme-4.1-unsigned.apk Poseme-Studio-4.1.apk
 ```
 
 ## Historical notes

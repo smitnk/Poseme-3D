@@ -1,3 +1,4 @@
+import {sets,calibrate,createGuides} from './guides.js';
 import {moods,drawTransitions} from './actor-faces.js';
 import {readAnimated,matchStudio,convert,player,playable,inPlace} from './animated-import.js';
 import {guardJoint} from './joint-limits.js';
@@ -48,6 +49,7 @@ requestRender();
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0xc7d2df);
 const camera = new THREE.PerspectiveCamera(45, innerWidth / innerHeight, 0.05, 200);
+const guides=createGuides(stage,camera);
 const orbit = new OrbitControls(camera, renderer.domElement);
 orbit.minDistance = 0.05; // zoom right into a room / prop
 function resetView() { camera.near = 0.05; camera.updateProjectionMatrix(); camera.position.set(0, 1.3, 4.8); orbit.target.set(0, 1, 0); orbit.update(); }
@@ -948,36 +950,48 @@ function ikChainFor(c, joint) {
       if(!descends(js[1],js[0]))continue;
       if(!descends(js[2],js[1])){
         const detached=c.footTargets?.find(t=>t.shin===js[1]&&t.foot===joint);
-        if(detached)return {js,leg:true,detached};
+        if(detached)return {js,leg:true,detached,group:c.group};
         continue;
       }
     }
-    return {js,leg:/hip|Leg|Thigh/.test(ch[0])};
+    return {js,group:c.group,leg:/hip|Leg|Thigh/.test(ch[0])};
   }
   return null;
 }
 const wpos = (o) => o.getWorldPosition(new THREE.Vector3());
 function aimBone(bone, cur, want) { // rotate bone so a point that is at `cur` moves to `want`
-  const p = wpos(bone), q = new THREE.Quaternion().setFromUnitVectors(cur.clone().sub(p).normalize(), want.clone().sub(p).normalize());
-  const wq = bone.getWorldQuaternion(new THREE.Quaternion()), pq = bone.parent.getWorldQuaternion(new THREE.Quaternion()).invert();
-  bone.quaternion.copy(pq.multiply(q.multiply(wq)));
+  // Solve in parent coordinates so a nonuniform Stretch does not skew
+  // the rotation axes or introduce scale into the joint quaternion.
+  const local=v=>bone.parent.worldToLocal(v.clone()).sub(bone.position).normalize();
+  const q=new THREE.Quaternion().setFromUnitVectors(local(cur),local(want));
+  bone.quaternion.premultiply(q).normalize();
   bone.updateMatrixWorld(true);
 }
-function solveIK({ js: [a, b, e], leg, poleHint, detached }, target) {
+function solveIK(chain, target) {
+  const {js:[a,b,e],leg,poleHint,detached}=chain;
   requestRender();
   const pa = wpos(a), pb = wpos(b), pe = wpos(e), l1 = pa.distanceTo(pb), l2 = pb.distanceTo(pe);
   if (l1 < 1e-5 || l2 < 1e-5) return;
   const dir = target.clone().sub(pa); if (dir.lengthSq() < 1e-12) return; const d = THREE.MathUtils.clamp(dir.length(), Math.abs(l1 - l2) + 1e-4, l1 + l2 - 1e-4); dir.normalize();
   const goal = pa.clone().addScaledVector(dir, d);
   // keep the current bend direction (elbows back, knees forward when the limb is straight)
-  const pole = poleHint?.clone() ?? pb.clone().sub(pa); pole.addScaledVector(dir, -pole.dot(dir));
+  const axis=pe.clone().sub(pa).normalize();
+  const bend=pb.clone().sub(pa);bend.addScaledVector(axis,-bend.dot(axis));
+  const pole=poleHint?.clone()||chain.pole?.clone()||bend;
+  if(!poleHint&&!chain.pole&&pole.length()<.015*l1){
+    pole.set(0,0,leg?1:-1);
+    if(chain.group)pole.applyQuaternion(chain.group.quaternion)
+  }
+  if(!poleHint&&chain.dir)pole.applyQuaternion(new THREE.Quaternion().setFromUnitVectors(chain.dir,dir));
+  pole.addScaledVector(dir,-pole.dot(dir));
   // straight limb: bend toward front/back, or toward +Y when the limb itself runs along Z
   for (const f of [new THREE.Vector3(0, 0, leg ? 1 : -1), new THREE.Vector3(0, 1, 0)]) { if (pole.lengthSq() >= 1e-8) break; pole.copy(f).addScaledVector(dir, -f.dot(dir)); }
   pole.normalize();
+  chain.pole=pole.clone();chain.dir=dir.clone();
   const x = (l1 * l1 - l2 * l2 + d * d) / (2 * d), y = Math.sqrt(Math.max(0, l1 * l1 - x * x));
   aimBone(a, pb, pa.clone().addScaledVector(dir, x).addScaledVector(pole, y));
   aimBone(b, detached?b.localToWorld(detached.local.clone()):wpos(e), goal);
-  if(detached)e.position.copy(e.parent.worldToLocal(goal.clone()));
+  if(detached)e.position.copy(e.parent.worldToLocal(b.localToWorld(detached.local.clone())));
 }
 function dropIkTarget() { if (ikTarget) { scene.remove(ikTarget.obj); ikTarget = null; } }
 tc.addEventListener('objectChange', () => {
@@ -986,6 +1000,8 @@ tc.addEventListener('objectChange', () => {
   if(c?.studio && jointLimits && sel.joint){
     const targets=ikTarget?.chain.js||[sel.joint];
     if(targets.map(j=>guardJoint(j)).some(Boolean))requestRender();
+    const d=ikTarget?.chain.detached;
+    if(d)d.foot.position.copy(d.foot.parent.worldToLocal(d.shin.localToWorld(d.local.clone())));
   }
   if (c && !sel.joint && tc.mode === 'scale' && tc.object === c.group) { // scale gizmo on a character sets its uniform size
     const q = c.squash, w = 1 / Math.sqrt(q), g = c.group.scale;
@@ -1095,6 +1111,7 @@ async function addCharacter(type, state) {
   if (cel) setCel(c, true);
   scene.add(c.group);
   chars.push(c);
+  calibrate(c);
   if (state) applyCharState(c, state);
   else if (chars.length > 1) {
     const xs = chars.slice(0,-1).map(other => other.group.position.x);
@@ -1322,6 +1339,11 @@ renderer.domElement.addEventListener('pointerup', (e) => {
   setNdc(e);
   raycaster.setFromCamera(ndc, camera);
   if (pad || rigEdit || motion || busy) return; // joints are dragged directly while editing a rig
+  if(guides.live&&sel?.char&&!sel.char.locked){
+    const r=renderer.domElement.getBoundingClientRect();
+    const joint=guides.pick(e.clientX-r.left,e.clientY-r.top);
+    if(joint)return select({char:sel.char,joint});
+  }
   const live = chars.filter((c) => !c.locked);
   const dots = live.flatMap((c) => c.dots.filter((d) => d.visible));
   let hit = raycaster.intersectObjects(dots, false)[0];
@@ -1353,6 +1375,7 @@ function select(s) {
   requestRender();
   if (motion) finishMotion(false);
   if (s?.char?.type !== sel?.char?.type) actionTab='Presets';
+  if(!s?.char?.studio||s.char.locked){guides.live=false;stickOnly=false}
   sel = s;
   tc.detach();
   dropIkTarget();
@@ -1363,8 +1386,9 @@ function select(s) {
   } else if (s?.joint) { mode = 'rotate'; tc.setMode('rotate'); tc.setSpace('local'); tc.attach(s.joint); }
   else if (s?.char) { mode = 'translate'; tc.setMode('translate'); tc.setSpace('world'); if (!s.char.locked && !s.quiet) tc.attach(s.char.group); }
   else if (s?.prop) { mode = 'translate'; tc.setMode('translate'); tc.attach(s.prop); }
+  configureHandles();
   selectionBar();
-  if (['joints','actions','poses','face','hair','lips','hands','color','squash','scene'].includes(openPanel)) renderPanel(openPanel);
+  if (['guides','live','joints','actions','poses','face','hair','lips','hands','color','squash','scene'].includes(openPanel)) renderPanel(openPanel);
 }
 function cycleMode() {
   if (sel?.quiet) return select({char:sel.char});
@@ -1444,7 +1468,74 @@ function featuredCards() {
   return grid;
 }
 let swapCast=false;
-const PANELS = { mapping:mapPanel,
+let stickOnly=false,space='local',axis='';
+function configureHandles(){
+  const live=guides.live;
+  for(const k of 'XYZ')tc['show'+k]=!live||!axis||axis===k;
+  if(!tc.object)return;
+  tc.setSpace(live?space:sel?.joint&&!ikTarget?'local':'world');
+  if(ikTarget&&live)sel.joint.getWorldQuaternion(ikTarget.obj.quaternion);
+  tc.axis=null;
+  requestRender();
+}
+function livePanel(){
+ const c=sel?.char;
+ if(!c?.studio||c.locked)return ['Select an unlocked rig.'];
+ const redraw=()=>{configureHandles();renderPanel('live')};
+ const joint=sel.joint;
+ const out=[row(btn('Done',()=>{guides.live=false;stickOnly=false;configureHandles();closePanel();selectionBar()},true),
+  btn(stickOnly?'Show body':'Stick only',()=>{stickOnly=!stickOnly;redraw()},stickOnly),
+  btn('Save pose',()=>{
+   const pose=skeletonPose(c);
+   if(!validSkeletonPose(pose))return toast('Map the body joints first');
+   copiedPose=pose;selectionBar();toast(safeSet(poseStorage,JSON.stringify(pose))?'Select another rig → Apply saved pose':'Saved for this session')
+  })),
+  row(btn('Move body',()=>select({char:c}),!joint&&mode==='translate'),
+   btn('Rotate body',()=>{select({char:c});cycleMode();redraw()},!joint&&mode==='rotate'),
+   btn('FK',()=>{ikMode=false;select(sel)},!ikMode),
+   btn('IK',()=>{ikMode=true;select(sel)},ikMode)),
+  row(...['local','world'].map(k=>btn(k==='local'?'Local':'World',()=>{space=k;redraw()},space===k)),
+  btn('Limits',()=>{setLimits(!jointLimits);redraw()},jointLimits)),
+  row('Axis',...['','X','Y','Z'].map(k=>btn(k||'All',()=>{axis=k;redraw()},axis===k))),
+  row(bonePicker(c,'Body'),btn('Guides',()=>renderPanel('guides'))),
+  ikTarget?'Drag a translation arrow. The limb keeps its length.':ikMode?'Tap a wrist or ankle to move it. Other joints rotate.':'Tap a joint and drag a ring to rotate it. Axis locks restrict the gizmo.'];
+ return out
+}
+function openLive(c){
+ if(!c?.studio||c.locked||busy||pad||rigEdit)return;
+ if(motion)finishMotion(false);
+ guides.live=true;axis='';space='local';stickOnly=false;
+ select(sel?.char===c&&sel.joint?sel:{char:c,quiet:true});
+ renderPanel('live')
+}
+function guidePanel(){
+ const c=charOf(),out=[],on=guides.on;
+ if(!c?.studio)return ['Select a mapped character.'];
+ const update=()=>{renderPanel('guides');requestRender()};
+ out.push(row(btn(guides.enabled?'Hide guides':'Show guides',()=>{guides.enabled=!guides.enabled;update()},guides.enabled),
+  btn('Clear',()=>{guides.reset();update()}),
+  ...(motion?[btn('Playback',()=>renderPanel('actions'))]:[btn('Live rig',()=>openLive(c))])));
+ for(const [title,items] of sets){
+  const cells=[];
+  for(const [k,name] of items){
+   if(!c.joints.FootL&&['pelvis','support','balance','counter','weight','twist'].includes(k))continue;
+   const b=btn(name,()=>{if(on.has(k))on.delete(k);else{on.add(k);guides.enabled=true}update()},on.has(k));
+   b.setAttribute('aria-pressed',on.has(k));cells.push(b)
+  }
+  out.push(title,row(...cells));
+  if(title.startsWith('Balance')){
+   out.push(slider('Head mass',4,42,1,guides.headMass,v=>{guides.headMass=v;requestRender()},false),
+    'Relative segment weights. Foot contact assumes a flat floor. Check support from above.')
+  }
+ }
+ const target=document.createElement('select');target.setAttribute('aria-label','Track joint');
+ for(const k of ['HandR','HandL','FootR','FootL','Head','Hips','ForearmR','ForearmL','ShinR','ShinL'])if(c.joints[k])target.add(new Option(k,k));
+ target.value=guides.track;if(target.selectedIndex<0)target.selectedIndex=0;
+ target.onchange=()=>{guides.track=target.value;requestRender()};
+ out.push(row('Track',target),'Motion is sampled during playback or dragging. Wind-up and overshoot measure reversals along the fastest stroke. Carry measures travel while the torso slows. Percentages use standing height except reach, which uses arm length.');
+ return out
+}
+const PANELS = { guides:guidePanel,live:livePanel, mapping:mapPanel,
   add: () => [
     row(btn('Add character',()=>{swapCast=false;renderPanel('add');},!swapCast),
       ...(sel?.char && !sel.char.locked ? [btn('Replace selected',()=>{swapCast=true;renderPanel('add');},swapCast)] : [])),
@@ -1515,10 +1606,15 @@ const PANELS = { mapping:mapPanel,
         library({c,kind:'expressions',names,faces:facePack,
           choose:n=>{
             pushUndo();
+            const speaking=c.look?.speech&&c.look;
             if(c.look)setLook(c);
             const startFace=c.actorFace&&c.faceMesh.morphTargetInfluences.slice(0,39);
             expression(c,n);
-            if(c.actorFace){
+            if(speaking&&c.faceMesh){
+              setLook(c,{...speaking,nativeBase:c.faceMesh.morphTargetInfluences.slice(0,39)});
+              if(c.actorFace)c.holdFace=true;
+            }else if(speaking)setLook(c,speaking);
+            else if(c.actorFace){
               c.transition={startFace,end:c.faceMesh.morphTargetInfluences.slice(0,39),start:performance.now()};
               if(!c.holdFace){c.holdFace=true;renderPanel('face')}
             }
@@ -1562,9 +1658,9 @@ const PANELS = { mapping:mapPanel,
   },
 };
 let handSide = 'Both';
-const TITLES = { hair:'Hair',lips:'Lip Sync', mapping:'Map bones', scene:'Scene', actions:'Actions', joints:'Joints', add: 'Add to scene', poses: 'Poses', bg: 'Background', light: 'Light', camera: 'Camera', squash: 'Squash, stretch & rubber hose', face: 'Expression', hands: 'Hands', color: 'Color', rig: 'Skeleton editor (Rigify-style)', import: 'Import as…' };
+const TITLES = { guides:'Guides',live:'Live pose skeleton', hair:'Hair',lips:'Lip Sync', mapping:'Map bones', scene:'Scene', actions:'Actions', joints:'Joints', add: 'Add to scene', poses: 'Poses', bg: 'Background', light: 'Light', camera: 'Camera', squash: 'Squash, stretch & rubber hose', face: 'Expression', hands: 'Hands', color: 'Color', rig: 'Skeleton editor (Rigify-style)', import: 'Import as…' };
 function renderPanel(name) {
-  if (motion && name !== 'actions') finishMotion(false);
+  if (motion && !['actions','guides'].includes(name)) finishMotion(false);
   if (rigEdit && name !== 'rig') return toast('Finish or cancel skeleton editing first');
   if (name !== openPanel) { P.scrollTop = 0; swapCast=false; }
   openPanel = name;
@@ -1574,7 +1670,7 @@ function renderPanel(name) {
   }
 
   P.innerHTML = '';
-  const h = document.createElement('h3'); h.append(TITLES[name], btn('✕', closePanel));
+  const h = document.createElement('h3'); h.append(TITLES[name], btn('✕', ()=>name==='guides'&&motion?renderPanel('actions'):closePanel()));
   const locked = charOf()?.locked && ['color','squash','hands','hair','lips','face'].includes(name);
   P.append(h, ...(locked ? ['Unlock this character to edit it.'] : PANELS[name]()).map((x) => (typeof x === 'string' ? Object.assign(document.createElement('div'), { textContent: x, style: 'margin:4px 0;opacity:.8' }) : x)));
   P.style.display = 'block';
@@ -2013,6 +2109,7 @@ function selectionBar() {
           const padButton=btn('Pose Pad',()=>openPad(),true);
           padButton.classList.add('pad-entry');bar.append(padButton,btn('Touch',()=>openPad(true)));
         }
+        if(c.studio)panel('guides','Guides');
         if(c.studio)bar.append(...skeletonButtons(c),btn('Limits',()=>setLimits(!jointLimits),jointLimits));
       }
       if ((c.studio && c.canGrip!==false) || c.fingers?.[1]?.length) panel('hands','Hands');
@@ -2046,8 +2143,9 @@ function closePanel() {
 }
 function togglePanel(name) {
   if (busy) return;
+  if(openPanel===name&&motion&&name==='guides')return renderPanel('actions');
   if (openPanel===name) return closePanel();
-  if (motion) finishMotion(false);
+  if (motion && !['guides','actions'].includes(name)) finishMotion(false);
   if (name==='joints' && !markersOn(charOf()) && !rigEdit) ACTS.dots();
   renderPanel(name);
 }
@@ -2074,7 +2172,7 @@ function bonePicker(c, area) {
     const joint = c.joints[chooser.value];
     if (!joint) return;
     select({char:c,joint});
-    if (openPanel!=='joints') renderPanel('joints');
+    if (!['live','joints'].includes(openPanel)) renderPanel('joints');
   };
   return chooser;
 }
@@ -2117,7 +2215,7 @@ function jointPanel() {
   if(!Object.keys(c.joints).length)return ['No skeleton detected. Use the rig editor to fit a humanoid skeleton.'];
   const parts = c.studio ? [...new Set(Object.keys(c.joints).map(region))] : ['All joints'];
   const out=[row(...(isImported(c)?[]:[btn('Open Pose Pad',openPad,true)]),...parts.map(part=>bonePicker(c,part)))];
-  if(c.studio)out.unshift(row(...skeletonButtons(c)));
+  if(c.studio)out.unshift(row(...skeletonButtons(c),btn('Guides',()=>renderPanel('guides'))));
   if(c.sourceJoints&&!c.rig){
     const missing=roles.filter(k=>!['Hips','UpperChest','ShoulderL','ShoulderR','ToesL','ToesR'].includes(k)&&!Object.hasOwn(c.joints,k));
     const status=!c.retarget?'Map your rig to apply skeleton poses':missing.length?'Unmapped · '+missing.join(', '):'Studio controls connected';
@@ -2143,7 +2241,7 @@ function jointPanel() {
   const e = new THREE.Euler().setFromQuaternion(rest.clone().invert().multiply(j.quaternion),'XYZ');
   out.push(row(btn('Reset '+j.name,()=>{ pushUndo(); j.quaternion.copy(rest); renderPanel('joints'); requestRender(); })));
   for(const axis of ['x','y','z']) out.push(slider(axis.toUpperCase(),-180,180,1,Math.round(e[axis]/D2R),angle=>{
-    e[axis]=angle*D2R; j.quaternion.copy(rest).multiply(new THREE.Quaternion().setFromEuler(e)); requestRender();
+    e[axis]=angle*D2R; j.quaternion.copy(rest).multiply(new THREE.Quaternion().setFromEuler(e)); if(c.studio&&jointLimits)guardJoint(j); requestRender();
   }));
   return out;
 }
@@ -2171,7 +2269,7 @@ const isImported=c=>c.type.startsWith('import:')||Object.hasOwn(IMPORTS,c.type);
 const poseStorage='poseme.skeleton.v1';
 let copiedPose=parseJSON(safeGet(poseStorage),null),proxyActor=null;
 function skeletonButtons(c){
-  const buttons=[btn('Pose skeleton',()=>editSkeleton(c),isImported(c))];
+  const buttons=[btn('Live rig',()=>openLive(c),guides.live),btn('Pose skeleton',()=>editSkeleton(c),isImported(c))];
   if(validSkeletonPose(copiedPose))buttons.push(btn('Apply saved pose',()=>{
     if(busy||pad||rigEdit||c.locked)return;
     closePanel();
@@ -2198,7 +2296,9 @@ function editSkeleton(target){
     poseRig(c,posesFor(c).Idle);
   };
   idle();
-  if(validSkeletonPose(copiedPose))applySkeletonPose(c,copiedPose);
+  calibrate(c);
+  if(target?.studio)applySkeletonPose(c,skeletonPose(target));
+  else if(validSkeletonPose(copiedPose))applySkeletonPose(c,copiedPose);
   c.dots.forEach(d=>d.visible=false);
   const hidden=[...chars.map(a=>a.group),...props,arrows].filter(o=>o.visible);
   hidden.forEach(o=>o.visible=false);
@@ -2230,7 +2330,7 @@ function editSkeleton(target){
   fit();
   try{
     pad=createPad({c,stage,camera,limits:jointLimits,setLimits,ikChainFor,solveIK,requestRender,frameScene:fit,
-      proxy:{label:target?'Apply':'Save',idle},snapshot:()=>charState(c),restore:s=>applyCharState(c,s),finish});
+      proxy:{label:target?'Apply':'Save',idle,gizmos:target?()=>{finish(true);openLive(target);stickOnly=true;renderPanel('live')}:null},snapshot:()=>charState(c),restore:s=>applyCharState(c,s),finish});
   }catch(e){finish();document.querySelector('#pose-pad')?.remove();throw e;}
 }
 
@@ -2374,6 +2474,13 @@ function sizeHandles(){
     dot.scale.copy(start).multiplyScalar(Math.min(1,10/Math.max(.001,unit*pixels(dot))));
   }
 }
+const inkMaterial=new THREE.MeshBasicMaterial({color:0x152135,side:THREE.DoubleSide});
+tc.addEventListener('mouseUp',()=>{
+ if(ikTarget&&sel?.joint){
+  ikTarget.obj.position.copy(wpos(sel.joint));
+  if(guides.live)sel.joint.getWorldQuaternion(ikTarget.obj.quaternion)
+ }
+});
 renderer.setAnimationLoop(() => {
   if(movieJob)return;
   pad?.tick(performance.now());
@@ -2384,7 +2491,18 @@ renderer.setAnimationLoop(() => {
   if(proxyActor&&tubesChanged(proxyActor))updateTubes(proxyActor);
   for (const c of chars) if (c.rig && tubesChanged(c)) { updateTubes(c); requestRender(); }
   animateLooks(chars,requestRender);
-  drawTransitions(chars,()=> (outlines ? effect : renderer).render(scene, camera),requestRender);
+  const actor=rigEdit?null:proxyActor||charOf();
+  const live=guides.live&&!pad&&!rigEdit;
+  const silhouette=guides.enabled&&guides.on.has('sil');
+  const hidden=[],swaps=[];
+  if(actor&&(live||silhouette))actor.group.traverse(o=>{
+    if(!o.isMesh||!o.visible)return;
+    if(live&&(stickOnly||o.userData.isDot)||silhouette&&o.userData.isDot){hidden.push(o);o.visible=false}
+    else if(silhouette){swaps.push([o,o.material]);o.material=inkMaterial}
+  });
+  try{drawTransitions(chars,()=> (outlines&&!silhouette ? effect : renderer).render(scene, camera),requestRender)}
+  finally{for(const o of hidden)o.visible=true;for(const [o,m] of swaps)o.material=m}
+  guides.draw(actor,motion,sel?.joint);
   pad?.draw();
 });
 
@@ -2396,7 +2514,7 @@ renderer.domElement.addEventListener('webglcontextlost', (e) => {
 renderer.domElement.addEventListener('webglcontextrestored', () => location.reload());
 
 // test hook for automated checks (only with ?debug)
-if (location.search.includes('debug')) window.poseme = { renderer, getSel: () => sel, chars, props, addCharacter, requestRender, applyPreset, mirror, select, sceneState, loadScene, undo, applyStretch, setHand, drawFace, renderPanel, scene, camera, orbit, THREE, IMPORTS, importModel, makeThumb, STYLES, MODELS, addProp, resetPose, ACTS, startRigEdit, applyRigEdit, rigState: () => rigEdit, tc, extrudeBone, deleteBone, fitTemplate, selectRigBone, solveIK, ikChainFor, posesFor, actionsFor, preview, finishMotion, getMotion:()=>motion, frameScene, closePanel };
+if (location.search.includes('debug')) window.poseme = { guides,openLive,renderer, getSel: () => sel, chars, props, addCharacter, requestRender, applyPreset, mirror, select, sceneState, loadScene, undo, applyStretch, setHand, drawFace, renderPanel, scene, camera, orbit, THREE, IMPORTS, importModel, makeThumb, STYLES, MODELS, addProp, resetPose, ACTS, startRigEdit, applyRigEdit, rigState: () => rigEdit, tc, extrudeBone, deleteBone, fitTemplate, selectRigBone, solveIK, ikChainFor, posesFor, actionsFor, preview, finishMotion, getMotion:()=>motion, frameScene, closePanel };
 
 const initial = await addCharacter('mallow');
 poseRig(initial, posesFor(initial).Wave);

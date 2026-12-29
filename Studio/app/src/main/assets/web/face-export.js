@@ -11,7 +11,7 @@ export async function bakeLook(c,g,anim,frames,data,accessor){
   if(!ids.has(k))ids.set(k,looks.push(f)-1);
   return ids.get(k)
  });
- anim.extras={...anim.extras,posemeLooks:frames.map(f=>f.look??null),curve:data.curve};
+ anim.extras={...anim.extras,posemeLooks:frames.map(f=>f.look??null),curve:data.curve,posemeFaces:c.faceMesh?frames.map(f=>f.face):undefined,posemeEyes:c.eyes?frames.map(f=>f.eyes):undefined};
  function vec(a){
   const min=[Infinity,Infinity,Infinity],max=min.map(x=>-x);
   for(let i=0;i<a.length;i++){min[i%3]=Math.min(min[i%3],a[i]);max[i%3]=Math.max(max[i%3],a[i])}

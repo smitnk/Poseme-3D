@@ -56,6 +56,13 @@ async function check(c){
   assert(dir.x>.97,c.type+' T-pose '+dir.toArray());
  }
  const old=charState(c);
+ if(process.env.ALL){
+  for(const [name,pose] of Object.entries(set)){
+    poseRig(c,pose);
+    assert(Number.isFinite(c.offset)&&Object.values(j).every(b=>Math.abs(1-b.quaternion.length())<1e-5),c.type+' pose '+name);
+  }
+  applyCharState(c,old);
+ }
  if(c.actorFace){
   for(const [i,name] of (await mod('actor-faces.js')).moods.entries()){
    expression(c,name);c.holdFace=true;
@@ -82,7 +89,7 @@ async function check(c){
  if(c.retarget)assert(j.UpperArmR.quaternion.angleTo(proxy.joints.UpperArmR.quaternion)<.001||!c.rig);
  applyCharState(c,old);
  poseRig(c,set.Idle);args.mirrorRig(c);applyCharState(c,old);
- for(const name of process.env.ALL&&c.retarget?Object.keys(actionsFor(c)):['Hello','Blink twice','Wave'].filter(n=>n in actionsFor(c))){
+ for(const name of process.env.ALL?Object.keys(actionsFor(c)):['Hello','Blink twice','Wave'].filter(n=>n in actionsFor(c))){
   const clip=args.facingClip(c,makeClip(c,name));clip.sample(.45);
   assert(validAction(c,clip.data),name);
  }

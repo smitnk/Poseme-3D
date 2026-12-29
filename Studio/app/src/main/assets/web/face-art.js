@@ -10,6 +10,8 @@ const lipData=[
 const base=blank();
 export function between(a,b,t){
  const v={...(t<.5?a:b)};
+ if(a.speech===b.speech&&a.speech)v.amount=mix(a.amount??100,b.amount??100,t);
+ if(a.nativeBase&&b.nativeBase)v.nativeBase=a.nativeBase.map((x,i)=>mix(x,b.nativeBase[i],t));
  for(const k in base)v[k]=['l','r','m','a'].includes(k)?(t<.5?a:b)[k]:mix(a[k],b[k],t);
  return v;
 }
